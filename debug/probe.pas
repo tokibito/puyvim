@@ -2,7 +2,7 @@ program Probe;
 uses Puy.Console, Puy.CommandLine, Puy.Process, Puy.OS, Puy.Tasks, System.SysUtils;
 procedure ReadSome;
 begin
-  for var I := 1 to 3 do
+  for var I := 1 to 10 do
   begin
     var B: TBytes := nil; SetLength(B, 100);
     WriteLn('waiting');
