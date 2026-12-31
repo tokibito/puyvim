@@ -9,7 +9,10 @@ function RunPuyvim(const Args: TArray<string>): Integer;
 implementation
 
 uses
+  Puy.CommandLine,
   Puy.Console,
+  Puy.OS,
+  Puy.Process,
   Puy.Runtime,
   Puyvim.Core.Config.Options,
   Puyvim.Core.Engine.Editor,
@@ -30,9 +33,14 @@ type
     ShowsHelp: Boolean;
     ShowsVersion: Boolean;
     ReadsInput: Boolean;
+    InputFile: string;
   end;
 
 const
+  // Not for users: the text of the standard input, from the first start of the program
+  InputFileOption = '--input-file=';
+  InputFileName = 'puyvim-input-';
+
   Usage = '''
     usage: puyvim [OPTION...] [FILE...]
 
@@ -84,7 +92,9 @@ begin
           Result.ConfigPath := Args[I];
         end;
       else
-        if Arg.StartsWith('--config=') then
+        if Arg.StartsWith(InputFileOption) then
+          Result.InputFile := Arg.Substring(Length(InputFileOption))
+        else if Arg.StartsWith('--config=') then
           Result.ConfigPath := Arg.Substring(9)
         else
           raise EUsage.Create('unknown option ' + Arg);
@@ -106,6 +116,49 @@ begin
     if Count <= 0 then
       Break;
     Result := Result + Copy(Buffer, 0, Count);
+  end;
+end;
+
+// The keys come from the standard input, which cannot be changed while the program runs. So it starts once more, with the terminal
+// there and the text in a file
+function StartWithTerminal: Integer;
+begin
+  Result := 0;
+  var Guid: TGUID;
+  CreateGUID(Guid);
+  var Path := TPath.Combine(TPath.GetTempPath, InputFileName + GUIDToString(Guid).Substring(1, 36));
+  var Text := ReadInput;
+  if IsWindows then
+    // The temporary folder of the user is closed for others already
+    TFile.WriteAllBytes(Path, Text)
+  else
+  begin
+    var Stream := TFile.CreateNew(
+      Path,
+      [TFilePermission.fpOwnerRead, TFilePermission.fpOwnerWrite]
+    );
+    Stream.WriteBuffer(Text, Length(Text));
+    Stream.Close;
+  end;
+  var Args: TArray<string> := [InputFileOption + Path];
+  for var Arg in TCommandLine.Arguments do
+    Args := Args + [Arg];
+  var Terminal := '/dev/tty';
+  if IsWindows then
+    Terminal := 'CONIN$';
+  var Command := TCommand.Create(GetExecutablePath).Args(Args).Stdin(TStdio.FromFile(Terminal));
+  try
+    if IsWindows then
+      Result := Integer(Command.Status.Code)
+    else
+      Command.Exec;
+  except
+    on E: Exception do
+    begin
+      TFile.Delete(Path);
+      WriteLn(ErrOutput, 'puyvim: there is no terminal to read the keys from: ', E.Message);
+      Result := 1;
+    end;
   end;
 end;
 
@@ -133,17 +186,22 @@ begin
     Write(Usage);
     Exit(0);
   end;
-  if What.ReadsInput then
+  if What.InputFile <> '' then
   begin
     What.Opening.HasInput := True;
-    What.Opening.Input := ReadInput;
+    What.Opening.Input := TFile.ReadAllBytes(What.InputFile);
+    if TPath.GetFileName(What.InputFile).StartsWith(InputFileName) then
+      TFile.Delete(What.InputFile);
   end;
+  var ReadsText := What.ReadsInput and (What.InputFile = '');
   if not TConsole.IsTerminal(TStandardStream.Output) or
-      (not What.ReadsInput and not TConsole.IsTerminal(TStandardStream.Input)) then
+      (not ReadsText and not TConsole.IsTerminal(TStandardStream.Input)) then
   begin
     WriteLn(ErrOutput, 'puyvim: this is not a terminal');
     Exit(1);
   end;
+  if ReadsText then
+    Exit(StartWithTerminal);
   var Host := TSystemHost.Create;
   var Terminal := TTerminal.Create(Host);
   var Editor := TEditor.Create(Host, Terminal);

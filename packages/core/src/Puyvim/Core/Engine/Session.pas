@@ -22,6 +22,9 @@ type
   // An error that the user sees, such as `E486: Pattern not found: x`
   EEditorError = class(Exception);
 
+  // The user pressed Ctrl-C while something long ran. It ends everything, also `:g`
+  EStopped = class(Exception);
+
   // A command that cannot go on, without a word: a motion at the end of the buffer and the like
   ECommandAborted = class(Exception)
   public
@@ -127,6 +130,7 @@ type
   private
     FNextNumber: Integer;
     FUses: Integer;
+    FSteps: Integer;
     FWidths: TCharWidths;
     FTab: TTabPage;
     function GetWindow: TWindow;
@@ -134,6 +138,8 @@ type
   public
     Host: IHost;
     Input: TInput;
+    // Asked by CheckStop. Input.Frontend is not there while keys are put aside
+    Interrupter: IFrontend;
     // The options for new buffers and windows, and the ones that hold everywhere
     Options: TOptions;
     Registers: TRegisters;
@@ -217,6 +223,8 @@ type
     function AllWindows: TArray<TWindow>;
     procedure Say(const Text: string);
     procedure Warn(const Text: string);
+    // Raises EStopped when the user wants to stop. For everything that may take long
+    procedure CheckStop;
     procedure Complain(const Text: string);
     // Waits for one of Keys. Esc gives the last one of them
     function Ask(const Question, Keys: string): Char;
@@ -425,6 +433,13 @@ procedure TSession.Warn(const Text: string);
 begin
   Message_ := Text;
   MessageKind := TMessageKind.Warning;
+end;
+
+procedure TSession.CheckStop;
+begin
+  Inc(FSteps);
+  if (FSteps mod 256 = 0) and (Interrupter <> nil) and Interrupter.WasInterrupted then
+    raise EStopped.Create('Interrupted');
 end;
 
 procedure TSession.Complain(const Text: string);

@@ -485,6 +485,7 @@ begin
     try
       while Index < Lines.Count do
       begin
+        FSession.CheckStop;
         var Line := Lines[Index] + Offset;
         Inc(Index);
         if Line < 1 then

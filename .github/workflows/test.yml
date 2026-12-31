@@ -1,0 +1,105 @@
+name: Test
+
+on:
+  # Not again after the merge: a pull request is tested as merged with `main`
+  pull_request:
+    # Skipped only when all the changed files are documents
+    paths-ignore: ['**.md', LICENSE]
+  # By hand, on any branch
+  workflow_dispatch:
+  # For release.yml
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to a pull request makes the run for the one before it useless
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep in step with `toolchain` in puy.toml
+  PUY_VERSION: 0.4.0
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Puy
+        # bash (not the default `bash -e`) also sets pipefail, so a failed download fails the step
+        shell: bash
+        run: |
+          curl -fsSL "https://github.com/puy-lang/puy/releases/download/v${PUY_VERSION}/install.sh" | sh
+          echo "$HOME/.puy/bin" >> "$GITHUB_PATH"
+      - name: Check the format
+        run: puy fmt --check
+      - name: Test the installer
+        run: tests/install.sh
+      - name: Check the shell scripts
+        if: matrix.os == 'ubuntu-24.04'
+        run: shellcheck install.sh tests/install.sh .github/pack.sh
+      - name: Run the tests
+        run: puy test
+      - name: Pack a release and install it
+        run: |
+          .github/pack.sh
+          mkdir -p made-up/latest
+          ln -s "$PWD/dist/release" made-up/latest/download
+          PUYVIM_RELEASES_URL="file://$PWD/made-up" PUYVIM_INSTALL_DIR="$PWD/made-up/bin" sh < install.sh
+          made-up/bin/pim --version
+      - name: Test the installed program in a terminal
+        run: python3 tests/terminal.py made-up/bin/puyvim
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the installer
+        # Windows PowerShell 5.1, which comes with Windows
+        shell: powershell
+        run: tests/install.ps1
+      - name: Install Puy
+        shell: pwsh
+        run: |
+          irm "https://github.com/puy-lang/puy/releases/download/v$env:PUY_VERSION/install.ps1" | iex
+          "$HOME\.puy\bin" >> $env:GITHUB_PATH
+      - name: Check the format
+        run: puy fmt --check
+      - name: Run the tests
+        run: puy test
+      - name: Test the program in a terminal
+        run: |
+          puy build
+          pip install pywinpty
+          python tests/terminal.py
+
+  # What Vim does is recorded in packages/compat/expected. Here the records are compared with the reference version
+  vim:
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
+    timeout-minutes: 20
+    steps:
+      - name: Install Vim
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends vim curl ca-certificates git xz-utils
+          vim --version | head -3
+      - uses: actions/checkout@v7
+      - name: Install Puy
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -fsSL "https://github.com/puy-lang/puy/releases/download/v${PUY_VERSION}/install.sh" | sh
+          echo "$HOME/.puy/bin" >> "$GITHUB_PATH"
+      - name: Compare with Vim
+        env:
+          PUYVIM_VIM: vim
+        run: cd packages/compat && puy test

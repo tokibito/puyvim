@@ -186,7 +186,7 @@ begin
   begin
     OpenTool(Name);
   end;
-  FNormal.Interrupter := Frontend;
+  FSession.Interrupter := Frontend;
   FNormal.OnMouse := procedure
   begin
     UseMouse;

@@ -235,6 +235,7 @@ begin
   var Line := First;
   while Line <= Last do
   begin
+    Session.CheckStop;
     var Match := Default(TMatch);
     var Found := False;
     try

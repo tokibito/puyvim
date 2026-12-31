@@ -34,7 +34,6 @@ type
     FKeys: string;
     FIsRepeating: Boolean;
     FDepth: Integer;
-    FCommands_: Integer;
     function ReadKey(Mode: TMapMode = TMapMode.None): Char;
     function ReadCount(Mode: TMapMode; First: Char): Char;
     procedure RunCommand;
@@ -90,8 +89,6 @@ type
     procedure SelectAgain;
     procedure ShowCursorInWindow;
   public
-    // Asked now and then whether the user wants to stop; Input.Frontend is not there while keys are put aside
-    Interrupter: IFrontend;
     // `p` and Ctrl-P right after it: the text before or after in the history of yanks. False when it is not for them
     OnCyclePaste: reference to function(Older: Boolean): Boolean;
     OnTool: reference to procedure(Name: Char);
@@ -283,15 +280,10 @@ procedure TNormalMode.RunOne;
 begin
   var Session := FSession;
   Inc(FDepth);
-  Inc(FCommands_);
   try
     try
       // Long macros and `:g` can be stopped
-      if (FCommands_ mod 256 = 0) and (Interrupter <> nil) and Interrupter.WasInterrupted then
-      begin
-        Session.Input.FlushUntyped;
-        raise EEditorError.Create('Interrupted');
-      end;
+      Session.CheckStop;
       Session.IsPending := False;
       Session.PendingKeys := '';
       RunCommand;
@@ -301,6 +293,15 @@ begin
         Session.Input.FlushUntyped;
         if Session.Input.Frontend <> nil then
           Session.Input.Frontend.Bell;
+      end;
+      on E: EStopped do
+      begin
+        if FDepth > 1 then
+          raise;
+        Session.EndVisual;
+        Session.Mode := TMode.Normal;
+        Session.Complain(E.Message);
+        Session.Input.FlushUntyped;
       end;
       on E: EEditorError do
       begin

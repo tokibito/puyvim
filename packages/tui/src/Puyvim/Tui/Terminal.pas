@@ -25,6 +25,7 @@ type
     FHasEnded: Boolean;
     FNeedsDrawing: Boolean;
     FIdleSince: Int64;
+    FCheckedAt: Int64;
     FWantsShell: Boolean;
     FWantsStop: Boolean;
     FArguments: TArray<string>;
@@ -242,7 +243,11 @@ end;
 function TTerminal.WasInterrupted: Boolean;
 begin
   Result := False;
-  if not Receive(0) then
+  if FHost.Ticks - FCheckedAt < 50 then
+    Exit;
+  FCheckedAt := FHost.Ticks;
+  // Without a real wait, the task that reads does not get its turn
+  if not Receive(1) then
     Exit;
   // Ctrl-C jumps the queue; the other keys stay
   var Keys := FDecoder.Keys.ToArray;
@@ -348,6 +353,8 @@ begin
   if FWantsStop then
   begin
     TProcesses.Open(GetProcessId).SendSignal(TSignal.sigStop);
+    // The signal may arrive a little later, and must not find the terminal in raw mode
+    TTask.Select([TTask.After(100)]);
     FWantsStop := False;
     Exit;
   end;
@@ -364,12 +371,21 @@ begin
       WriteLn(E.Message);
   end;
   Send(#10'Press ENTER to continue');
-  try
-    ReadLn;
-  except
-    on EInOutError do
-      FHasEnded := True;
-  end;
+  TConsole.WithRawMode(
+    procedure
+    begin
+      var Buffer: TBytes := nil;
+      SetLength(Buffer, 4096);
+      var Count := TConsole.Input.Read(Buffer, Length(Buffer));
+      if Count <= 0 then
+        FHasEnded := True
+      else if not (Buffer[0] in [3, 10, 13, 32]) then
+        // Another key counts already, such as `:`
+        FDecoder.Add(Copy(Buffer, 0, Count));
+    end,
+    [TRawModeOption.CtrlCAsByte]
+  );
+  Send(#13#10);
   FWantsShell := False;
 end;
 
@@ -408,15 +424,22 @@ begin
       procedure
       begin
         EnterScreen;
+        var Seen := FHost.Ticks;
         try
           while not IsDone and not FWantsShell and not FWantsStop do
           begin
-            var Signal := TSignal.sigTerm;
+            {$WARN unused-variable OFF}
+            var Signal: TSignal;
+            {$WARN unused-variable ON}
             if (Watcher <> nil) and Watcher.TryReceive(Signal) then
             begin
               WasKilled := True;
               Break;
             end;
+            // After a stop from outside, the shell has changed the mode of the terminal
+            if FHost.Ticks - Seen > 1000 then
+              Break;
+            Seen := FHost.Ticks;
             TTask.Select([Work, TTask.After(50)]);
           end;
         finally
