@@ -28,7 +28,8 @@ type
     FCheckedAt: Int64;
     FWantsShell: Boolean;
     FWantsStop: Boolean;
-    FArguments: TArray<string>;
+    FShell: string;
+    FCommand: string;
     FMouseIsOn: Boolean;
     FSawBackground: Boolean;
     procedure Send(const Text: string);
@@ -333,7 +334,8 @@ end;
 procedure TTerminal.RunInteractive(const Shell, Command: string);
 begin
   StopReading;
-  FArguments := ShellArguments(Shell, Command);
+  FShell := Shell;
+  FCommand := Command;
   FWantsShell := True;
   WaitForMain;
 end;
@@ -358,10 +360,9 @@ begin
     FWantsStop := False;
     Exit;
   end;
-  WriteLn(':!', FArguments[High(FArguments)]);
+  WriteLn(':!', FCommand);
   try
-    var Status := TCommand.Create(FArguments[0])
-        .Args(Copy(FArguments, 1, Length(FArguments)))
+    var Status := ShellCommand(FShell, FCommand)
         .Dir(FHost.CurrentFolder)
         .Status;
     if not Status.Success then

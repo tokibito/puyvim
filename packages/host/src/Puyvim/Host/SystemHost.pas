@@ -5,6 +5,7 @@ unit Puyvim.Host.SystemHost;
 interface
 
 uses
+  Puy.Process,
   Puyvim.Core.Engine.Host,
   System.SysUtils;
 
@@ -50,15 +51,15 @@ type
   end;
 
 function IsWindows: Boolean;
-// The program and its arguments that run a command line. Shell is '' for the usual one of the OS
-function ShellArguments(const Shell, Command: string): TArray<string>;
+// Runs a command line. Shell is '' for the usual one of the OS
+function ShellCommand(const Shell, Command: string): TCommand;
 
 implementation
 
 uses
   Puy.OS,
-  Puy.Process,
   Puyvim.Core.Chars.Encodings,
+  System.Classes,
   System.Diagnostics,
   System.IOUtils;
 
@@ -70,7 +71,10 @@ begin
   Result := TOSVersion.Platform = TOSVersion.TPlatform.pfWindows;
 end;
 
-function ShellArguments(const Shell, Command: string): TArray<string>;
+function ShellCommand(const Shell, Command: string): TCommand;
+const
+  // cmd does not know the `\"` that quotes in an argument become. In a variable they stay as they are
+  Variable = 'PUYVIM_COMMAND';
 begin
   var Name := Shell;
   if Name = '' then
@@ -78,13 +82,16 @@ begin
       Name := 'cmd'
     else
       Name := 'sh';
+  Result := TCommand.Create(Name);
   var Base := TPath.GetFileNameWithoutExtension(Name).ToLower;
-  if Base = 'cmd' then
-    Result := [Name, '/d', '/c', Command]
+  if (Base = 'cmd') and Command.Contains('"') then
+    Result.Env(Variable, Command).Args(['/d', '/c', '%' + Variable + '%'])
+  else if Base = 'cmd' then
+    Result.Args(['/d', '/c', Command])
   else if (Base = 'powershell') or (Base = 'pwsh') then
-    Result := [Name, '-NoProfile', '-Command', Command]
+    Result.Args(['-NoProfile', '-Command', Command])
   else
-    Result := [Name, '-c', Command];
+    Result.Args(['-c', Command]);
 end;
 
 constructor TSystemHost.Create;
@@ -120,6 +127,8 @@ begin
   except
     on E: EInOutError do
       raise EHostError.Create(E.Message);
+    on E: EStreamError do
+      raise EHostError.Create(E.Message);
   end;
 end;
 
@@ -134,6 +143,8 @@ begin
       Info := TFile.GetInfo(Result, False);
     except
       on EInOutError do
+        Exit;
+      on EStreamError do
         Exit;
     end;
     if Info.Kind <> TFileKind.fkSymLink then
@@ -171,12 +182,14 @@ begin
   try
     TFile.WriteAllBytes(Path, Bytes);
   except
-    on E: EInOutError do
+    on E: Exception do
     begin
       try
         TFile.WriteAllBytes(Path, Old);
       except
         on EInOutError do
+          raise EHostError.Create(E.Message + '; the old text is in ' + Copy_);
+        on EStreamError do
           raise EHostError.Create(E.Message + '; the old text is in ' + Copy_);
       end;
       TFile.Delete(Copy_);
@@ -220,7 +233,7 @@ begin
     if not RenameFile(Beside, Path) then
       raise EInOutError.Create('cannot replace ' + Path);
   except
-    on EInOutError do
+    on Exception do
     begin
       if TFile.Exists(Beside) then
         TFile.Delete(Beside);
@@ -249,8 +262,17 @@ begin
       try
         WriteBeside(Target, Bytes, Info, Exists);
       except
+        on EWriteError do
+          // Such as a full disk. In place, it would cost the old text
+          raise;
+        on EStreamError do
+          // Without the right to make files in the folder
+          if Exists then
+            WriteInPlace(Target, Bytes)
+          else
+            raise;
         on EInOutError do
-          // Without the right to make files in the folder, or to give the owner back
+          // Without the right to give the owner back
           if Exists then
             WriteInPlace(Target, Bytes)
           else
@@ -258,6 +280,8 @@ begin
       end;
   except
     on E: EInOutError do
+      raise EHostError.Create(E.Message);
+    on E: EStreamError do
       raise EHostError.Create(E.Message);
   end;
 end;
@@ -273,6 +297,8 @@ begin
   except
     on EInOutError do
       Result := '';
+    on EStreamError do
+      Result := '';
   end;
 end;
 
@@ -286,6 +312,8 @@ begin
     Result := True;
   except
     on EInOutError do
+      Result := False;
+    on EStreamError do
       Result := False;
   end;
 end;
@@ -336,6 +364,8 @@ begin
   except
     on EInOutError do
       Exit(nil);
+    on EStreamError do
+      Exit(nil);
   end;
   // In the order of the names
   for var I := 1 to High(Result) do
@@ -358,6 +388,8 @@ begin
       TFile.Delete(Path);
   except
     on E: EInOutError do
+      raise EHostError.Create(E.Message);
+    on E: EStreamError do
       raise EHostError.Create(E.Message);
   end;
 end;
@@ -386,6 +418,8 @@ begin
       raise EHostError.Create('cannot write ' + Path);
   except
     on E: EInOutError do
+      raise EHostError.Create(E.Message);
+    on E: EStreamError do
       raise EHostError.Create(E.Message);
   end;
 end;
@@ -417,6 +451,8 @@ begin
   except
     on E: EInOutError do
       raise EHostError.Create(E.Message);
+    on E: EStreamError do
+      raise EHostError.Create(E.Message);
   end;
 end;
 
@@ -433,19 +469,22 @@ end;
 function TSystemHost.RunFilter(const Shell, Command, Input: string; out Output: string): Integer;
 begin
   Output := '';
-  var Arguments := ShellArguments(Shell, Command);
   try
-    var Child := TCommand.Create(Arguments[0])
-        .Args(Copy(Arguments, 1, Length(Arguments)))
-        .Dir(FFolder);
+    var Child := ShellCommand(Shell, Command).Dir(FFolder);
+    var Text := Input;
+    if IsWindows then
+      // `sort` and others take short texts with bare line feeds for UTF-16
+      Text := Text.Replace(#13#10, #10).Replace(#10, #13#10);
     if Input <> '' then
-      Child.Input(Input)
+      Child.Input(Text)
     else
       Child.Stdin(TStdio.Null);
     var Written := Child.Stderr(TStdio.ToStdout).Output(False);
     // The tools of Windows write in the encoding of the system
     if not TryDecode(Written.Stdout, TTextEncoding.Utf8, Output) then
       Output := DecodeAnyway(Written.Stdout, TTextEncoding.Cp932);
+    if IsWindows then
+      Output := Output.Replace(#13#10, #10);
     Result := Integer(Written.Status.Code);
     if Written.Status.Kind = TExitKind.Signaled then
       Result := 128 + Written.Status.SignalNumber;

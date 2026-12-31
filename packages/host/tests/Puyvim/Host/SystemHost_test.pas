@@ -111,6 +111,40 @@ begin
   end;
 end;
 
+// Only useful without the rights of root
+[Test]
+procedure TellsOfMissingRights;
+begin
+  if IsWindows then
+    Exit;
+  var Folder := NewFolder;
+  var Path := TPath.Combine(Folder, 'a.txt');
+  try
+    var Host := TSystemHost.Create;
+    TFile.WriteAllText(Path, 'one');
+    TFile.SetPermissions(Folder, [TFilePermission.fpOwnerRead, TFilePermission.fpOwnerExecute]);
+    // The folder takes no new files, but the file itself can be changed
+    Host.WriteFile(Path, Bytes('two'), '');
+    Assert(TFile.ReadAllText(Path) = 'two');
+    TFile.SetPermissions(Path, []);
+    var Text: TBytes := nil;
+    var Failed := False;
+    try
+      Host.TryReadFile(Path, Text);
+    except
+      on EHostError do
+        Failed := True;
+    end;
+    Assert(Failed <> Host.IsWritable(Path));
+  finally
+    TFile.SetPermissions(
+      Folder,
+      [TFilePermission.fpOwnerRead, TFilePermission.fpOwnerWrite, TFilePermission.fpOwnerExecute]
+    );
+    TDirectory.Delete(Folder, True);
+  end;
+end;
+
 [Test]
 procedure ChangesPrivateFiles;
 begin
@@ -144,7 +178,9 @@ begin
   if IsWindows then
   begin
     Assert(Host.RunFilter('', 'sort', 'b'#10'a'#10, Output) = 0);
-    Assert(Output.Replace(#13, '') = 'a'#10'b'#10);
+    Assert(Output = 'a'#10'b'#10);
+    Assert(Host.RunFilter('', 'if "a b"=="a b" (echo "x y")', '', Output) = 0);
+    Assert(Output = '"x y"'#10);
     Assert(Host.RunFilter('', 'exit 3', '', Output) = 3);
     Exit;
   end;
