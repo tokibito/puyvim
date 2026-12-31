@@ -11,8 +11,11 @@ Puy is fixed at 0.4.0 in `puy.toml` (see the README for installing it).
 puy fmt                       # format; `puy fmt --check` only checks
 puy build                     # dist/linux-x64/puyvim; --target windows-x64, macos-arm64 and others work on Linux, too
 puy test                      # the tests of all packages
-puy test packages/core        # of one package
+(cd packages/core && puy test)   # of one package; `puy test packages/core` does not find the units in tests/
 puy test --filter Buffer_test # whose names contain the text
+python3 tests/terminal.py     # the built program in a real terminal; run `puy build` before
+tests/install.sh              # install.sh, with a made-up release; tests/install.ps1 is the same for Windows
+.github/pack.sh               # the archives of a release, in dist/release
 puy doc Puy.Console           # the declarations of a unit of the standard library
 puy help diff                 # what differs from Delphi
 ```

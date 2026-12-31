@@ -1,0 +1,48 @@
+[words]
+constant = "true false inf nan"
+
+[[rule]]
+start = '#'
+end = '$'
+role = "comment"
+one_line = true
+
+[[rule]]
+match = '^\s*\[\[?[^]]*\]\]?'
+role = "title"
+
+[[rule]]
+start = '"""'
+end = '"""'
+skip = '\\.'
+role = "string"
+
+[[rule]]
+start = "'''"
+end = "'''"
+role = "string"
+
+[[rule]]
+match = '("[^"]*"|[a-zA-Z0-9_.-])+\ze\s*\='
+role = "type"
+
+[[rule]]
+start = '"'
+end = '"'
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+start = "'"
+end = "'"
+role = "string"
+one_line = true
+
+[[rule]]
+match = '\d{4}-\d\d-\d\d([T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)?)?'
+role = "number"
+
+[[rule]]
+match = '[+-]?(0x[0-9a-fA-F_]+|0o[0-7_]+|0b[01_]+|\d[0-9_]*(\.[0-9_]+)?([eE][+-]?\d+)?)'
+role = "number"

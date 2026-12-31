@@ -1,0 +1,949 @@
+=== patterns/search: /\d\+<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,3 mode n
+search \d\+
+=== patterns/search: /\d\d<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,8 mode n
+search \d\d
+=== patterns/search: /\<bar<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,11 mode n
+search \<bar
+=== patterns/search: /bar\><CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search bar\>
+=== patterns/search: /bar\C<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,11 mode n
+search bar\C
+=== patterns/search: /\cbar\><CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,17 mode n
+search \cbar\>
+=== patterns/search: /\CBAR<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,17 mode n
+search \CBAR
+=== patterns/search: /[xy]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,20 mode n
+search [xy]
+=== patterns/search: /[^a-zA-Z .]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,10 mode n
+search [^a-zA-Z .]
+=== patterns/search: /[[:upper:]]\+<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,17 mode n
+search [[:upper:]]\+
+=== patterns/search: /(brown)<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,10 mode n
+search (brown)
+=== patterns/search: /\v\(brown\)<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,10 mode n
+search \v\(brown\)
+=== patterns/search: /\v(brown)<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,11 mode n
+search \v(brown)
+=== patterns/search: /\v<b\w+<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,11 mode n
+search \v<b\w+
+=== patterns/search: /\vfoo(1|22)<CR>n
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,5 mode n
+search \vfoo(1|22)
+=== patterns/search: /foo\(1\|22\)<CR>n
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,5 mode n
+search foo\(1\|22\)
+=== patterns/search: /foo\%(1\|22\)<CR>n
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,5 mode n
+search foo\%(1\|22\)
+=== patterns/search: /a+b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,2 mode n
+search a+b
+=== patterns/search: /a\+b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,13 mode n
+search a\+b
+=== patterns/search: /\va+b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,13 mode n
+search \va+b
+=== patterns/search: /a.b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,2 mode n
+search a.b
+=== patterns/search: /a\.b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,9 mode n
+search a\.b
+=== patterns/search: /\Va.b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,9 mode n
+search \Va.b
+=== patterns/search: /\V\.b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,10 mode n
+search \V\.b
+=== patterns/search: /\Ma.b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,9 mode n
+search \Ma.b
+=== patterns/search: /[x]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,20 mode n
+search [x]
+=== patterns/search: /\[x]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,8 mode n
+search \[x]
+=== patterns/search: /{y}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,12 mode n
+search {y}
+=== patterns/search: /\v\{y\}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,12 mode n
+search \v\{y\}
+=== patterns/search: /\~z<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,16 mode n
+search \~z
+=== patterns/search: /テスト<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 4,4 mode n
+search テスト
+=== patterns/search: /[あ-ん]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search [あ-ん]
+=== patterns/search: /[ァ-ヶ]\+/e<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 4,6 mode n
+search [ァ-ヶ]\+
+=== patterns/search: /\w\+/e<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,2 mode n
+search \w\+
+=== patterns/search: /\k\+$<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,17 mode n
+search \k\+$
+=== patterns/search: /\s\+$<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \s\+$
+=== patterns/search: /^\s\+<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,0 mode n
+search ^\s\+
+=== patterns/search: /^$<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 6,0 mode n
+search ^$
+=== patterns/search: /\t<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 7,3 mode n
+search \t
+=== patterns/search: /\\n<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,6 mode n
+search \\n
+=== patterns/search: /X\zsb<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,2 mode n
+search X\zsb
+=== patterns/search: /a\zeX<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,0 mode n
+search a\zeX
+=== patterns/search: /\(foo\)\@<=22<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,8 mode n
+search \(foo\)\@<=22
+=== patterns/search: /\(foo\)\@<!\d<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,9 mode n
+search \(foo\)\@<!\d
+=== patterns/search: /foo\d\@!<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search foo\d\@!
+=== patterns/search: /foo\(22\)\@=<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,5 mode n
+search foo\(22\)\@=
+=== patterns/search: /fo\{2}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,0 mode n
+search fo\{2}
+=== patterns/search: /fo\{-}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,18 mode n
+search fo\{-}
+=== patterns/search: /o\{1,}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,13 mode n
+search o\{1,}
+=== patterns/search: /o\{,2}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,1 mode n
+search o\{,2}
+=== patterns/search: /\v(o)\1<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,1 mode n
+search \v(o)\1
+=== patterns/search: /.\{-}b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,0 mode n
+search .\{-}b
+=== patterns/search: /\%2l.<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,0 mode n
+search \%2l.
+=== patterns/search: /\%>2lb<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,4 mode n
+search \%>2lb
+=== patterns/search: /\%5c.<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,4 mode n
+search \%5c.
+=== patterns/search: /\%9v.<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,8 mode n
+search \%9v.
+=== patterns/search: /\%^<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \%^
+=== patterns/search: /\%$<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 7,10 mode n
+search \%$
+=== patterns/search: /\u\l\+<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 5,1 mode n
+search \u\l\+
+=== patterns/search: /\a\+\n<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,17 mode n
+search \a\+\n
+=== patterns/search: /\_s\+a<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,19 mode n
+search \_s\+a
+=== patterns/search: /fox\.\nfoo<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,18 mode n
+search fox\.\nfoo
+=== patterns/search: /\vfox.\nfoo<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,18 mode n
+search \vfox.\nfoo
+=== patterns/search: /\e<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \e
+=== patterns/search: /bar\|end<CR>nn
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,11 mode n
+search bar\|end
+=== patterns/search: /.*foo\&.*BAR<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,0 mode n
+search .*foo\&.*BAR
+=== patterns/search: /\%[quick]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,1 mode n
+search \%[quick]
+=== patterns/search: /qu\%[xyz]i<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,4 mode n
+search qu\%[xyz]i
+=== patterns/search: /\vq(u(i))ck<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,4 mode n
+search \vq(u(i))ck
+=== patterns/search: /\d*<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,1 mode n
+search \d*
+=== patterns/search: /x\=<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,1 mode n
+search x\=
+=== patterns/search: /\x\{4}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \x\{4}
+=== patterns/search: /\%u65e5<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 4,0 mode n
+search \%u65e5
+=== patterns/search: /a\{3}\|b<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,11 mode n
+search a\{3}\|b
+=== patterns/search: /\v%(a|b)+c<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \v%(a|b)+c
+=== patterns/search: /\(a\|X\)*b/e<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,11 mode n
+search \(a\|X\)*b
+=== patterns/search: /[]x]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,20 mode n
+search []x]
+=== patterns/search: /[a\-z]\+<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,12 mode n
+search [a\-z]\+
+=== patterns/search: /[\t]<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 7,3 mode n
+search [\t]
+=== patterns/search: /\([a-z]\)\1<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 2,1 mode n
+search \([a-z]\)\1
+=== patterns/search: /*<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search *
+=== patterns/search: /^*<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search ^*
+=== patterns/search: /\(<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \(
+=== patterns/search: /\)<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \)
+=== patterns/search: /[<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 3,8 mode n
+search [
+=== patterns/search: /a\{x}<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search a\{x}
+=== patterns/search: /a**<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search a**
+=== patterns/search: /\v(<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \v(
+=== patterns/search: /\z<CR>
+|The quick (brown) fox.
+|foo1 foo22 bar_3 BAR
+|  a+b=c [x] {y} ~z
+|日本語 テスト カナ
+|aXbXc \n a.b ab
+|
+|end^Iof line
+cursor 1,0 mode n
+search \z
+=== patterns/case: /foo<CR>
+|foo Foo FOO
+|bar
+cursor 1,4 mode n
+search foo
+=== patterns/case: /Foo<CR>
+|foo Foo FOO
+|bar
+cursor 1,4 mode n
+search Foo
+=== patterns/case: /foo\C<CR>n
+|foo Foo FOO
+|bar
+cursor 1,0 mode n
+search foo\C
+=== patterns/case: /FOO<CR>
+|foo Foo FOO
+|bar
+cursor 1,8 mode n
+search FOO
+=== patterns/case: /\cFoo<CR>n
+|foo Foo FOO
+|bar
+cursor 1,8 mode n
+search \cFoo
+=== patterns/case: *
+|foo Foo FOO
+|bar
+cursor 1,4 mode n
+search \<foo\>
+=== patterns/case: w*
+|foo Foo FOO
+|bar
+cursor 1,8 mode n
+search \<Foo\>
+=== patterns/case: :s/foo/x/g<CR>
+|x x x
+|bar
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== patterns/case: :s/Foo/x/g<CR>
+|foo x FOO
+|bar
+cursor 1,0 mode n
+search Foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== patterns/case: :%s/\Cfoo/x/g<CR>
+|x Foo FOO
+|bar
+cursor 1,0 mode n
+search \Cfoo
+mark [ 1,0
+mark ] 2,0
+mark . 1

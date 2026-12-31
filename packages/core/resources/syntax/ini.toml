@@ -1,0 +1,28 @@
+ignore_case = true
+
+[words]
+constant = "true false yes no on off none"
+
+[[rule]]
+match = '^\s*[;#].*$'
+role = "comment"
+
+[[rule]]
+match = '^\s*\[[^]]*\]'
+role = "title"
+
+[[rule]]
+match = '^\s*[^=:;#[ \t][^=:]*\ze[=:]'
+role = "type"
+
+[[rule]]
+match = '"[^"]*"'
+role = "string"
+
+[[rule]]
+match = '\s\zs[;#].*$'
+role = "comment"
+
+[[rule]]
+match = '<\d+(\.\d+)*>'
+role = "number"

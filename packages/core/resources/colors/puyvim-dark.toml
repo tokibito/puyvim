@@ -1,0 +1,59 @@
+name = "puyvim-dark"
+background = "dark"
+
+[palette]
+base = "#1B1F27"
+raised = "#252A34"
+higher = "#343B49"
+text = "#D8DCE4"
+quiet = "#8A93A5"
+blue = "#8FB4F0"
+green = "#A5C78B"
+amber = "#E3B071"
+teal = "#6EC5C0"
+purple = "#D3A6E3"
+red = "#F08A84"
+
+# A role has a color of the palette, or a table with `fg`, `bg`, `bold`, `italic`, `underline` and `reverse`
+[roles]
+plain = { fg = "text", bg = "base" }
+comment = "quiet"
+keyword = "blue"
+string = "green"
+number = "amber"
+type = "teal"
+function = "purple"
+constant = "amber"
+operator = "text"
+preprocessor = "blue"
+tag = "blue"
+title = { fg = "blue", bold = true }
+emphasis = { fg = "text", bold = true }
+added = "green"
+removed = "red"
+changed = "amber"
+error = { fg = "red", underline = true }
+todo = { fg = "amber", bold = true, underline = true }
+non_text = "quiet"
+line_number = "quiet"
+current_line_number = "text"
+status_line = { fg = "text", bg = "higher", bold = true }
+other_status_line = { fg = "quiet", bg = "raised" }
+separator = { fg = "quiet", bg = "raised" }
+tab_line = { fg = "quiet", bg = "raised" }
+current_tab = { fg = "text", bg = "base", bold = true }
+message = "text"
+warning = "amber"
+error_message = { fg = "red", bold = true }
+prompt = "text"
+menu = { fg = "text", bg = "raised" }
+current_menu_item = { fg = "base", bg = "blue", bold = true }
+mode = { fg = "text", bold = true }
+
+# What lies over a role
+[marks]
+cursor_line = { bg = "raised" }
+selected = { bg = "#3D4A63" }
+found = { fg = "base", bg = "amber", underline = true }
+found_now = { fg = "base", bg = "green", bold = true, underline = true }
+bracket = { bg = "#3D4A63", bold = true, underline = true }

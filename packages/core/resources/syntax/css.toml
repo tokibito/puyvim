@@ -1,0 +1,62 @@
+word_characters = "-"
+
+[[rule]]
+start = '/\*'
+end = '\*/'
+role = "comment"
+
+[[rule]]
+start = '//'
+end = '$'
+role = "comment"
+one_line = true
+
+[[rule]]
+start = '"'
+end = '"'
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+start = "'"
+end = "'"
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+match = '\@[a-zA-Z-]+'
+role = "keyword"
+
+[[rule]]
+match = '!important'
+role = "keyword"
+
+[[rule]]
+match = '#\x{3,8}>\ze\s*[;, )}!]|#\x{3,8}$'
+role = "number"
+
+[[rule]]
+match = '-?(\d+(\.\d+)?|\.\d+)(\%|[a-z]+)?'
+role = "number"
+
+[[rule]]
+match = '(--|\$)[a-zA-Z0-9_-]+'
+role = "constant"
+
+[[rule]]
+match = '[a-zA-Z-]+\ze\s*:([^{]*$|[^{;]*;)'
+role = "type"
+
+[[rule]]
+match = '[a-zA-Z-]+\ze\('
+role = "function"
+
+[[rule]]
+match = '[.#][a-zA-Z_][a-zA-Z0-9_-]*'
+role = "tag"
+
+[[rule]]
+match = '::?[a-zA-Z-]+'
+role = "preprocessor"

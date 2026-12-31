@@ -1,0 +1,9 @@
+[[group]]
+name = "search"
+text = ["The quick (brown) fox.", "foo1 foo22 bar_3 BAR", "  a+b=c [x] {y} ~z", "日本語 テスト カナ", "aXbXc \\n a.b ab", "", "end\tof line"]
+keys = ["/\\d\\+<CR>", "/\\d\\d<CR>", "/\\<bar<CR>", "/bar\\><CR>", "/bar\\C<CR>", "/\\cbar\\><CR>", "/\\CBAR<CR>", "/[xy]<CR>", "/[^a-zA-Z .]<CR>", "/[[:upper:]]\\+<CR>", "/(brown)<CR>", "/\\v\\(brown\\)<CR>", "/\\v(brown)<CR>", "/\\v<b\\w+<CR>", "/\\vfoo(1|22)<CR>n", "/foo\\(1\\|22\\)<CR>n", "/foo\\%(1\\|22\\)<CR>n", "/a+b<CR>", "/a\\+b<CR>", "/\\va+b<CR>", "/a.b<CR>", "/a\\.b<CR>", "/\\Va.b<CR>", "/\\V\\.b<CR>", "/\\Ma.b<CR>", "/[x]<CR>", "/\\[x]<CR>", "/{y}<CR>", "/\\v\\{y\\}<CR>", "/\\~z<CR>", "/テスト<CR>", "/[あ-ん]<CR>", "/[ァ-ヶ]\\+/e<CR>", "/\\w\\+/e<CR>", "/\\k\\+$<CR>", "/\\s\\+$<CR>", "/^\\s\\+<CR>", "/^$<CR>", "/\\t<CR>", "/\\\\n<CR>", "/X\\zsb<CR>", "/a\\zeX<CR>", "/\\(foo\\)\\@<=22<CR>", "/\\(foo\\)\\@<!\\d<CR>", "/foo\\d\\@!<CR>", "/foo\\(22\\)\\@=<CR>", "/fo\\{2}<CR>", "/fo\\{-}<CR>", "/o\\{1,}<CR>", "/o\\{,2}<CR>", "/\\v(o)\\1<CR>", "/.\\{-}b<CR>", "/\\%2l.<CR>", "/\\%>2lb<CR>", "/\\%5c.<CR>", "/\\%9v.<CR>", "/\\%^<CR>", "/\\%$<CR>", "/\\u\\l\\+<CR>", "/\\a\\+\\n<CR>", "/\\_s\\+a<CR>", "/fox\\.\\nfoo<CR>", "/\\vfox.\\nfoo<CR>", "/\\e<CR>", "/bar\\|end<CR>nn", "/.*foo\\&.*BAR<CR>", "/\\%[quick]<CR>", "/qu\\%[xyz]i<CR>", "/\\vq(u(i))ck<CR>", "/\\d*<CR>", "/x\\=<CR>", "/\\x\\{4}<CR>", "/\\%u65e5<CR>", "/a\\{3}\\|b<CR>", "/\\v%(a|b)+c<CR>", "/\\(a\\|X\\)*b/e<CR>", "/[]x]<CR>", "/[a\\-z]\\+<CR>", "/[\\t]<CR>", "/\\([a-z]\\)\\1<CR>", "/*<CR>", "/^*<CR>", "/\\(<CR>", "/\\)<CR>", "/[<CR>", "/a\\{x}<CR>", "/a**<CR>", "/\\v(<CR>", "/\\z<CR>"]
+[[group]]
+name = "case"
+text = ["foo Foo FOO", "bar"]
+setup = ["set ic scs"]
+keys = ["/foo<CR>", "/Foo<CR>", "/foo\\C<CR>n", "/FOO<CR>", "/\\cFoo<CR>n", "*", "w*", ":s/foo/x/g<CR>", ":s/Foo/x/g<CR>", ":%s/\\Cfoo/x/g<CR>"]

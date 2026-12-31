@@ -1,0 +1,50 @@
+word_characters = "-"
+
+[[rule]]
+start = '\<!--'
+end = '--\>'
+role = "comment"
+
+[[rule]]
+start = '\<!\[CDATA\['
+end = '\]\]\>'
+role = "string"
+end_role = "preprocessor"
+
+[[rule]]
+start = '\<\?'
+end = '\?\>'
+role = "preprocessor"
+
+[[rule]]
+start = '\<!'
+end = '\>'
+role = "preprocessor"
+
+[[rule]]
+start = '\</?[a-zA-Z_][a-zA-Z0-9_.:-]*'
+end = '/?\>'
+role = "plain"
+end_role = "tag"
+name = "tag"
+
+[[rule]]
+start = '"'
+end = '"'
+in = "tag"
+role = "string"
+
+[[rule]]
+start = "'"
+end = "'"
+in = "tag"
+role = "string"
+
+[[rule]]
+match = '[a-zA-Z_:@#][a-zA-Z0-9_:.@-]*'
+in = "tag"
+role = "type"
+
+[[rule]]
+match = '\&(#\d+|#x\x+|\w+);'
+role = "constant"

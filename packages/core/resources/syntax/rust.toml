@@ -1,0 +1,76 @@
+[words]
+keyword = "as async await break const continue crate dyn else enum extern fn for if impl in let loop macro match mod move mut pub ref return static struct super trait type unsafe use where while yield"
+type = "bool char f32 f64 i8 i16 i32 i64 i128 isize str u8 u16 u32 u64 u128 usize Self Box Option Result String Vec Rc Arc Cell RefCell HashMap HashSet BTreeMap"
+constant = "true false self None Some Ok Err"
+
+[[rule]]
+start = '/\*'
+end = '\*/'
+role = "comment"
+name = "comment"
+nested = true
+
+[[rule]]
+start = '//'
+end = '$'
+role = "comment"
+name = "comment"
+one_line = true
+
+[[rule]]
+match = '<(TODO|FIXME|XXX)>'
+in = "comment"
+role = "todo"
+
+[[rule]]
+start = 'b?r#+"'
+end = '"#+'
+role = "string"
+
+[[rule]]
+start = 'b?r"'
+end = '"'
+role = "string"
+
+[[rule]]
+start = 'b?"'
+end = '"'
+skip = '\\.'
+role = "string"
+
+[[rule]]
+match = "b?'(\\\\[^']+|[^'\\\\])'"
+role = "string"
+
+[[rule]]
+match = "'\\h\\w*"
+role = "preprocessor"
+
+[[rule]]
+start = '#!?\['
+end = '\]'
+role = "preprocessor"
+
+[[rule]]
+match = '0x[0-9a-fA-F_]+\w*|0b[01_]+\w*|0o[0-7_]+\w*'
+role = "number"
+
+[[rule]]
+match = '\d[0-9_]*(\.\d[0-9_]*)?([eE][+-]?\d+)?([iuf]\d+|[iu]size)?'
+role = "number"
+
+[[rule]]
+match = '\h\w*!'
+role = "preprocessor"
+
+[[rule]]
+match = '\h\w*\ze(::\<|\()'
+role = "function"
+
+[[rule]]
+match = '<\u\w*'
+role = "type"
+
+[[rule]]
+match = '[-+*/=<>%!&|^~?:.,;]+'
+role = "operator"

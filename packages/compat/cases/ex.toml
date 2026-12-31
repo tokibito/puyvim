@@ -1,0 +1,34 @@
+[[group]]
+name = "ranges"
+text = ["one", "two", "three", "four", "five", "six"]
+at = [3, 1]
+keys = [":d<CR>", ":2d<CR>", ":2,4d<CR>", ":.,.+1d<CR>", ":.,$d<CR>", ":%d<CR>", ":$d<CR>", ":-1d<CR>", ":+d<CR>", ":+2d<CR>", ":1,2d|d<CR>", ":/fi/d<CR>", ":?one?d<CR>", ":/fi/,$d<CR>", ":2,/fi/d<CR>", ":2;+1d<CR>", ":,5d<CR>", ":2,d<CR>", "ma:1,'ad<CR>", ":d 2<CR>", ":d x<CR>", ":2,3d x<CR>\"xp", ":1,3y<CR>P", ":y x 2<CR>\"xp", ":2<CR>", ":$<CR>", ":99<CR>", ":/five/<CR>", ":+1<CR>", ":2,4<CR>", ":2|d<CR>", ":4,2d<CR>", ":5,99d<CR>", ":2+2d<CR>", ":$-1d<CR>", ":.,'xd<CR>", "3:d<CR>", ":2,3delete<CR>", ":d<CR>@:", ":d<CR>2@:", ":d<CR>@:@@", ":1d<CR>j:<Up><CR>"]
+[[group]]
+name = "editing"
+text = ["one", "  two", "three", "\tfour", "five", "six"]
+at = [2, 2]
+keys = [":m0<CR>", ":m$<CR>", ":m+1<CR>", ":m-2<CR>", ":2,3m$<CR>", ":2,3m0<CR>", ":2,3m4<CR>", ":2,4m3<CR>", ":t.<CR>", ":t0<CR>", ":t$<CR>", ":2,3t$<CR>", ":2,3co0<CR>", ":2,3t2<CR>", "yy:pu<CR>", "yy:pu!<CR>", "yy:0pu<CR>", "yy:$pu<CR>", "yw:pu<CR>", "\"xyy:pu x<CR>", ":j<CR>", ":1,3j<CR>", ":1,3j!<CR>", ":j3<CR>", ":2,4><CR>", ":2,4>><CR>", ":2,4<lt><CR>", ":><CR>", ":> 3<CR>", ":norm Ax<CR>", ":%norm Ax<CR>", ":2,4norm Ax<CR>", ":2,4norm! Ix<CR>", ":%norm! dw<CR>", ":%norm fzdw<CR>", ":norm ihello<CR>.", ":2,3norm dd<CR>", "ma:'a,$d<CR>", ":k x<CR>gg'xdd", ":2,3d<CR>u", ":%norm Ax<CR>u", ":2ka<CR>G'a", "dd:u<CR>", "ma:m$<CR>'a", "ma:1,3m$<CR>'a", ":2,3j<CR>u"]
+[[group]]
+name = "substitute"
+text = ["foo bar foo", "Foo  baz", "a/b/c", "x.y.z", "aaa", "", "foo foo foo"]
+keys = [":s/foo/X/<CR>", ":s/foo/X/g<CR>", ":%s/foo/X/<CR>", ":%s/foo/X/g<CR>", ":%s/foo/X/gi<CR>", ":%s/foo<CR>", ":s/foo//g<CR>", ":%s/\\<foo\\>/[&]/g<CR>", ":%s/\\(\\w\\+\\) \\+\\(\\w\\+\\)/\\2 \\1/<CR>", ":s/foo/\\u&/g<CR>", ":s/\\w\\+/\\u&/g<CR>", ":s/\\w\\+/\\U&/<CR>", ":s/\\(f\\)\\(oo\\)/\\U\\1\\E\\2/g<CR>", ":s/bar/\\r/<CR>", ":s/ /\\r/g<CR>", ":%s/$/;/<CR>", ":%s/^/> /<CR>", ":%s/x*/-/g<CR>", ":5s/a*/-/g<CR>", ":5s/a/b/g<CR>", ":3s#/#-#g<CR>", ":3s/\\//-/g<CR>", ":3s+/+\\++g<CR>", ":4s/./X/g<CR>", ":4s/\\./X/g<CR>", ":s/foo/X/|s/bar/Y/<CR>", ":s/foo/X/<CR>j:s<CR>", ":s/foo/X/<CR>:&&<CR>", ":s/foo/X/g<CR>u:s<CR>", ":s/foo/X/g<CR>u:&&<CR>", ":s/foo/X/<CR>G&", ":s/foo/X/<CR>g&", ":s/foo/X/<CR>:7&&g<CR>", ":s/bar/Q/<CR>:s/foo/a~b/<CR>:s/foo/~c/<CR>", ":%s/\\n//<CR>", ":%s/\\n/,/<CR>", ":1,2s/\\n/ /<CR>", ":%s/o\\nF/X/<CR>", ":%s/zzz/y/<CR>", ":%s/zzz/y/e<CR>", ":s/foo/X/ 3<CR>", ":%s/foo/X/n<CR>", "/foo<CR>:s//X/<CR>", ":s/foo/X/<CR>u", ":%s/foo/X/g<CR>u", ":%s/foo/X/g<CR>n", ":%s/\\vfo{2}/X/g<CR>", ":%s/\\cFOO/X/g<CR>", ":%s/foo\\zs\\ze /!/g<CR>", ":s/o/0/g<CR>``", ":s/bar/\\t/<CR>", ":s/bar/a\\\\b/<CR>", ":s/bar/a\\&b/<CR>", ":s/foo/X/&<CR>", ":s/f\\(o\\)\\(x\\)*/[\\1\\2]/<CR>", ":2,4s/$/!/<CR>", ":s/bar/\\n/<CR>"]
+[[group]]
+name = "substitute with questions"
+text = ["foo bar foo", "Foo  baz", "foo foo foo"]
+skip = ["mark [", "mark ]", "mark ."]
+keys = [":%s/foo/X/gc<CR>ynyq", ":%s/foo/X/gc<CR>a", ":%s/foo/X/gc<CR>nl", ":%s/foo/X/gc<CR>nnyyy", ":%s/foo/X/c<CR>yy", ":%s/foo/X/gc<CR>q"]
+[[group]]
+name = "global"
+text = ["one a", "two", "three a", "four", "five a", "six a"]
+at = [4, 0]
+keys = [":g/a/d<CR>", ":v/a/d<CR>", ":g!/a/d<CR>", ":g/a/s/a/X/<CR>", ":g/a/s//X/<CR>", ":g/a/norm Ax<CR>", ":g/a/m0<CR>", ":g/a/t.<CR>", ":g/a/j<CR>", ":g/^/m0<CR>", ":2,4g/a/d<CR>", ":g/a/d|s/$/!/<CR>", ":g/zzz/d<CR>", ":g/a/norm dd<CR>", ":g/a/.,+1d<CR>", ":g/a/y A<CR>G\"ap", ":g#a#d<CR>", ":g/two/+1d<CR>", ":g/a/-1j<CR>", ":g/a/norm! oX<CR>", ":g/a/>|s/a/b/<CR>", ":g/a/d<CR>``", ":v/a/s/$/-/<CR>", ":g/a/co$<CR>"]
+[[group]]
+name = "sort"
+text = ["b 10", "a 9", "C 2", "a 9", "", "x -5", "b 1"]
+keys = [":sort<CR>", ":sort!<CR>", ":sort n<CR>", ":sort! n<CR>", ":sort i<CR>", ":sort u<CR>", ":sort iu<CR>", ":2,4sort<CR>", ":sort /\\w /<CR>", ":sort /\\d/ r<CR>", ":sort nu<CR>", ":sort<CR>u", ":sort x<CR>"]
+[[group]]
+name = "retab"
+skip = ["mark ."]
+text = ["\tfoo", "a\tb", "        x  y", "   \tz"]
+setup = ["set ts=4"]
+keys = [":set et|retab<CR>", ":retab 8<CR>", ":retab!<CR>", ":retab<CR>"]

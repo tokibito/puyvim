@@ -1,0 +1,8 @@
+[[group]]
+name = "macros"
+text = ["1 foo", "2 foo", "3 foo", "4 foo", "5"]
+keys = ["qaxjq@a", "qaxjq2@a", "qaxjq9@a", "qaxjq@a@@", "qaA!<Esc>jq3@a", "qalld$0jq9@a", "qa0<C-a>jq2@a", "qayyp<C-a>q3@a", "qaxq\"ap", "qaxjqqAxjqgg@a", "qaxjq@au", "qaxjq3@au", "qaxjq3@auu", "qaciwX<Esc>jq2@a.", "qadwq@a.", "qa9l9lxjq@a", "0y$j@0", "\"ayyj@a", "qaxjqqb@a@aqgg@b", "qaix<Esc>jqG@a", "qa/foo<CR>xq2@a", "qa:s/foo/bar/<CR>jq2@a", "xj.j.", "xj3.", "3xj.", "3xj2.", "ddj.", "wdwj0w.", "Ax<Esc>j.j.", ":s/o/0/<CR>j.", "ma5G'a.", "xu.", "dwu.j.", "~j.", "3~j2.", "Jj.", "rxj.", ">>j.", "ddp.", "yyp.", "\"ayyj\"ap.", "\"1ddj\"1P.", "x\"_ddj.", "<C-a>j.", "5<C-a>j.", "5<C-a>j3.", "guu.", "gUwj.", "d/foo<CR>.", "dfoj.", "dtoj.", "dfo;.", "cfoX<Esc>j0.", "ct X<Esc>j0."]
+[[group]]
+name = "registers"
+text = ["one two three four", "second", "third", "fourth"]
+keys = ["dwdwdwP", "dwp", "ddjdd\"1P\"2P", "yyjdd\"0P", "ywdd\"-P", "\"adw\"bdw\"aP\"bP", "\"adw\"Adw\"aP", "\"ayy\"Adw\"aP", "\"adw\"Ayy\"aP", "\"_ddP", "yw\"_dwP", "dd\"1p", "ddyw\"1P", "d2w\"-P", "dwyy\"-p", "\"adwP", "ddddddP\"2P\"3P", "dj\"1P", "d)\"1P", "d%", "d/two<CR>\"1P\"-P", "cwX<Esc>\"-p", "ccX<Esc>\"1p", "xp", "xP", "2xp", "x\"-p", "\"ayw\"byw\"ap", "yyVjp", "yyjVpp", "ywwviwpp", "ywwviwPp"]

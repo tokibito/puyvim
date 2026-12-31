@@ -1,0 +1,43 @@
+word_characters = "-"
+
+[words]
+keyword = "define else endef endif export ifdef ifeq ifndef ifneq include override private undefine unexport vpath"
+
+[[rule]]
+start = '#'
+end = '$'
+role = "comment"
+one_line = true
+
+[[rule]]
+match = '\$\([a-z-]+\ze\s'
+role = "function"
+
+[[rule]]
+match = '\$(\([^()]*\)|\{[^{}]*\}|.)'
+role = "preprocessor"
+
+[[rule]]
+match = '^[^\t#=$ ][^#=]*\ze::?(\=)@!'
+role = "title"
+
+[[rule]]
+match = '^\s*[a-zA-Z0-9_.-]+\ze\s*([:+?!]|::)?\='
+role = "type"
+
+[[rule]]
+match = '^\t\zs[-@+]+'
+role = "keyword"
+
+[[rule]]
+start = '"'
+end = '"'
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+start = "'"
+end = "'"
+role = "string"
+one_line = true

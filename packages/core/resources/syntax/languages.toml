@@ -1,0 +1,100 @@
+# How to find the language of a file: by its name, its extension or its first line. The options are those of the settings.
+
+[pascal]
+extensions = ["pas", "pp", "dpr", "dpk", "lpr", "inc", "dfm", "lfm"]
+first_line = '^#!.*<puy>'
+options = { indent_width = 2, expand_tab = true, auto_indent = true, smart_indent = true }
+
+[python]
+extensions = ["py", "pyw", "pyi"]
+file_names = ["SConstruct", "SConscript"]
+first_line = '^#!.*<python'
+options = { indent_width = 4, soft_tab_width = 4, tab_width = 8, expand_tab = true, auto_indent = true, smart_indent = true }
+
+[javascript]
+extensions = ["js", "mjs", "cjs", "jsx"]
+first_line = '^#!.*<(node|deno|bun)>'
+options = { auto_indent = true, smart_indent = true }
+
+[typescript]
+extensions = ["ts", "mts", "cts", "tsx"]
+options = { auto_indent = true, smart_indent = true }
+
+[c]
+extensions = ["c", "h", "cc", "cpp", "cxx", "hpp", "hh"]
+options = { auto_indent = true, smart_indent = true }
+
+[rust]
+extensions = ["rs"]
+options = { indent_width = 4, soft_tab_width = 4, expand_tab = true, auto_indent = true, smart_indent = true }
+
+[go]
+extensions = ["go"]
+options = { auto_indent = true, smart_indent = true }
+
+[sh]
+extensions = ["sh", "bash", "zsh", "ksh"]
+file_names = [".bashrc", ".bash_profile", ".profile", ".zshrc", ".zprofile", "PKGBUILD"]
+first_line = '^#!.*<(sh|bash|zsh|ksh|dash)>'
+options = { auto_indent = true, smart_indent = true }
+
+[sql]
+extensions = ["sql"]
+options = { auto_indent = true }
+
+[html]
+extensions = ["html", "htm", "xhtml", "vue"]
+first_line = '\c^\s*\<(!doctype html|html)>'
+options = { auto_indent = true }
+
+[css]
+extensions = ["css", "scss", "less"]
+options = { auto_indent = true, smart_indent = true }
+
+[xml]
+extensions = ["xml", "xsl", "xslt", "xsd", "svg", "plist", "rss", "csproj", "dproj", "lpi"]
+first_line = '^\<\?xml'
+options = { auto_indent = true }
+
+[markdown]
+extensions = ["md", "markdown", "mkd"]
+options = { auto_indent = true }
+
+[json]
+extensions = ["json", "jsonc", "webmanifest"]
+file_names = [".eslintrc", ".babelrc"]
+options = { auto_indent = true, smart_indent = true }
+
+[toml]
+extensions = ["toml"]
+file_names = ["Cargo.lock", "puy.lock", "uv.lock", "poetry.lock"]
+options = { auto_indent = true, smart_indent = true }
+
+[yaml]
+extensions = ["yaml", "yml"]
+file_names = [".clang-format"]
+first_line = '^\%YAML'
+options = { indent_width = 2, soft_tab_width = 2, expand_tab = true, auto_indent = true, smart_indent = true }
+
+[ini]
+extensions = ["ini", "cfg", "conf", "properties", "desktop", "service"]
+file_names = [".editorconfig", ".gitconfig", ".npmrc", "config"]
+options = { auto_indent = true }
+
+[make]
+extensions = ["mk", "mak"]
+file_names = ["Makefile", "makefile", "GNUmakefile", "Makefile.*"]
+options = { expand_tab = false, soft_tab_width = 0, auto_indent = true }
+
+[dockerfile]
+extensions = ["dockerfile"]
+file_names = ["Dockerfile", "Dockerfile.*", "Containerfile"]
+options = { auto_indent = true }
+
+[diff]
+extensions = ["diff", "patch", "rej"]
+first_line = '^(diff |--- |Index: )'
+
+[gitcommit]
+file_names = ["COMMIT_EDITMSG", "MERGE_MSG", "TAG_EDITMSG"]
+options = { text_width = 72 }

@@ -1,0 +1,2421 @@
+=== motions/words: w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,4 mode n
+=== motions/words: 2w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,7 mode n
+=== motions/words: 3w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,8 mode n
+=== motions/words: 4w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,11 mode n
+=== motions/words: 5w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,14 mode n
+=== motions/words: 6w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 2,0 mode n
+=== motions/words: 7w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,2 mode n
+=== motions/words: 9w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,14 mode n
+=== motions/words: 99w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 4,3 mode n
+=== motions/words: W
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,4 mode n
+=== motions/words: 2W
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,14 mode n
+=== motions/words: 3W
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 2,0 mode n
+=== motions/words: e
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,2 mode n
+=== motions/words: 2e
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,6 mode n
+=== motions/words: 5e
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,11 mode n
+=== motions/words: 7e
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,5 mode n
+=== motions/words: E
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,2 mode n
+=== motions/words: 2E
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,11 mode n
+=== motions/words: 9E
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 4,3 mode n
+=== motions/words: wb
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,0 mode n
+=== motions/words: 4wb
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,8 mode n
+=== motions/words: 9wge
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,12 mode n
+=== motions/words: 9wgE
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,12 mode n
+=== motions/words: 9w2ge
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,5 mode n
+=== motions/words: $b
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,14 mode n
+=== motions/words: G$b
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 4,0 mode n
+=== motions/words: G$3b
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,18 mode n
+=== motions/words: G$9b
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,14 mode n
+=== motions/words: G$99b
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,0 mode n
+=== motions/words: G$B
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 4,0 mode n
+=== motions/words: ge
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,0 mode n
+=== motions/words: b
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,0 mode n
+=== motions/words: G$w
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 4,3 mode n
+=== motions/words: G$e
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 4,3 mode n
+=== motions/words: wh
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,3 mode n
+=== motions/words: w9h
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,0 mode n
+=== motions/words: l
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,1 mode n
+=== motions/words: 3l
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,3 mode n
+=== motions/words: 99l
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,16 mode n
+=== motions/words: h
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 1,0 mode n
+=== motions/words: jw
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,2 mode n
+=== motions/words: jjwe
+|foo bar(baz)  qux
+|
+|  next line_1 -- a.b
+|last
+cursor 3,5 mode n
+=== motions/japanese: w
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,3 mode n
+=== motions/japanese: 2w
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,4 mode n
+=== motions/japanese: 3w
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,8 mode n
+=== motions/japanese: 4w
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,9 mode n
+=== motions/japanese: 5w
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,13 mode n
+=== motions/japanese: 6w
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,15 mode n
+=== motions/japanese: 9w
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 2,5 mode n
+=== motions/japanese: e
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,2 mode n
+=== motions/japanese: 3e
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,7 mode n
+=== motions/japanese: $b
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,15 mode n
+=== motions/japanese: $3b
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,9 mode n
+=== motions/japanese: $
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,21 mode n
+=== motions/japanese: fキ
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,5 mode n
+=== motions/japanese: t漢
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,12 mode n
+=== motions/japanese: dw
+|のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,0 mode n
+register " v 日本語
+register - v 日本語
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/japanese: yiw
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,0 mode n
+register " v 日本語
+register 0 v 日本語
+mark [ 1,0
+mark ] 1,2
+=== motions/japanese: wdiw
+|日本語テキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,3 mode n
+register " v の
+register - v の
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== motions/japanese: wdaw
+|日本語テキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,3 mode n
+register " v の
+register - v の
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== motions/japanese: x
+|本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,0 mode n
+register " v 日
+register - v 日
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/japanese: 3x
+|のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,0 mode n
+register " v 日本語
+register - v 日本語
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/japanese: rあ
+|あ本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/japanese: ~
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,1 mode n
+=== motions/japanese: jwdaw
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　half
+cursor 2,5 mode n
+register " v 全角空白 
+register - v 全角空白 
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== motions/japanese: $ge
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,20 mode n
+=== motions/japanese: lll
+|日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,3 mode n
+=== motions/japanese: iあ<Esc>
+|あ日本語のテキスト、カタカナ漢字ABC123。
+|ひらがな　全角空白 half
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== motions/japanese: j4x
+|日本語のテキスト、カタカナ漢字ABC123。
+|　全角空白 half
+cursor 2,0 mode n
+register " v ひらがな
+register - v ひらがな
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== motions/lines: j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 2,8 mode n
+=== motions/lines: 2j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 3,0 mode n
+=== motions/lines: 3j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 4,0 mode n
+=== motions/lines: 4j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 5,1 mode n
+=== motions/lines: 5j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 6,8 mode n
+=== motions/lines: 9j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 6,8 mode n
+=== motions/lines: jjk
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 2,8 mode n
+=== motions/lines: $j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 2,9 mode n
+=== motions/lines: $jj
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 3,0 mode n
+=== motions/lines: $5j
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 6,16 mode n
+=== motions/lines: +
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 2,2 mode n
+=== motions/lines: -
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,8 mode n
+=== motions/lines: 3+
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 4,0 mode n
+=== motions/lines: _
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,0 mode n
+=== motions/lines: 3_
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 3,0 mode n
+=== motions/lines: G
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 6,0 mode n
+=== motions/lines: 3G
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 3,0 mode n
+=== motions/lines: gg
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,0 mode n
+=== motions/lines: Ggg
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,0 mode n
+=== motions/lines: 99G
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 6,0 mode n
+=== motions/lines: 0
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,0 mode n
+=== motions/lines: ^
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,0 mode n
+=== motions/lines: $
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,12 mode n
+=== motions/lines: 3$
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 3,0 mode n
+=== motions/lines: 99$
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 6,16 mode n
+=== motions/lines: |
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,0 mode n
+=== motions/lines: 5|
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,4 mode n
+=== motions/lines: 99|
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,12 mode n
+=== motions/lines: j^
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 2,2 mode n
+=== motions/lines: jg_
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 2,9 mode n
+=== motions/lines: j3g_
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 4,0 mode n
+=== motions/lines: 5G4|
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 5,0 mode n
+=== motions/lines: 5Gl
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 5,2 mode n
+=== motions/lines: j<CR>
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 3,0 mode n
+=== motions/lines: 50%
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 3,0 mode n
+=== motions/lines: 1%
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 1,0 mode n
+=== motions/lines: 100%
+|one two three
+|  indented
+|a
+|
+|^Itab here
+|last line is long
+cursor 6,0 mode n
+=== motions/find: fb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,4 mode n
+=== motions/find: 2fb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,9 mode n
+=== motions/find: 3fb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,21 mode n
+=== motions/find: 9fb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,0 mode n
+=== motions/find: tb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,3 mode n
+=== motions/find: 2tb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,8 mode n
+=== motions/find: fb;
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,9 mode n
+=== motions/find: fb;,
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,4 mode n
+=== motions/find: tb;
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,8 mode n
+=== motions/find: $Fb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,21 mode n
+=== motions/find: $Tb
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,22 mode n
+=== motions/find: $Tb;
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,10 mode n
+=== motions/find: $Fb;
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,9 mode n
+=== motions/find: f(%
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,12 mode n
+=== motions/find: f)%
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,3 mode n
+=== motions/find: %
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,12 mode n
+=== motions/find: f[%
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,23 mode n
+=== motions/find: f{%
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,22 mode n
+=== motions/find: $%
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,34 mode n
+=== motions/find: j%
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 2,0 mode n
+=== motions/find: fz
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,11 mode n
+=== motions/find: dfb
+|ar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,0 mode n
+register " v foo(b
+register - v foo(b
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/find: dtb
+|bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,0 mode n
+register " v foo(
+register - v foo(
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/find: $dFb
+|foo(bar, baz) = [a, {d
+|}
+cursor 1,21 mode n
+register " v b}] "q(" ; en
+register - v b}] "q(" ; en
+mark [ 1,21
+mark ] 1,21
+mark . 1
+=== motions/find: $dTb
+|foo(bar, baz) = [a, {bd
+|}
+cursor 1,22 mode n
+register " v }] "q(" ; en
+register - v }] "q(" ; en
+mark [ 1,22
+mark ] 1,22
+mark . 1
+=== motions/find: d;
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,0 mode n
+=== motions/find: fbd;
+|foo(az) = [a, {b}] "q(" ; end
+|}
+cursor 1,4 mode n
+register " v bar, b
+register - v bar, b
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== motions/find: cfbX<Esc>
+|Xar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,0 mode n
+register " v foo(b
+register - v foo(b
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== motions/find: f(d%
+|foo = [a, {b}] "q(" ; end
+|}
+cursor 1,3 mode n
+register " v (bar, baz)
+register 1 v (bar, baz)
+register - v (bar, baz)
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== motions/find: f)d%
+|foo = [a, {b}] "q(" ; end
+|}
+cursor 1,3 mode n
+register " v (bar, baz)
+register 1 v (bar, baz)
+register - v (bar, baz)
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== motions/find: f(y%
+|foo(bar, baz) = [a, {b}] "q(" ; end
+|}
+cursor 1,3 mode n
+register " v (bar, baz)
+register 0 v (bar, baz)
+mark [ 1,3
+mark ] 1,12
+=== motions/find: f,D
+|foo(bar
+|}
+cursor 1,6 mode n
+register " v , baz) = [a, {b}] "q(" ; end
+register - v , baz) = [a, {b}] "q(" ; end
+mark [ 1,7
+mark ] 1,7
+mark . 1
+=== motions/paragraphs: }
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 3,0 mode n
+=== motions/paragraphs: 2}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 7,0 mode n
+=== motions/paragraphs: 3}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 8,4 mode n
+=== motions/paragraphs: 4}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+=== motions/paragraphs: 9}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+=== motions/paragraphs: G{
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 7,0 mode n
+=== motions/paragraphs: G2{
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 4,0 mode n
+=== motions/paragraphs: G9{
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 8,0 mode n
+=== motions/paragraphs: }}{
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 4,0 mode n
+=== motions/paragraphs: {
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+=== motions/paragraphs: 4G{
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+=== motions/paragraphs: 4G}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 7,0 mode n
+=== motions/paragraphs: d}
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+register " V one/two
+register 1 V one/two
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/paragraphs: d2}
+|
+|seven
+cursor 1,0 mode n
+register " V one/two///three.  Four! Five?/six
+register 1 V one/two///three.  Four! Five?/six
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/paragraphs: y}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+register " V one/two
+register 0 V one/two
+mark [ 1,0
+mark ] 2,3
+=== motions/paragraphs: 4Gd{
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+register " V one/two/
+register 1 V one/two/
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/paragraphs: Gd{
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|seven
+cursor 7,0 mode n
+register " V 
+register 1 V 
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== motions/paragraphs: 2Gd}
+|one
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 2,0 mode n
+register " V two
+register 1 V two
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== motions/paragraphs: G}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 8,4 mode n
+=== motions/paragraphs: Gd}
+|one
+|two
+|
+|
+|three.  Four! Five?
+|six
+|
+|
+cursor 8,0 mode n
+register " v seven
+register 1 v seven
+register - v seven
+mark [ 8,0
+mark ] 8,0
+mark . 8
+=== motions/paragraphs: 2Gc}x<Esc>
+|one
+|x
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 2,0 mode n
+register " V two
+register 1 V two
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== motions/paragraphs: ld}
+|o
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 1,0 mode n
+register " v ne/two
+register 1 v ne/two
+mark [ 1,1
+mark ] 1,1
+mark . 2
+=== motions/paragraphs: 2Gld}
+|one
+|t
+|
+|
+|three.  Four! Five?
+|six
+|
+|seven
+cursor 2,0 mode n
+register " v wo
+register 1 v wo
+register - v wo
+mark [ 2,1
+mark ] 2,1
+mark . 2
+=== motions/sentences: )
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,12 mode n
+=== motions/sentences: 2)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,24 mode n
+=== motions/sentences: 3)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 2,9 mode n
+=== motions/sentences: 4)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 2,20 mode n
+=== motions/sentences: 5)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 3,0 mode n
+=== motions/sentences: 6)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 4,0 mode n
+=== motions/sentences: 7)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 5,2 mode n
+=== motions/sentences: 9)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 5,15 mode n
+=== motions/sentences: G$(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 5,12 mode n
+=== motions/sentences: G$2(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 5,2 mode n
+=== motions/sentences: G$3(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 4,0 mode n
+=== motions/sentences: G$4(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 3,0 mode n
+=== motions/sentences: G$5(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 2,20 mode n
+=== motions/sentences: G$6(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 2,9 mode n
+=== motions/sentences: G$7(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,24 mode n
+=== motions/sentences: d)
+|Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,0 mode n
+register " v First one.  
+register 1 v First one.  
+register - v First one.  
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/sentences: wd)
+|First Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,6 mode n
+register " v one.  
+register 1 v one.  
+register - v one.  
+mark [ 1,6
+mark ] 1,6
+mark . 1
+=== motions/sentences: 3wd)
+|First one.  Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,12 mode n
+register " v Second one! 
+register 1 v Second one! 
+register - v Second one! 
+mark [ 1,12
+mark ] 1,12
+mark . 1
+=== motions/sentences: 2Gd(
+|First one.  Second one! 
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,23 mode n
+register " v Third
+register 1 v Third
+register - v Third
+mark [ 1,24
+mark ] 1,24
+mark . 1
+=== motions/sentences: $(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,24 mode n
+=== motions/sentences: w(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 1,0 mode n
+=== motions/sentences: 3G(
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 2,20 mode n
+=== motions/sentences: 3G)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 4,0 mode n
+=== motions/sentences: 2Gd)
+|First one.  Second one! Third
+|"Quoted."  End
+|
+|New par.
+|  Indented. Done
+cursor 2,0 mode n
+register " v goes on? 
+register 1 v goes on? 
+register - v goes on? 
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== motions/sentences: 3Gd)
+|First one.  Second one! Third
+|goes on? "Quoted."  End
+|New par.
+|  Indented. Done
+cursor 3,0 mode n
+register " V 
+register 1 V 
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== motions/marks: maG'a
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,2 mode n
+mark a 2,5
+=== motions/marks: maG`a
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+mark a 2,5
+=== motions/marks: magg'a
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,2 mode n
+mark a 2,5
+=== motions/marks: maGd'a
+|alpha beta
+cursor 1,0 mode n
+register " V   gamma delta/epsilon/zeta eta
+register 1 V   gamma delta/epsilon/zeta eta
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== motions/marks: maGd`a
+|alpha beta
+|  gam
+|zeta eta
+cursor 2,4 mode n
+register " v ma delta/epsilon
+register 1 v ma delta/epsilon
+mark [ 2,5
+mark ] 2,5
+mark . 3
+mark a 2,5
+=== motions/marks: maggd'a
+|epsilon
+|zeta eta
+cursor 1,0 mode n
+register " V alpha beta/  gamma delta
+register 1 V alpha beta/  gamma delta
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/marks: maggy`a
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 1,0 mode n
+register " v alpha beta/  gam
+register 0 v alpha beta/  gam
+mark [ 1,0
+mark ] 2,4
+mark a 2,5
+=== motions/marks: maG$``
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+mark a 2,5
+=== motions/marks: maG''
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,2 mode n
+mark a 2,5
+=== motions/marks: G``
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+=== motions/marks: G''``
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 4,0 mode n
+=== motions/marks: ma3Gmb'ad'b
+|alpha beta
+|zeta eta
+cursor 2,0 mode n
+register " V   gamma delta/epsilon
+register 1 V   gamma delta/epsilon
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== motions/marks: `z
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+=== motions/marks: 'z
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+=== motions/marks: xG`.
+|alpha beta
+|  gama delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+register " v m
+register - v m
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== motions/marks: ixx<Esc>G`^
+|alpha beta
+|  gamxxma delta
+|epsilon
+|zeta eta
+cursor 2,7 mode n
+mark [ 2,5
+mark ] 2,7
+mark . 2
+mark ^ 2,7
+=== motions/marks: ixx<Esc>G`[
+|alpha beta
+|  gamxxma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+mark [ 2,5
+mark ] 2,7
+mark . 2
+mark ^ 2,7
+=== motions/marks: ixx<Esc>G`]
+|alpha beta
+|  gamxxma delta
+|epsilon
+|zeta eta
+cursor 2,7 mode n
+mark [ 2,5
+mark ] 2,7
+mark . 2
+mark ^ 2,7
+=== motions/marks: vwyG`<
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+register " v ma d
+register 0 v ma d
+mark [ 2,5
+mark ] 2,8
+mark < 2,5
+mark > 2,8
+=== motions/marks: vwyG`>
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,8 mode n
+register " v ma d
+register 0 v ma d
+mark [ 2,5
+mark ] 2,8
+mark < 2,5
+mark > 2,8
+=== motions/marks: Vjygg'>
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 3,0 mode n
+register " V   gamma delta/epsilon
+register 0 V   gamma delta/epsilon
+mark [ 2,0
+mark ] 3,7
+mark < 2,0
+mark > 3,0
+=== motions/marks: gg<C-o>
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+=== motions/marks: G<C-o>
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+=== motions/marks: Ggg<C-o><C-o>
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+=== motions/marks: Ggg<C-o><C-o><C-i>
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 4,0 mode n
+=== motions/marks: magggUG`a
+|ALPHA BETA
+|  GAMMA DELTA
+|EPSILON
+|ZETA ETA
+cursor 2,5 mode n
+mark [ 1,0
+mark ] 4,7
+mark . 1
+mark a 2,5
+=== motions/marks: maddu`a
+|alpha beta
+|  gamma delta
+|epsilon
+|zeta eta
+cursor 2,5 mode n
+register " V   gamma delta
+register 1 V   gamma delta
+mark [ 2,0
+mark ] 2,0
+mark . 2
+mark a 2,5
+=== motions/marks: maggddx`a
+|  amma delta
+|epsilon
+|zeta eta
+cursor 1,5 mode n
+register " v g
+register 1 V alpha beta
+register - v g
+mark [ 1,2
+mark ] 1,2
+mark . 1
+mark a 1,5
+=== motions/marks: majdd`a
+|alpha beta
+|  gamma delta
+|zeta eta
+cursor 2,5 mode n
+register " V epsilon
+register 1 V epsilon
+mark [ 3,0
+mark ] 3,0
+mark . 3
+mark a 2,5
+=== motions/marks: kmajjO<Esc>`a
+|alpha beta
+|  gamma delta
+|
+|epsilon
+|zeta eta
+cursor 1,5 mode n
+mark [ 3,0
+mark ] 3,0
+mark . 3
+mark ^ 3,0
+mark a 1,5
+=== motions/search: /foo<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,8 mode n
+search foo
+=== motions/search: /foo<CR>n
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,0 mode n
+search foo
+=== motions/search: /foo<CR>nn
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,4 mode n
+search foo
+=== motions/search: /foo<CR>nnn
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+search foo
+=== motions/search: /foo<CR>nnnn
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,8 mode n
+search foo
+=== motions/search: /foo<CR>N
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+search foo
+=== motions/search: ?foo<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,4 mode n
+search foo
+=== motions/search: ?foo<CR>n
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,0 mode n
+search foo
+=== motions/search: ?foo<CR>N
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+search foo
+=== motions/search: 2/foo<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,0 mode n
+search foo
+=== motions/search: /foo/e<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,2 mode n
+search foo
+=== motions/search: /foo/e<CR>n
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,10 mode n
+search foo
+=== motions/search: /foo/e+1<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,3 mode n
+search foo
+=== motions/search: /foo/s+1<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,1 mode n
+search foo
+=== motions/search: /foo/b-1<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,7 mode n
+search foo
+=== motions/search: /foo/+1<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 2,0 mode n
+search foo
+=== motions/search: /foo/-1<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+search foo
+=== motions/search: /foo/1<CR>n
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,0 mode n
+search foo
+=== motions/search: /foo/;/bar<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,3 mode n
+search bar
+=== motions/search: /bar/e<CR>//<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,3 mode n
+search bar
+=== motions/search: /bar/e<CR>/<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,5 mode n
+search bar
+=== motions/search: *
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,8 mode n
+search \<foo\>
+=== motions/search: **
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,4 mode n
+search \<foo\>
+=== motions/search: #
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,4 mode n
+search \<foo\>
+=== motions/search: g*
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,8 mode n
+search foo
+=== motions/search: g#
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,4 mode n
+search foo
+=== motions/search: 2*
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,4 mode n
+search \<foo\>
+=== motions/search: wg*
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,3 mode n
+search bar
+=== motions/search: /\cFOO<CR>n
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 2,4 mode n
+search \cFOO
+=== motions/search: /nothere<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+search nothere
+=== motions/search: d/baz<CR>
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+register " V foo bar foo
+register 1 V foo bar foo
+search baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/search: d/foo<CR>
+|foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+register " v foo bar 
+register 1 v foo bar 
+register - v foo bar 
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/search: d/foo/e<CR>
+| bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+register " v foo
+register 1 v foo
+register - v foo
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/search: d/baz/+0<CR>
+|foobar
+|x.y foo
+cursor 1,0 mode n
+register " V foo bar foo/baz Foo
+register 1 V foo bar foo/baz Foo
+search baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/search: c/baz<CR>X<Esc>
+|X
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+register " V foo bar foo
+register 1 V foo bar foo
+search baz
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== motions/search: Gd?baz<CR>
+|foo bar foo
+|x.y foo
+cursor 2,0 mode n
+register " V baz Foo/foobar
+register 1 V baz Foo/foobar
+search baz
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== motions/search: Gd?baz?e<CR>
+|foo bar foo
+|ba.y foo
+cursor 2,2 mode n
+register " v z Foo/foobar/x
+register 1 v z Foo/foobar/x
+search baz
+mark [ 2,2
+mark ] 2,2
+mark . 3
+=== motions/search: dn
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+=== motions/search: /foo<CR>ggdn
+|foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+register " v foo bar 
+register 1 v foo bar 
+register - v foo bar 
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== motions/search: /foo<CR>GdN
+|foo bar foo
+|baz Foo
+|x.y foo
+cursor 3,0 mode n
+register " V foobar
+register 1 V foobar
+search foo
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== motions/search: y/foobar<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+register " V foo bar foo/baz Foo
+register 0 V foo bar foo/baz Foo
+search foobar
+mark [ 1,0
+mark ] 2,7
+=== motions/search: /x\.y<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,0 mode n
+search x\.y
+=== motions/search: /^foo<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,0 mode n
+search ^foo
+=== motions/search: /o$<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,10 mode n
+search o$
+=== motions/search: /o$<CR>n
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 2,6 mode n
+search o$
+=== motions/search: /\<foo\><CR>nn
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 1,0 mode n
+search \<foo\>
+=== motions/search: G?^<CR>
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 3,0 mode n
+search ^
+=== motions/search: /$<CR>n
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 2,6 mode n
+search $
+=== motions/search: /foo\|baz<CR>nnn
+|foo bar foo
+|baz Foo
+|foobar
+|x.y foo
+cursor 4,4 mode n
+search foo\|baz
+=== motions/brackets: 2G$[{
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,19 mode n
+=== motions/brackets: 3G$[{
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 3,2 mode n
+=== motions/brackets: 3G3l[{
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 3,2 mode n
+=== motions/brackets: 3G3l2[{
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,19 mode n
+=== motions/brackets: 2G9l[(
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 2,6 mode n
+=== motions/brackets: 2G9l])
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 2,16 mode n
+=== motions/brackets: 2G9l]}
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 4,0 mode n
+=== motions/brackets: f&[(
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,3 mode n
+=== motions/brackets: f&])
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,17 mode n
+=== motions/brackets: fb[(
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,9 mode n
+=== motions/brackets: fb2[(
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,3 mode n
+=== motions/brackets: 2Gd[{
+|if (a && (b || c)) call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,19 mode n
+register " v {/  
+register 1 v {/  
+mark [ 1,19
+mark ] 1,19
+mark . 2
+=== motions/brackets: 2Gd]}
+|if (a && (b || c)) {
+|}
+cursor 2,0 mode n
+register " V   call(x, [1, 2]);/  { inner }
+register 1 V   call(x, [1, 2]);/  { inner }
+mark [ 2,1
+mark ] 2,1
+mark . 2
+=== motions/brackets: [[
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,0 mode n
+=== motions/brackets: G[[
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,0 mode n
+=== motions/brackets: ]]
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 4,0 mode n
+=== motions/brackets: ][
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 4,0 mode n
+=== motions/brackets: G[]
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,0 mode n
+=== motions/brackets: []
+|if (a && (b || c)) {
+|  call(x, [1, 2]);
+|  { inner }
+|}
+cursor 1,0 mode n
+=== motions/screen columns: j
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 2,9 mode n
+=== motions/screen columns: jj
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 3,1 mode n
+=== motions/screen columns: jjk
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 2,9 mode n
+=== motions/screen columns: $j
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 2,20 mode n
+=== motions/screen columns: 10|
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 1,5 mode n
+=== motions/screen columns: 3|
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 1,2 mode n
+=== motions/screen columns: g0
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 1,0 mode n
+=== motions/screen columns: g$
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 1,10 mode n
+=== motions/screen columns: g^
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 1,0 mode n
+=== motions/screen columns: gm
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 1,10 mode n
+=== motions/screen columns: gj
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 2,9 mode n
+=== motions/screen columns: gjgj
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 3,1 mode n
+=== motions/screen columns: Ggk
+|abc^Idef^Ighi
+|012345678901234567890
+|^Ix
+cursor 2,8 mode n
+=== motions/word under the cursor: l*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 1,6 mode n
+search \<b\>
+=== motions/word under the cursor: 2G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 2,5 mode n
+search \<x\>
+=== motions/word under the cursor: 2Gll*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 3,0 mode n
+search \<x\>
+=== motions/word under the cursor: 3Gl*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 3,5 mode n
+search \<2\>
+=== motions/word under the cursor: 4G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 4,4 mode n
+search \<y\>
+=== motions/word under the cursor: 5G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 5,4 mode n
+search \<z\>
+=== motions/word under the cursor: 6G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 6,4 mode n
+search \<q\>
+=== motions/word under the cursor: 7G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 7,4 mode n
+search \<p\>
+=== motions/word under the cursor: 8G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 8,4 mode n
+search \<r\>
+=== motions/word under the cursor: 9G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 9,5 mode n
+search \<s\>
+=== motions/word under the cursor: 10G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 10,0 mode n
+search ])
+=== motions/word under the cursor: 11Gl*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 11,6 mode n
+search \<b\>
+=== motions/word under the cursor: 2G#
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 3,0 mode n
+search \<x\>
+=== motions/word under the cursor: 5G#
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 5,4 mode n
+search \<z\>
+=== motions/word under the cursor: 11G*
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 11,4 mode n
+search \<a\>
+=== motions/word under the cursor: 8G#
+|a.b a.b
+|[x] [x]
+|x^2 ^2
+|~y ~y
+|$z $z
+|*q *q
+|\p \p
+|/r /r
+|{s} {s}
+|])
+|a-b a-b
+cursor 8,4 mode n
+search \<r\>

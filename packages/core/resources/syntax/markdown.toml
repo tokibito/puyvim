@@ -1,0 +1,54 @@
+[[rule]]
+start = '^\s*```.*$'
+end = '^\s*```\s*$'
+role = "string"
+
+[[rule]]
+start = '^\s*\~\~\~.*$'
+end = '^\s*\~\~\~\s*$'
+role = "string"
+
+[[rule]]
+match = '^#{1,6}\s.*$'
+role = "title"
+
+[[rule]]
+match = '^(\=+|-+)\s*$'
+role = "title"
+
+[[rule]]
+start = '\<!--'
+end = '--\>'
+role = "comment"
+
+[[rule]]
+match = '^\s*\zs([-*+]|\d+[.)])\ze\s'
+role = "keyword"
+
+[[rule]]
+match = '^\s*\>.*$'
+role = "comment"
+
+[[rule]]
+match = '``.{-}``|`[^`]+`'
+role = "string"
+
+[[rule]]
+match = '\*\*[^* ].{-}\*\*|__[^_ ].{-}__'
+role = "emphasis"
+
+[[rule]]
+match = '!?\[[^]]*\]\ze(\(|\[)'
+role = "function"
+
+[[rule]]
+match = '\]\zs\([^)]*\)'
+role = "type"
+
+[[rule]]
+match = 'https?://[^ \t<>)"]+'
+role = "type"
+
+[[rule]]
+match = '\|'
+role = "operator"

@@ -1,0 +1,50 @@
+[words]
+constant = "true false null yes no on off True False Null"
+
+[[rule]]
+match = '(^|\s)\zs#.*$'
+role = "comment"
+
+[[rule]]
+match = '^(---|\.\.\.)>?.*$'
+role = "preprocessor"
+
+[[rule]]
+match = '^\s*(-\s+)*\zs[^ \t#"\[{&*!|>-][^#:]*\ze:(\s|$)'
+role = "type"
+
+[[rule]]
+match = '^\s*(-\s+)*\zs"[^"]*"\ze:(\s|$)'
+role = "type"
+
+[[rule]]
+start = '"'
+end = '"'
+skip = '\\.'
+role = "string"
+
+[[rule]]
+start = "'"
+end = "'"
+skip = "''"
+role = "string"
+
+[[rule]]
+match = '[&*][a-zA-Z0-9_-]+'
+role = "preprocessor"
+
+[[rule]]
+match = '!+[a-zA-Z0-9_/:.-]*'
+role = "preprocessor"
+
+[[rule]]
+match = '^\s*\zs-\ze(\s|$)'
+role = "keyword"
+
+[[rule]]
+match = '[|>][+-]?\d?\ze\s*$'
+role = "keyword"
+
+[[rule]]
+match = '<-?\d+(\.\d+)*>'
+role = "number"

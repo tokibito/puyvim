@@ -1,0 +1,66 @@
+[words]
+keyword = """
+and as assert async await break class continue def del elif else except finally for from global if import in is lambda match nonlocal
+not or pass raise return try while with yield"""
+constant = "True False None self cls NotImplemented Ellipsis"
+type = """
+bool bytearray bytes complex dict float frozenset int list memoryview object set str tuple type Exception BaseException ValueError
+TypeError KeyError IndexError AttributeError RuntimeError OSError IOError ImportError StopIteration NotImplementedError"""
+
+[[rule]]
+start = '[rRbBuUfF]{,2}"""'
+end = '"""'
+skip = '\\.'
+role = "string"
+
+[[rule]]
+start = "[rRbBuUfF]{,2}'''"
+end = "'''"
+skip = '\\.'
+role = "string"
+
+[[rule]]
+start = '[rRbBuUfF]{,2}"'
+end = '"'
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+start = "[rRbBuUfF]{,2}'"
+end = "'"
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+start = '#'
+end = '$'
+role = "comment"
+name = "comment"
+one_line = true
+
+[[rule]]
+match = '<(TODO|FIXME|XXX)>'
+in = "comment"
+role = "todo"
+
+[[rule]]
+match = '^\s*\zs\@\h[a-zA-Z0-9_.]*'
+role = "preprocessor"
+
+[[rule]]
+match = '0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+'
+role = "number"
+
+[[rule]]
+match = '\d[0-9_]*(\.[0-9_]*)?([eE][+-]?\d+)?[jJ]?'
+role = "number"
+
+[[rule]]
+match = '\h\w*\ze\('
+role = "function"
+
+[[rule]]
+match = '[-+*/=<>%!&|^~@:.,;]+'
+role = "operator"

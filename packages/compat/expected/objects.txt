@@ -1,0 +1,2407 @@
+=== objects/words: diw
+|foo  (baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar
+register - v bar
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/words: daw
+|foo(baz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar
+register - v   bar
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== objects/words: 2diw
+|foo  baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(
+register - v bar(
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/words: 2daw
+|foobaz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar(
+register - v   bar(
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== objects/words: 3daw
+|foo) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar(baz
+register - v   bar(baz
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== objects/words: d3iw
+|foo  ) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(baz
+register - v bar(baz
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/words: ciwX<Esc>
+|foo  X(baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar
+register - v bar
+mark [ 1,5
+mark ] 1,6
+mark . 1
+mark ^ 1,6
+=== objects/words: cawX<Esc>
+|fooX(baz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar
+register - v   bar
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== objects/words: yiw
+|foo  bar(baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar
+register 0 v bar
+mark [ 1,5
+mark ] 1,7
+=== objects/words: yaw
+|foo  bar(baz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar
+register 0 v   bar
+mark [ 1,3
+mark ] 1,7
+=== objects/words: hdiw
+|foobar(baz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   
+register - v   
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== objects/words: hdaw
+|foo(baz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar
+register - v   bar
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== objects/words: $diw
+|foo  bar(baz) 
+| lead  end
+|x
+cursor 1,13 mode n
+register " v qux
+register - v qux
+mark [ 1,14
+mark ] 1,14
+mark . 1
+=== objects/words: $daw
+|foo  bar(baz)
+| lead  end
+|x
+cursor 1,12 mode n
+register " v  qux
+register - v  qux
+mark [ 1,13
+mark ] 1,13
+mark . 1
+=== objects/words: 0daw
+|bar(baz) qux
+| lead  end
+|x
+cursor 1,0 mode n
+register " v foo  
+register - v foo  
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/words: 0diw
+|  bar(baz) qux
+| lead  end
+|x
+cursor 1,0 mode n
+register " v foo
+register - v foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/words: diW
+|foo   qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(baz)
+register - v bar(baz)
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/words: daW
+|foo  qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(baz) 
+register - v bar(baz) 
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/words: $daW
+|foo  bar(baz)
+| lead  end
+|x
+cursor 1,12 mode n
+register " v  qux
+register - v  qux
+mark [ 1,13
+mark ] 1,13
+mark . 1
+=== objects/words: f(diw
+|foo  barbaz) qux
+| lead  end
+|x
+cursor 1,8 mode n
+register " v (
+register - v (
+mark [ 1,8
+mark ] 1,8
+mark . 1
+=== objects/words: f(daw
+|foo  barbaz) qux
+| lead  end
+|x
+cursor 1,8 mode n
+register " v (
+register - v (
+mark [ 1,8
+mark ] 1,8
+mark . 1
+=== objects/words: jdiw
+|foo  bar(baz) qux
+| leadend
+|x
+cursor 2,5 mode n
+register " v   
+register - v   
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== objects/words: jdaw
+|foo  bar(baz) qux
+| lead
+|x
+cursor 2,4 mode n
+register " v   end
+register - v   end
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== objects/words: jwdaw
+|foo  bar(baz) qux
+| lead
+|x
+cursor 2,4 mode n
+register " v   end
+register - v   end
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== objects/words: j$daw
+|foo  bar(baz) qux
+| lead
+|x
+cursor 2,4 mode n
+register " v   end
+register - v   end
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== objects/words: j$diw
+|foo  bar(baz) qux
+| lead  
+|x
+cursor 2,6 mode n
+register " v end
+register - v end
+mark [ 2,7
+mark ] 2,7
+mark . 2
+=== objects/words: Gdaw
+|foo  bar(baz) qux
+| lead  end
+|
+cursor 3,0 mode n
+register " v x
+register - v x
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/words: viwd
+|foo  (baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar
+register - v bar
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,7
+mark . 1
+=== objects/words: vawd
+|foo(baz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar
+register - v   bar
+mark [ 1,3
+mark ] 1,3
+mark < 1,3
+mark > 1,7
+mark . 1
+=== objects/words: viwiwd
+|foo  baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(
+register - v bar(
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,8
+mark . 1
+=== objects/words: vawawd
+|foobaz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar(
+register - v   bar(
+mark [ 1,3
+mark ] 1,3
+mark < 1,3
+mark > 1,8
+mark . 1
+=== objects/words: viwiwiwd
+|foo  ) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(baz
+register - v bar(baz
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,10
+mark . 1
+=== objects/words: vlliwd
+|foo  baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(
+register - v bar(
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,8
+mark . 1
+=== objects/words: $viwd
+|foo  bar(baz) 
+| lead  end
+|x
+cursor 1,13 mode n
+register " v qux
+register - v qux
+mark [ 1,14
+mark ] 1,14
+mark < 1,14
+mark > 1,14
+mark . 1
+=== objects/words: viWd
+|foo   qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(baz)
+register - v bar(baz)
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,9
+mark . 1
+=== objects/words: vaWd
+|foo  qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(baz) 
+register - v bar(baz) 
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,8
+mark . 1
+=== objects/words: v2iwd
+|foo  baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar(
+register - v bar(
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,8
+mark . 1
+=== objects/words: v3awd
+|foo) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar(baz
+register - v   bar(baz
+mark [ 1,3
+mark ] 1,3
+mark < 1,3
+mark > 1,8
+mark . 1
+=== objects/words: $vhhiwd
+|foo  bar(baz)
+| lead  end
+|x
+cursor 1,12 mode n
+register " v  qux
+register - v  qux
+mark [ 1,13
+mark ] 1,13
+mark < 1,13
+mark > 1,13
+mark . 1
+=== objects/words: $vhhawd
+|foo  bar(baz
+| lead  end
+|x
+cursor 1,11 mode n
+register " v ) qux
+register - v ) qux
+mark [ 1,12
+mark ] 1,12
+mark < 1,12
+mark > 1,12
+mark . 1
+=== objects/words: viwy
+|foo  bar(baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v bar
+register 0 v bar
+mark [ 1,5
+mark ] 1,7
+mark < 1,5
+mark > 1,7
+=== objects/words: vawy
+|foo  bar(baz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v   bar
+register 0 v   bar
+mark [ 1,3
+mark ] 1,7
+mark < 1,3
+mark > 1,7
+=== objects/words: diw.
+|foo  baz) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v (
+register - v (
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/words: daw.
+|foobaz) qux
+| lead  end
+|x
+cursor 1,3 mode n
+register " v (
+register - v (
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== objects/words: viwd.
+|foo  z) qux
+| lead  end
+|x
+cursor 1,5 mode n
+register " v (ba
+register - v (ba
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,7
+mark . 1
+=== objects/words: 9daw
+|foo  bar(baz) qux
+| lead  end
+|x
+cursor 3,0 mode n
+=== objects/words: j9daw
+|foo  bar(baz) qux
+| lead  end
+|x
+cursor 3,0 mode n
+=== objects/words: jwvawawd
+|foo  bar(baz) qux
+| lead
+cursor 2,4 mode n
+register " v   end/x
+register 1 v   end/x
+mark [ 2,5
+mark ] 2,5
+mark < 2,5
+mark > 2,5
+mark . 3
+=== objects/brackets: di(
+|f(a, (), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,6 mode n
+register " v b c
+register - v b c
+mark [ 1,6
+mark ] 1,6
+mark . 1
+=== objects/brackets: da(
+|f(a, , [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,5 mode n
+register " v (b c)
+register - v (b c)
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/brackets: di)
+|f(a, (), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,6 mode n
+register " v b c
+register - v b c
+mark [ 1,6
+mark ] 1,6
+mark . 1
+=== objects/brackets: dib
+|f(a, (), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,6 mode n
+register " v b c
+register - v b c
+mark [ 1,6
+mark ] 1,6
+mark . 1
+=== objects/brackets: dab
+|f(a, , [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,5 mode n
+register " v (b c)
+register - v (b c)
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/brackets: 2di(
+|f()
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,2 mode n
+register " v a, (b c), [d], {e}
+register - v a, (b c), [d], {e}
+mark [ 1,2
+mark ] 1,2
+mark . 1
+=== objects/brackets: 2da(
+|f
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,0 mode n
+register " v (a, (b c), [d], {e})
+register - v (a, (b c), [d], {e})
+mark [ 1,1
+mark ] 1,1
+mark . 1
+=== objects/brackets: 3di(
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,6 mode n
+=== objects/brackets: 0di(
+|f()
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,2 mode n
+register " v a, (b c), [d], {e}
+register - v a, (b c), [d], {e}
+mark [ 1,2
+mark ] 1,2
+mark . 1
+=== objects/brackets: f[di[
+|f(a, (b c), [], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,13 mode n
+register " v d
+register - v d
+mark [ 1,13
+mark ] 1,13
+mark . 1
+=== objects/brackets: f[da[
+|f(a, (b c), , {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,12 mode n
+register " v [d]
+register - v [d]
+mark [ 1,12
+mark ] 1,12
+mark . 1
+=== objects/brackets: f]di]
+|f(a, (b c), [], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,13 mode n
+register " v d
+register - v d
+mark [ 1,13
+mark ] 1,13
+mark . 1
+=== objects/brackets: fddi[
+|f(a, (b c), [], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,13 mode n
+register " v d
+register - v d
+mark [ 1,13
+mark ] 1,13
+mark . 1
+=== objects/brackets: f{di{
+|f(a, (b c), [d], {})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,18 mode n
+register " v e
+register - v e
+mark [ 1,18
+mark ] 1,18
+mark . 1
+=== objects/brackets: f{da{
+|f(a, (b c), [d], )
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,17 mode n
+register " v {e}
+register - v {e}
+mark [ 1,17
+mark ] 1,17
+mark . 1
+=== objects/brackets: f{diB
+|f(a, (b c), [d], {})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,18 mode n
+register " v e
+register - v e
+mark [ 1,18
+mark ] 1,18
+mark . 1
+=== objects/brackets: fedi}
+|f(a, (b c), [d], {})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,18 mode n
+register " v e
+register - v e
+mark [ 1,18
+mark ] 1,18
+mark . 1
+=== objects/brackets: 3Gdi{
+|f(a, (b c), [d], {e})
+|if (x) {
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " V   one;/  two;
+register 1 V   one;/  two;
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/brackets: 3Gda{
+|f(a, (b c), [d], {e})
+|if (x) 
+|()
+|<b>text</b>
+|tail
+cursor 2,6 mode n
+register " v {/  one;/  two;/}
+register 1 v {/  one;/  two;/}
+mark [ 2,7
+mark ] 2,7
+mark . 3
+=== objects/brackets: 3GdiB
+|f(a, (b c), [d], {e})
+|if (x) {
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " V   one;/  two;
+register 1 V   one;/  two;
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/brackets: 3GyiB
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " V   one;/  two;
+register 0 V   one;/  two;
+mark [ 3,0
+mark ] 4,6
+=== objects/brackets: 3GciBX<Esc>
+|f(a, (b c), [d], {e})
+|if (x) {
+|X
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " V   one;/  two;
+register 1 V   one;/  two;
+mark [ 3,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== objects/brackets: 3GviBd
+|f(a, (b c), [d], {e})
+|if (x) {
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " v   one;/  two;/
+register 1 v   one;/  two;/
+mark [ 3,0
+mark ] 3,0
+mark < 3,0
+mark > 3,1
+mark . 4
+=== objects/brackets: 3GviBy
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " v   one;/  two;/
+register 0 v   one;/  two;/
+mark [ 3,0
+mark ] 4,5
+mark < 3,0
+mark > 4,6
+=== objects/brackets: 3GvaBd
+|f(a, (b c), [d], {e})
+|if (x) 
+|()
+|<b>text</b>
+|tail
+cursor 2,6 mode n
+register " v {/  one;/  two;/}
+register 1 v {/  one;/  two;/}
+mark [ 2,7
+mark ] 2,7
+mark < 2,7
+mark > 2,7
+mark . 3
+=== objects/brackets: 2G$di{
+|f(a, (b c), [d], {e})
+|if (x) {
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " V   one;/  two;
+register 1 V   one;/  two;
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/brackets: 5Gdi{
+|f(a, (b c), [d], {e})
+|if (x) {
+|}
+|()
+|<b>text</b>
+|tail
+cursor 3,0 mode n
+register " V   one;/  two;
+register 1 V   one;/  two;
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/brackets: 2Gf(di(
+|f(a, (b c), [d], {e})
+|if () {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 2,4 mode n
+register " v x
+register - v x
+mark [ 2,4
+mark ] 2,4
+mark . 2
+=== objects/brackets: 6Gdi(
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 6,1 mode n
+=== objects/brackets: 6Gci(X<Esc>
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|(X)
+|<b>text</b>
+|tail
+cursor 6,1 mode n
+mark [ 6,1
+mark ] 6,2
+mark . 6
+mark ^ 6,2
+=== objects/brackets: 6Gda(
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|
+|<b>text</b>
+|tail
+cursor 6,0 mode n
+register " v ()
+register - v ()
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== objects/brackets: 6Gyi(
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 6,1 mode n
+register " v 
+register 0 v 
+mark [ 6,1
+mark ] 6,0
+=== objects/brackets: vi(d
+|f(a, (), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,6 mode n
+register " v b c
+register - v b c
+mark [ 1,6
+mark ] 1,6
+mark < 1,6
+mark > 1,8
+mark . 1
+=== objects/brackets: va(d
+|f(a, , [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,5 mode n
+register " v (b c)
+register - v (b c)
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,9
+mark . 1
+=== objects/brackets: vi(i(d
+|f()
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,2 mode n
+register " v a, (b c), [d], {e}
+register - v a, (b c), [d], {e}
+mark [ 1,2
+mark ] 1,2
+mark < 1,2
+mark > 1,3
+mark . 1
+=== objects/brackets: va(a(d
+|f
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,0 mode n
+register " v (a, (b c), [d], {e})
+register - v (a, (b c), [d], {e})
+mark [ 1,1
+mark ] 1,1
+mark < 1,1
+mark > 1,1
+mark . 1
+=== objects/brackets: v2i(d
+|f()
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,2 mode n
+register " v a, (b c), [d], {e}
+register - v a, (b c), [d], {e}
+mark [ 1,2
+mark ] 1,2
+mark < 1,2
+mark > 1,3
+mark . 1
+=== objects/brackets: ci(X<Esc>
+|f(a, (X), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,6 mode n
+register " v b c
+register - v b c
+mark [ 1,6
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== objects/brackets: 7Gdi<lt>
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<>text</b>
+|tail
+cursor 7,1 mode n
+register " v b
+register - v b
+mark [ 7,1
+mark ] 7,1
+mark . 7
+=== objects/brackets: 7Gda<lt>
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|text</b>
+|tail
+cursor 7,0 mode n
+register " v <b>
+register - v <b>
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== objects/brackets: 7Gfxdi<lt>
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text<>
+|tail
+cursor 7,8 mode n
+register " v /b
+register - v /b
+mark [ 7,8
+mark ] 7,8
+mark . 7
+=== objects/brackets: di(.
+|f(a, (), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,6 mode n
+register " v b c
+register - v b c
+mark [ 1,6
+mark ] 1,6
+mark . 1
+=== objects/brackets: 8Gdi(
+|f(a, (b c), [d], {e})
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 8,0 mode n
+=== objects/brackets: f,di(
+|f()
+|if (x) {
+|  one;
+|  two;
+|}
+|()
+|<b>text</b>
+|tail
+cursor 1,2 mode n
+register " v a, (b c), [d], {e}
+register - v a, (b c), [d], {e}
+mark [ 1,2
+mark ] 1,2
+mark . 1
+=== objects/quotes: di"
+|say "" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,5 mode n
+register " v hello world
+register - v hello world
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/quotes: da"
+|say and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,4 mode n
+register " v "hello world" 
+register - v "hello world" 
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== objects/quotes: ci"X<Esc>
+|say "X" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,5 mode n
+register " v hello world
+register - v hello world
+mark [ 1,5
+mark ] 1,6
+mark . 1
+mark ^ 1,6
+=== objects/quotes: yi"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,5 mode n
+register " v hello world
+register 0 v hello world
+mark [ 1,5
+mark ] 1,15
+=== objects/quotes: ya"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,4 mode n
+register " v "hello world" 
+register 0 v "hello world" 
+mark [ 1,4
+mark ] 1,17
+=== objects/quotes: 0di"
+|say "" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,5 mode n
+register " v hello world
+register - v hello world
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/quotes: 0da"
+|say and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,4 mode n
+register " v "hello world" 
+register - v "hello world" 
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== objects/quotes: f"di"
+|say "" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,5 mode n
+register " v hello world
+register - v hello world
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== objects/quotes: f"da"
+|say and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,4 mode n
+register " v "hello world" 
+register - v "hello world" 
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== objects/quotes: $di"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,31 mode n
+=== objects/quotes: 0di'
+|say "hello world" and '' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,23 mode n
+register " v it
+register - v it
+mark [ 1,23
+mark ] 1,23
+mark . 1
+=== objects/quotes: 0da'
+|say "hello world" and `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,22 mode n
+register " v 'it' 
+register - v 'it' 
+mark [ 1,22
+mark ] 1,22
+mark . 1
+=== objects/quotes: $di`
+|say "hello world" and 'it' ``
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,28 mode n
+register " v cmd
+register - v cmd
+mark [ 1,28
+mark ] 1,28
+mark . 1
+=== objects/quotes: $da`
+|say "hello world" and 'it'
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,25 mode n
+register " v  `cmd`
+register - v  `cmd`
+mark [ 1,26
+mark ] 1,26
+mark . 1
+=== objects/quotes: 2di"
+|say  and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,4 mode n
+register " v "hello world"
+register - v "hello world"
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== objects/quotes: vi"d
+|say "" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,5 mode n
+register " v hello world
+register - v hello world
+mark [ 1,5
+mark ] 1,5
+mark < 1,5
+mark > 1,15
+mark . 1
+=== objects/quotes: va"d
+|say and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,4 mode n
+register " v "hello world" 
+register - v "hello world" 
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,17
+mark . 1
+=== objects/quotes: jdi"
+|say "hello world" and 'it' `cmd`
+|a "b\"c""e"
+|"" x
+|no quotes
+cursor 2,8 mode n
+register " v  d 
+register - v  d 
+mark [ 2,8
+mark ] 2,8
+mark . 2
+=== objects/quotes: jda"
+|say "hello world" and 'it' `cmd`
+|a "b\"ce"
+|"" x
+|no quotes
+cursor 2,7 mode n
+register " v " d "
+register - v " d "
+mark [ 2,7
+mark ] 2,7
+mark . 2
+=== objects/quotes: j0di"
+|say "hello world" and 'it' `cmd`
+|a "" d "e"
+|"" x
+|no quotes
+cursor 2,3 mode n
+register " v b\"c
+register - v b\"c
+mark [ 2,3
+mark ] 2,3
+mark . 2
+=== objects/quotes: j$di"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d ""
+|"" x
+|no quotes
+cursor 2,12 mode n
+register " v e
+register - v e
+mark [ 2,12
+mark ] 2,12
+mark . 2
+=== objects/quotes: j$da"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d
+|"" x
+|no quotes
+cursor 2,9 mode n
+register " v  "e"
+register - v  "e"
+mark [ 2,10
+mark ] 2,10
+mark . 2
+=== objects/quotes: jjdi"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 3,3 mode n
+=== objects/quotes: jj0di"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 3,1 mode n
+=== objects/quotes: jj0ci"X<Esc>
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"X" x
+|no quotes
+cursor 3,1 mode n
+mark [ 3,1
+mark ] 3,2
+mark . 3
+mark ^ 3,2
+=== objects/quotes: Gdi"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 4,0 mode n
+=== objects/quotes: fadi"
+|say "hello world" and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,18 mode n
+=== objects/quotes: f d2i"
+|say  and 'it' `cmd`
+|a "b\"c" d "e"
+|"" x
+|no quotes
+cursor 1,4 mode n
+register " v "hello world"
+register - v "hello world"
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== objects/sentences and paragraphs: dis
+|One here.   Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,11 mode n
+register " v Two now!
+register - v Two now!
+mark [ 1,11
+mark ] 1,11
+mark . 1
+=== objects/sentences and paragraphs: das
+|One here.  Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,11 mode n
+register " v Two now! 
+register - v Two now! 
+mark [ 1,11
+mark ] 1,11
+mark . 1
+=== objects/sentences and paragraphs: 0dis
+|  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " v One here.
+register - v One here.
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: 0das
+|Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " v One here.  
+register - v One here.  
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: 2dis
+|One here.  Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,11 mode n
+register " v Two now! 
+register - v Two now! 
+mark [ 1,11
+mark ] 1,11
+mark . 1
+=== objects/sentences and paragraphs: 2das
+|One here.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,8 mode n
+register " v   Two now! Three/goes on.
+register 1 v   Two now! Three/goes on.
+mark [ 1,9
+mark ] 1,9
+mark . 2
+=== objects/sentences and paragraphs: hhhdis
+|One here.Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,9 mode n
+register " v   
+register - v   
+mark [ 1,9
+mark ] 1,9
+mark . 1
+=== objects/sentences and paragraphs: hhhdas
+|One here. Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,9 mode n
+register " v   Two now!
+register - v   Two now!
+mark [ 1,9
+mark ] 1,9
+mark . 1
+=== objects/sentences and paragraphs: $dis
+|One here.  Two now! 
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,19 mode n
+register " v Three/goes on.
+register 1 v Three/goes on.
+mark [ 1,20
+mark ] 1,20
+mark . 2
+=== objects/sentences and paragraphs: $das
+|One here.  Two now!
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,18 mode n
+register " v  Three/goes on.
+register 1 v  Three/goes on.
+mark [ 1,19
+mark ] 1,19
+mark . 2
+=== objects/sentences and paragraphs: 5Gdis
+|One here.  Two now! Three
+|goes on.
+|
+|
+|  More text.
+|
+|End.
+cursor 5,2 mode n
+register " V Para two.
+register 1 V Para two.
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== objects/sentences and paragraphs: 5Gdas
+|One here.  Two now! Three
+|goes on.
+|
+|
+|More text.
+|
+|End.
+cursor 5,0 mode n
+register " v Para two./  
+register 1 v Para two./  
+mark [ 5,0
+mark ] 5,0
+mark . 6
+=== objects/sentences and paragraphs: 6Gdis
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|
+|End.
+cursor 6,0 mode n
+register " V   More text.
+register 1 V   More text.
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== objects/sentences and paragraphs: 6Gdas
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|
+|End.
+cursor 6,0 mode n
+register " V   More text.
+register 1 V   More text.
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== objects/sentences and paragraphs: Gdis
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|
+cursor 8,0 mode n
+register " v End.
+register - v End.
+mark [ 8,0
+mark ] 8,0
+mark . 8
+=== objects/sentences and paragraphs: Gdas
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|
+cursor 8,0 mode n
+register " v End.
+register - v End.
+mark [ 8,0
+mark ] 8,0
+mark . 8
+=== objects/sentences and paragraphs: 3Gdis
+|One here.  Two now! Three
+|goes on.
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 4,0 mode n
+register " V 
+register 1 V 
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== objects/sentences and paragraphs: 3Gdas
+|One here.  Two now! Three
+|goes on.
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 4,0 mode n
+register " V 
+register 1 V 
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== objects/sentences and paragraphs: yis
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,11 mode n
+register " v Two now!
+register 0 v Two now!
+mark [ 1,11
+mark ] 1,18
+=== objects/sentences and paragraphs: yas
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,11 mode n
+register " v Two now! 
+register 0 v Two now! 
+mark [ 1,11
+mark ] 1,19
+=== objects/sentences and paragraphs: visd
+|One here.   Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,11 mode n
+register " v Two now!
+register - v Two now!
+mark [ 1,11
+mark ] 1,11
+mark < 1,11
+mark > 1,17
+mark . 1
+=== objects/sentences and paragraphs: vasd
+|One here.  Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,11 mode n
+register " v Two now! 
+register - v Two now! 
+mark [ 1,11
+mark ] 1,11
+mark < 1,11
+mark > 1,16
+mark . 1
+=== objects/sentences and paragraphs: dip
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.
+register 1 V One here.  Two now! Three/goes on.
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: dap
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.//
+register 1 V One here.  Two now! Three/goes on.//
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: 2dip
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.//
+register 1 V One here.  Two now! Three/goes on.//
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: 2dap
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.///Para two./  More text./
+register 1 V One here.  Two now! Three/goes on.///Para two./  More text./
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: 3dip
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.///Para two./  More text.
+register 1 V One here.  Two now! Three/goes on.///Para two./  More text.
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: 3Gdip
+|One here.  Two now! Three
+|goes on.
+|Para two.
+|  More text.
+|
+|End.
+cursor 3,0 mode n
+register " V /
+register 1 V /
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/sentences and paragraphs: 3Gdap
+|One here.  Two now! Three
+|goes on.
+|
+|End.
+cursor 3,0 mode n
+register " V //Para two./  More text.
+register 1 V //Para two./  More text.
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/sentences and paragraphs: 4Gdap
+|One here.  Two now! Three
+|goes on.
+|
+|End.
+cursor 3,0 mode n
+register " V //Para two./  More text.
+register 1 V //Para two./  More text.
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== objects/sentences and paragraphs: 5Gdip
+|One here.  Two now! Three
+|goes on.
+|
+|
+|
+|End.
+cursor 5,0 mode n
+register " V Para two./  More text.
+register 1 V Para two./  More text.
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== objects/sentences and paragraphs: 5Gdap
+|One here.  Two now! Three
+|goes on.
+|
+|
+|End.
+cursor 5,0 mode n
+register " V Para two./  More text./
+register 1 V Para two./  More text./
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== objects/sentences and paragraphs: 7Gdip
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|End.
+cursor 7,0 mode n
+register " V 
+register 1 V 
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== objects/sentences and paragraphs: 7Gdap
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+cursor 6,2 mode n
+register " V /End.
+register 1 V /End.
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== objects/sentences and paragraphs: Gdip
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+cursor 7,0 mode n
+register " V End.
+register 1 V End.
+mark [ 8,0
+mark ] 8,0
+mark . 8
+=== objects/sentences and paragraphs: Gdap
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+cursor 6,2 mode n
+register " V /End.
+register 1 V /End.
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== objects/sentences and paragraphs: yip
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.
+register 0 V One here.  Two now! Three/goes on.
+mark [ 1,0
+mark ] 2,8
+=== objects/sentences and paragraphs: yap
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.//
+register 0 V One here.  Two now! Three/goes on.//
+mark [ 1,0
+mark ] 4,0
+=== objects/sentences and paragraphs: 5Gyip
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 5,0 mode n
+register " V Para two./  More text.
+register 0 V Para two./  More text.
+mark [ 5,0
+mark ] 6,12
+=== objects/sentences and paragraphs: 6Gyap
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 5,0 mode n
+register " V Para two./  More text./
+register 0 V Para two./  More text./
+mark [ 5,0
+mark ] 7,0
+=== objects/sentences and paragraphs: vipd
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.
+register 1 V One here.  Two now! Three/goes on.
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== objects/sentences and paragraphs: vapd
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.//
+register 1 V One here.  Two now! Three/goes on.//
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== objects/sentences and paragraphs: vipipd
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.//
+register 1 V One here.  Two now! Three/goes on.//
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== objects/sentences and paragraphs: vapapd
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.///Para two./  More text./
+register 1 V One here.  Two now! Three/goes on.///Para two./  More text./
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== objects/sentences and paragraphs: vipy
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.
+register 0 V One here.  Two now! Three/goes on.
+mark [ 1,0
+mark ] 2,8
+mark < 1,0
+mark > 2,0
+=== objects/sentences and paragraphs: cipX<Esc>
+|X
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.
+register 1 V One here.  Two now! Three/goes on.
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== objects/sentences and paragraphs: capX<Esc>
+|X
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V One here.  Two now! Three/goes on.//
+register 1 V One here.  Two now! Three/goes on.//
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== objects/sentences and paragraphs: 5GcipX<Esc>
+|One here.  Two now! Three
+|goes on.
+|
+|
+|X
+|
+|End.
+cursor 5,0 mode n
+register " V Para two./  More text.
+register 1 V Para two./  More text.
+mark [ 5,0
+mark ] 5,1
+mark . 5
+mark ^ 5,1
+=== objects/sentences and paragraphs: >ip
+|^IOne here.  Two now! Three
+|^Igoes on.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,1 mode n
+mark [ 1,0
+mark ] 2,8
+mark . 1
+=== objects/sentences and paragraphs: 5Ggqip
+|One here.  Two now! Three
+|goes on.
+|
+|
+|Para two.  More text.
+|
+|End.
+cursor 5,0 mode n
+mark [ 5,0
+mark ] 5,0
+mark . 6
+=== objects/sentences and paragraphs: dip.
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+register " V /
+register 1 V /
+register 2 V One here.  Two now! Three/goes on.
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/sentences and paragraphs: gUip
+|ONE HERE.  TWO NOW! THREE
+|GOES ON.
+|
+|
+|Para two.
+|  More text.
+|
+|End.
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 2,7
+mark . 1
+=== objects/sentences and paragraphs: 6GgUip
+|One here.  Two now! Three
+|goes on.
+|
+|
+|PARA TWO.
+|  MORE TEXT.
+|
+|End.
+cursor 5,0 mode n
+mark [ 5,0
+mark ] 6,11
+mark . 5
+=== objects/tags: dit
+|<div class="a>b">
+|  <p>text <b></b> <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,13 mode n
+register " v bold
+register - v bold
+mark [ 2,13
+mark ] 2,13
+mark . 2
+=== objects/tags: dat
+|<div class="a>b">
+|  <p>text  <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,10 mode n
+register " v <b>bold</b>
+register - v <b>bold</b>
+mark [ 2,10
+mark ] 2,10
+mark . 2
+=== objects/tags: 2dit
+|<div class="a>b">
+|  <p></p>
+|  <p></p>
+|</div>
+cursor 2,5 mode n
+register " v text <b>bold</b> <br> more
+register - v text <b>bold</b> <br> more
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== objects/tags: 2dat
+|<div class="a>b">
+|  
+|  <p></p>
+|</div>
+cursor 2,1 mode n
+register " v <p>text <b>bold</b> <br> more</p>
+register - v <p>text <b>bold</b> <br> more</p>
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== objects/tags: 3dit
+|<div class="a>b"></div>
+cursor 1,17 mode n
+register " v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+register 1 v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+mark [ 1,17
+mark ] 1,17
+mark . 2
+=== objects/tags: fodit
+|<div class="a>b">
+|  <p>text <b></b> <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,13 mode n
+register " v bold
+register - v bold
+mark [ 2,13
+mark ] 2,13
+mark . 2
+=== objects/tags: fodat
+|<div class="a>b">
+|  <p>text  <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,10 mode n
+register " v <b>bold</b>
+register - v <b>bold</b>
+mark [ 2,10
+mark ] 2,10
+mark . 2
+=== objects/tags: fo2dit
+|<div class="a>b">
+|  <p></p>
+|  <p></p>
+|</div>
+cursor 2,5 mode n
+register " v text <b>bold</b> <br> more
+register - v text <b>bold</b> <br> more
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== objects/tags: fo3dit
+|<div class="a>b"></div>
+cursor 1,17 mode n
+register " v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+register 1 v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+mark [ 1,17
+mark ] 1,17
+mark . 2
+=== objects/tags: fovitd
+|<div class="a>b">
+|  <p>text <b></b> <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,13 mode n
+register " v bold
+register - v bold
+mark [ 2,13
+mark ] 2,13
+mark < 2,13
+mark > 2,16
+mark . 2
+=== objects/tags: fovatd
+|<div class="a>b">
+|  <p>text  <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,10 mode n
+register " v <b>bold</b>
+register - v <b>bold</b>
+mark [ 2,10
+mark ] 2,10
+mark < 2,10
+mark > 2,20
+mark . 2
+=== objects/tags: fovititd
+|<div class="a>b">
+|  <p>text  <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,10 mode n
+register " v <b>bold</b>
+register - v <b>bold</b>
+mark [ 2,10
+mark ] 2,10
+mark < 2,10
+mark > 2,20
+mark . 2
+=== objects/tags: fovatatd
+|<div class="a>b">
+|  
+|  <p></p>
+|</div>
+cursor 2,1 mode n
+register " v <p>text <b>bold</b> <br> more</p>
+register - v <p>text <b>bold</b> <br> more</p>
+mark [ 2,2
+mark ] 2,2
+mark < 2,2
+mark > 2,2
+mark . 2
+=== objects/tags: citX<Esc>
+|<div class="a>b">
+|  <p>text <b>X</b> <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,13 mode n
+register " v bold
+register - v bold
+mark [ 2,13
+mark ] 2,14
+mark . 2
+mark ^ 2,14
+=== objects/tags: jdit
+|<div class="a>b">
+|  <p>text <b>bold</b> <br> more</p>
+|  <p></p>
+|</div>
+cursor 3,5 mode n
+=== objects/tags: jcitX<Esc>
+|<div class="a>b">
+|  <p>text <b>bold</b> <br> more</p>
+|  <p>X</p>
+|</div>
+cursor 3,5 mode n
+mark [ 3,5
+mark ] 3,6
+mark . 3
+mark ^ 3,6
+=== objects/tags: jdat
+|<div class="a>b">
+|  <p>text <b>bold</b> <br> more</p>
+|  
+|</div>
+cursor 3,1 mode n
+register " v <p></p>
+register - v <p></p>
+mark [ 3,2
+mark ] 3,2
+mark . 3
+=== objects/tags: ggdit
+|<div class="a>b"></div>
+cursor 1,17 mode n
+register " v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+register 1 v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+mark [ 1,17
+mark ] 1,17
+mark . 2
+=== objects/tags: ggdat
+|
+cursor 1,0 mode n
+register " V <div class="a>b">/  <p>text <b>bold</b> <br> more</p>/  <p></p>/</div>
+register 1 V <div class="a>b">/  <p>text <b>bold</b> <br> more</p>/  <p></p>/</div>
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== objects/tags: Gdit
+|<div class="a>b"></div>
+cursor 1,17 mode n
+register " v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+register 1 v /  <p>text <b>bold</b> <br> more</p>/  <p></p>/
+mark [ 1,17
+mark ] 1,17
+mark . 2
+=== objects/tags: yit
+|<div class="a>b">
+|  <p>text <b>bold</b> <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,13 mode n
+register " v bold
+register 0 v bold
+mark [ 2,13
+mark ] 2,16
+=== objects/tags: yat
+|<div class="a>b">
+|  <p>text <b>bold</b> <br> more</p>
+|  <p></p>
+|</div>
+cursor 2,10 mode n
+register " v <b>bold</b>
+register 0 v <b>bold</b>
+mark [ 2,10
+mark ] 2,20
+=== objects/tags: 0dit
+|<div class="a>b">
+|  <p></p>
+|  <p></p>
+|</div>
+cursor 2,5 mode n
+register " v text <b>bold</b> <br> more
+register - v text <b>bold</b> <br> more
+mark [ 2,5
+mark ] 2,5
+mark . 2
+=== objects/tags: 0dat
+|<div class="a>b">
+|  
+|  <p></p>
+|</div>
+cursor 2,1 mode n
+register " v <p>text <b>bold</b> <br> more</p>
+register - v <p>text <b>bold</b> <br> more</p>
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== objects/tags: 2Gwwdit
+|<div class="a>b">
+|  <p></p>
+|  <p></p>
+|</div>
+cursor 2,5 mode n
+register " v text <b>bold</b> <br> more
+register - v text <b>bold</b> <br> more
+mark [ 2,5
+mark ] 2,5
+mark . 2

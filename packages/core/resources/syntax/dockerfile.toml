@@ -1,0 +1,38 @@
+ignore_case = true
+
+[[rule]]
+match = '^\s*#.*$'
+role = "comment"
+
+[[rule]]
+match = '^\s*(ADD|ARG|CMD|COPY|ENTRYPOINT|ENV|EXPOSE|FROM|HEALTHCHECK|LABEL|MAINTAINER|ONBUILD|RUN|SHELL|STOPSIGNAL|USER|VOLUME|WORKDIR)>'
+role = "keyword"
+
+[[rule]]
+match = '\s\zsAS\ze\s'
+role = "keyword"
+
+[[rule]]
+match = '\s\zs--[a-z-]+\ze(\=|\s)'
+role = "type"
+
+[[rule]]
+start = '"'
+end = '"'
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+start = "'"
+end = "'"
+role = "string"
+one_line = true
+
+[[rule]]
+match = '\$(\{[^}]*\}|\h\w*)'
+role = "preprocessor"
+
+[[rule]]
+match = '<\d+>'
+role = "number"

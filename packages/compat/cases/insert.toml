@@ -1,0 +1,48 @@
+[[group]]
+name = "typing"
+text = ["foo bar", "  indent", "last"]
+at = [1, 3]
+keys = ["ix<Esc>", "ax<Esc>", "Ix<Esc>", "Ax<Esc>", "ox<Esc>", "Ox<Esc>", "3ix<Esc>", "3ax<Esc>", "3ox<Esc>", "3Ox<Esc>", "2Ax<CR>y<Esc>", "jIx<Esc>", "jgIx<Esc>", "ix<Esc>.", "ix<Esc>3.", "3ix<Esc>.", "3ix<Esc>2.", "ax<Esc>..", "Ax<Esc>j.", "ox<Esc>.", "Ox<Esc>j.", "ix<CR>y<Esc>", "ix<CR>y<Esc>.", "i<CR><Esc>", "A<CR><Esc>", "ix<BS><BS>y<Esc>", "iab cd<C-w>x<Esc>", "iab cd<C-w><C-w>x<Esc>", "ix<Left>y<Esc>", "ix<Left>y<Esc>.", "ix<Left>y<Esc>u", "ix<Left>y<Esc>uu", "ix<Right>y<Esc>", "ix<Up>y<Esc>", "ix<Down>y<Esc>", "ix<Down>y<Esc>j.", "ix<Home>y<Esc>", "ix<End>y<Esc>", "ix<Del>y<Esc>", "A<Del>y<Esc>", "3ix<Left>y<Esc>", "ix<Esc>gix<Esc>", "ix<Esc>Ggiy<Esc>", "ix<Esc>u", "ix<Esc>u.", "a<Esc>", "i<Esc>", "i<Esc>.", "o<Esc>", "x3ix<Esc>u", "ixyz<Esc>\".p", "ixy<BS>z<Esc>\".p", "sab<Esc>", "Rab<Esc>", "Rabcdefgh<Esc>", "Rabcdefgh<BS><BS><BS><BS><BS><BS><Esc>", "2Rab<Esc>", "Rab<Esc>j0.", "R<C-w>x<Esc>", "Rab cd<C-w>x<Esc>", "ix<C-c>y"]
+[[group]]
+name = "deleting beyond the start"
+text = ["foo bar", "  indent", "last"]
+at = [1, 3]
+skip = ["mark ["]
+keys = ["ix<BS><BS><BS><BS><BS>y<Esc>", "jIx<BS><BS><BS>y<Esc>", "jI<BS><BS><BS>y<Esc>", "iab cd<C-w><C-w><C-w>x<Esc>", "i<C-w>x<Esc>", "iab cd<C-u>x<Esc>", "i<C-u>x<Esc>", "iab<C-u><C-u>x<Esc>", "iab<C-u><C-u><C-u>x<Esc>"]
+[[group]]
+name = "registers and copies"
+text = ["foo bar", "second line", "third"]
+at = [2, 3]
+keys = ["yiwA<C-r>\"<Esc>", "yiwA<C-r>0<Esc>.", "yyA<C-r>0<Esc>", "yyA<C-r>0<Esc>u", "ia<C-r><C-r>0b<Esc>", "yiwA<C-r><C-r>0<Esc>", "yiwciw<C-r>0x<Esc>w.", "ix<Esc>A<C-a><Esc>", "ix<Esc>jA<C-a><Esc>", "A<C-y><C-y><Esc>", "i<C-y><C-y><Esc>", "i<C-e><C-e><Esc>", "i<C-y><Esc>.", "i<C-v>065<Esc>", "i<C-v>65<Esc>", "i<C-v>u3042<Esc>", "i<C-v>x41<Esc>", "i<C-v><Tab><Esc>", "i<C-v><Esc><Esc>", "Ax<C-o>0y<Esc>", "ix<C-o>dwy<Esc>", "A<C-o>hx<Esc>", "A<C-o>Dx<Esc>", "ix<C-o>ddy<Esc>", "ix<C-o>jy<Esc>", "ix<C-o>jy<Esc>.", "Ax<C-o>uy<Esc>", "ix<C-o>2lz<Esc>"]
+[[group]]
+name = "completion"
+text = ["foobar foobaz food", "", "football fob foobar", "bar"]
+at = [2, 0]
+keys = ["ifo<C-n><Esc>", "ifo<C-n><C-n><Esc>", "ifo<C-n><C-n><C-n><C-n><Esc>", "ifo<C-p><Esc>", "ifo<C-p><C-p><Esc>", "ifo<C-p><C-p><C-p><Esc>", "ifo<C-n> x<Esc>", "ifo<C-n><C-p><Esc>", "ifo<C-n><Esc>j0.", "ifoo<C-p><Esc>", "izz<C-n>x<Esc>", "ifo<C-n><C-e>x<Esc>", "i<C-n><Esc>", "3Gofo<C-p><Esc>"]
+[[group]]
+name = "indent"
+skip = ["mark ["]
+text = ["foo", "    bar baz", "\tqux", "end"]
+at = [2, 6]
+setup = ["set ai sw=4"]
+keys = ["ox<Esc>", "ox<CR>y<Esc>", "Ox<Esc>", "o<Esc>", "o<CR>x<Esc>", "ox<CR><CR>y<Esc>", "ix<CR>y<Esc>", "i<CR><Esc>", "A<CR><Esc>", "A<CR>x<Esc>", "0i<CR>x<Esc>", "jox<Esc>", "jox<CR>y<Esc>", "jA<CR>x<Esc>", "i<C-t>x<Esc>", "i<C-t><C-t>x<Esc>", "i<C-d>x<Esc>", "i<C-d><C-d>x<Esc>", "o<C-t>x<Esc>", "o<C-d>x<Esc>", "o<BS>x<Esc>", "o<BS><BS>x<Esc>", "o<C-u>x<Esc>", "o<C-w>x<Esc>", "ccx<Esc>", "Sx<Esc>", "cjx<Esc>", "ox<Esc>.", "ox<Esc>k.", "2ox<Esc>", "3ix<CR><Esc>", "Vcx<Esc>", "jccx<Esc>", "r<CR>", "o  x<CR>y<Esc>"]
+[[group]]
+name = "tabs"
+skip = ["mark ["]
+text = ["foo", "\tbar", "      baz", ""]
+at = [1, 1]
+setup = ["set sw=4 sts=4 et"]
+keys = ["i<Tab><Esc>", "i<Tab>x<Tab>y<Esc>", "i<Tab><BS><Esc>", "i<Tab><BS>x<Esc>", "i<Tab><Tab><BS>x<Esc>", "A<Tab>x<Esc>", "Gi<Tab><Tab><BS><Esc>", "3GI<BS>x<Esc>", "3GI<BS><BS>x<Esc>", "2GI<BS>x<Esc>", "2GI<Tab>x<Esc>", ">>", "3G>>", "3G<<", "2G>>", "Go<Tab>x<Esc>.", "3Gwi<BS><BS><Esc>", "i<Tab><Esc>u"]
+[[group]]
+name = "tabs kept"
+text = ["foo", "\tbar", "      baz", ""]
+at = [1, 1]
+setup = ["set sw=4 sts=4 ts=8"]
+keys = ["i<Tab>x<Esc>", "i<Tab><Tab>x<Esc>", "i<Tab><Tab><BS>x<Esc>", "Gi<Tab>x<Esc>", "Gi<Tab><Tab>x<Esc>", "Gi<Tab><Tab><Tab>x<Esc>", "Gi<Tab><Tab><Tab><BS>x<Esc>", ">>", "2G>>", "3G>>", "3G>>>>", "3G>>>>>>", "2G<<", "2GI<Tab>x<Esc>"]
+[[group]]
+name = "text width"
+skip = ["mark ."]
+text = ["start", "aaa bbb ccc ddd eee fff", "", "  one two three four five", "six seven"]
+at = [1, 0]
+setup = ["set tw=12"]
+keys = ["A one two three four<Esc>", "A abcdefghijklmnop qrs<Esc>", "gqG", "2Ggqq", "4GgqG", "4Ggqip", "2GVgq", "2GgwG", "jA x<Esc>", "Goone two three four five six<Esc>", "gqap", "4Ggqj"]

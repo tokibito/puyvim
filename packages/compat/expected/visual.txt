@@ -1,0 +1,2442 @@
+=== visual/characters and lines: vd
+|foo ar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: vld
+|foo r baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v ba
+register - v ba
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,5
+mark . 1
+=== visual/characters and lines: v$d
+|foo   second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/
+register 1 v bar baz/
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,11
+mark . 2
+=== visual/characters and lines: vjd
+|foo ond line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/  sec
+register 1 v bar baz/  sec
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,8
+mark . 2
+=== visual/characters and lines: v2jd
+|foo fourth one
+cursor 1,4 mode n
+register " v bar baz/  second line//
+register 1 v bar baz/  second line//
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 2
+=== visual/characters and lines: vG$d
+|foo 
+cursor 1,3 mode n
+register " v bar baz/  second line//fourth one
+register 1 v bar baz/  second line//fourth one
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 2
+=== visual/characters and lines: vjjjd
+|foo h one
+cursor 1,4 mode n
+register " v bar baz/  second line//fourt
+register 1 v bar baz/  second line//fourt
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,8
+mark . 2
+=== visual/characters and lines: vhd
+|fooar baz
+|  second line
+|
+|fourth one
+cursor 1,3 mode n
+register " v  b
+register - v  b
+mark [ 1,3
+mark ] 1,3
+mark < 1,3
+mark > 1,4
+mark . 1
+=== visual/characters and lines: v0d
+|ar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " v foo b
+register - v foo b
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,4
+mark . 1
+=== visual/characters and lines: vkd
+|foo ar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: vwd
+|foo az
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar b
+register - v bar b
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,6
+mark . 1
+=== visual/characters and lines: ved
+|foo  baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,6
+mark . 1
+=== visual/characters and lines: viwd
+|foo  baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,6
+mark . 1
+=== visual/characters and lines: vfzd
+|foo 
+|  second line
+|
+|fourth one
+cursor 1,3 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: Vd
+|  second line
+|
+|fourth one
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: Vjd
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line
+register 1 V foo bar baz/  second line
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: VjD
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line
+register 1 V foo bar baz/  second line
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: VX
+|  second line
+|
+|fourth one
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: vX
+|  second line
+|
+|fourth one
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: vjX
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line
+register 1 V foo bar baz/  second line
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: vD
+|  second line
+|
+|fourth one
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: vy
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v b
+register 0 v b
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+=== visual/characters and lines: vjy
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/  sec
+register 0 v bar baz/  sec
+mark [ 1,4
+mark ] 2,4
+mark < 1,4
+mark > 2,4
+=== visual/characters and lines: v$y
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/
+register 0 v bar baz/
+mark [ 1,4
+mark ] 1,10
+mark < 1,4
+mark > 1,11
+=== visual/characters and lines: Vy
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 1,11
+mark < 1,0
+mark > 1,0
+=== visual/characters and lines: Vjy
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line
+register 0 V foo bar baz/  second line
+mark [ 1,0
+mark ] 2,13
+mark < 1,0
+mark > 2,0
+=== visual/characters and lines: jVky
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " V foo bar baz/  second line
+register 0 V foo bar baz/  second line
+mark [ 1,0
+mark ] 2,13
+mark < 1,0
+mark > 2,0
+=== visual/characters and lines: vjY
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line
+register 0 V foo bar baz/  second line
+mark [ 1,0
+mark ] 2,13
+mark < 1,0
+mark > 2,0
+=== visual/characters and lines: vcx<Esc>
+|foo xar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,5
+mark < 1,4
+mark > 1,4
+mark . 1
+mark ^ 1,5
+=== visual/characters and lines: vjcx<Esc>
+|foo xond line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/  sec
+register 1 v bar baz/  sec
+mark [ 1,4
+mark ] 1,5
+mark < 1,4
+mark > 1,8
+mark . 1
+mark ^ 1,5
+=== visual/characters and lines: v$cx<Esc>
+|foo x  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/
+register 1 v bar baz/
+mark [ 1,4
+mark ] 1,5
+mark < 1,4
+mark > 1,11
+mark . 1
+mark ^ 1,5
+=== visual/characters and lines: Vcx<Esc>
+|x
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: Vjcx<Esc>
+|x
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line
+register 1 V foo bar baz/  second line
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 2,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: vsx<Esc>
+|foo xar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,5
+mark < 1,4
+mark > 1,4
+mark . 1
+mark ^ 1,5
+=== visual/characters and lines: vCx<Esc>
+|x
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: vSx<Esc>
+|x
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: vRx<Esc>
+|x
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: vlrx
+|foo xxr baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 1,5
+mark < 1,4
+mark > 1,5
+mark . 1
+=== visual/characters and lines: vjrx
+|foo xxxxxxx
+|xxxxxond line
+|
+|fourth one
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 2,4
+mark < 1,4
+mark > 2,4
+mark . 1
+=== visual/characters and lines: vjjrx
+|foo xxxxxxx
+|xxxxxxxxxxxxx
+|
+|fourth one
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 3,0
+mark < 1,4
+mark > 3,0
+mark . 1
+=== visual/characters and lines: v
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode v
+mark < 1,4
+mark > 1,4
+=== visual/characters and lines: vl
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,5 mode v
+mark < 1,4
+mark > 1,5
+=== visual/characters and lines: v$
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,11 mode v
+mark < 1,4
+mark > 1,11
+=== visual/characters and lines: vj
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 2,4 mode v
+mark < 1,4
+mark > 2,4
+=== visual/characters and lines: vjo
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode v
+mark < 1,4
+mark > 2,4
+=== visual/characters and lines: vjoh
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,3 mode v
+mark < 1,3
+mark > 2,4
+=== visual/characters and lines: vjohd
+|fooond line
+|
+|fourth one
+cursor 1,3 mode n
+register " v  bar baz/  sec
+register 1 v  bar baz/  sec
+mark [ 1,3
+mark ] 1,3
+mark < 1,3
+mark > 1,7
+mark . 2
+=== visual/characters and lines: V
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode V
+mark < 1,0
+mark > 1,0
+=== visual/characters and lines: Vj
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 2,4 mode V
+mark < 1,0
+mark > 2,0
+=== visual/characters and lines: vV
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode V
+mark < 1,0
+mark > 1,0
+=== visual/characters and lines: vVd
+|  second line
+|
+|fourth one
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: Vv
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode v
+mark < 1,4
+mark > 1,4
+=== visual/characters and lines: Vvd
+|foo ar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: vv
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+mark < 1,4
+mark > 1,4
+=== visual/characters and lines: v<Esc>
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+mark < 1,4
+mark > 1,4
+=== visual/characters and lines: vl<Esc>gv
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,5 mode v
+mark < 1,4
+mark > 1,5
+=== visual/characters and lines: vl<Esc>jgvd
+|foo r baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v ba
+register - v ba
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,5
+mark . 1
+=== visual/characters and lines: vl<Esc>jvl<Esc>gvd
+|foo bar baz
+|  secd line
+|
+|fourth one
+cursor 2,5 mode n
+register " v on
+register - v on
+mark [ 2,5
+mark ] 2,5
+mark < 2,5
+mark > 2,6
+mark . 2
+=== visual/characters and lines: Vj<Esc>gvd
+|
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line
+register 1 V foo bar baz/  second line
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: vld.
+|foo baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v r 
+register - v r 
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,5
+mark . 1
+=== visual/characters and lines: vjd.
+|foo fourth one
+cursor 1,4 mode n
+register " v ond line//
+register 1 v ond line//
+register 2 v bar baz/  sec
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,8
+mark . 2
+=== visual/characters and lines: Vd.
+|
+|fourth one
+cursor 1,0 mode n
+register " V   second line
+register 1 V   second line
+register 2 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: vlrxw.
+|foo xxr xxz
+|  second line
+|
+|fourth one
+cursor 1,8 mode n
+mark [ 1,8
+mark ] 1,9
+mark < 1,4
+mark > 1,5
+mark . 1
+=== visual/characters and lines: vlcX<Esc>w.
+|foo Xr Xz
+|  second line
+|
+|fourth one
+cursor 1,7 mode n
+register " v ba
+register - v ba
+mark [ 1,7
+mark ] 1,8
+mark < 1,4
+mark > 1,5
+mark . 1
+mark ^ 1,8
+=== visual/characters and lines: vGd
+|foo ourth one
+cursor 1,4 mode n
+register " v bar baz/  second line//f
+register 1 v bar baz/  second line//f
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 2
+=== visual/characters and lines: vggd
+|ar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " v foo b
+register - v foo b
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,4
+mark . 1
+=== visual/characters and lines: vjJ
+|foo bar baz second line
+|
+|fourth one
+cursor 1,11 mode n
+mark [ 1,11
+mark ] 1,23
+mark < 1,4
+mark > 1,14
+mark . 2
+=== visual/characters and lines: VjJ
+|foo bar baz second line
+|
+|fourth one
+cursor 1,11 mode n
+mark [ 1,11
+mark ] 1,23
+mark < 1,0
+mark > 1,0
+mark . 2
+=== visual/characters and lines: vjgJ
+|foo bar baz  second line
+|
+|fourth one
+cursor 1,11 mode n
+mark [ 1,11
+mark ] 1,24
+mark < 1,4
+mark > 1,15
+mark . 2
+=== visual/characters and lines: vIx<Esc>
+|xfoo bar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: vjIx<Esc>
+|xfoo bar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 2,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: vAx<Esc>
+|foo bxar baz
+|  second line
+|
+|fourth one
+cursor 1,5 mode n
+mark [ 1,5
+mark ] 1,6
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,6
+=== visual/characters and lines: vjAx<Esc>
+|foo bar baz
+|  secxond line
+|
+|fourth one
+cursor 2,5 mode n
+mark [ 2,5
+mark ] 2,6
+mark < 1,0
+mark > 2,0
+mark . 2
+mark ^ 2,6
+=== visual/characters and lines: VIx<Esc>
+|xfoo bar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,1
+=== visual/characters and lines: VAx<Esc>
+|foo bxar baz
+|  second line
+|
+|fourth one
+cursor 1,5 mode n
+mark [ 1,5
+mark ] 1,6
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,6
+=== visual/characters and lines: VjAx<Esc>
+|foo bar baz
+|  secxond line
+|
+|fourth one
+cursor 2,5 mode n
+mark [ 2,5
+mark ] 2,6
+mark < 1,0
+mark > 2,0
+mark . 2
+mark ^ 2,6
+=== visual/characters and lines: vllAx<Esc>
+|foo barx baz
+|  second line
+|
+|fourth one
+cursor 1,7 mode n
+mark [ 1,7
+mark ] 1,8
+mark < 1,0
+mark > 1,0
+mark . 1
+mark ^ 1,8
+=== visual/characters and lines: v3ld
+|foo baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar 
+register - v bar 
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,7
+mark . 1
+=== visual/characters and lines: v3l3h
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode v
+mark < 1,4
+mark > 1,4
+=== visual/characters and lines: vvld
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,5 mode n
+mark < 1,4
+mark > 1,4
+=== visual/characters and lines: vap
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 3,0 mode V
+mark < 1,0
+mark > 3,0
+=== visual/characters and lines: vapd
+|fourth one
+cursor 1,0 mode n
+register " V foo bar baz/  second line/
+register 1 V foo bar baz/  second line/
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,0
+mark . 1
+=== visual/characters and lines: vjdu
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/  sec
+register 1 v bar baz/  sec
+mark [ 1,0
+mark ] 2,0
+mark < 1,4
+mark > 2,4
+mark . 1
+=== visual/characters and lines: v/line<CR>d
+|foo ine
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/  second l
+register 1 v bar baz/  second l
+search line
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,7
+mark . 2
+=== visual/characters and lines: v?foo<CR>d
+|ar baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+register " v foo b
+register - v foo b
+search foo
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 1,4
+mark . 1
+=== visual/characters and lines: vnd
+|foo ar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: v:d<CR>
+|  second line
+|
+|fourth one
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: v:<C-u>s/a/X/<CR>
+|foo bXr baz
+|  second line
+|
+|fourth one
+cursor 1,0 mode n
+search a
+mark [ 1,0
+mark ] 1,0
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: Vj:s/o/0/g<CR>
+|f00 bar baz
+|  sec0nd line
+|
+|fourth one
+cursor 2,2 mode n
+search o
+mark [ 1,0
+mark ] 2,0
+mark < 1,0
+mark > 2,0
+mark . 1
+=== visual/characters and lines: vlmaw`ad
+|foo r baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v ba
+register - v ba
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,5
+mark . 1
+mark a 1,5
+=== visual/characters and lines: vjy`>
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 2,4 mode n
+register " v bar baz/  sec
+register 0 v bar baz/  sec
+mark [ 1,4
+mark ] 2,4
+mark < 1,4
+mark > 2,4
+=== visual/characters and lines: vjy`<lt>
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/  sec
+register 0 v bar baz/  sec
+mark [ 1,4
+mark ] 2,4
+mark < 1,4
+mark > 2,4
+=== visual/characters and lines: vy$p
+|foo bar bazb
+|  second line
+|
+|fourth one
+cursor 1,11 mode n
+register " v b
+register 0 v b
+mark [ 1,11
+mark ] 1,11
+mark < 1,4
+mark > 1,4
+mark . 1
+=== visual/characters and lines: vlx
+|foo r baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v ba
+register - v ba
+mark [ 1,4
+mark ] 1,4
+mark < 1,4
+mark > 1,5
+mark . 1
+=== visual/characters and lines: $vjd
+|foo bar ba
+|fourth one
+cursor 1,9 mode n
+register " v z/  second line/
+register 1 v z/  second line/
+mark [ 1,10
+mark ] 1,10
+mark < 1,10
+mark > 1,10
+mark . 2
+=== visual/characters and lines: $vd
+|foo bar ba
+|  second line
+|
+|fourth one
+cursor 1,9 mode n
+register " v z
+register - v z
+mark [ 1,10
+mark ] 1,10
+mark < 1,10
+mark > 1,10
+mark . 1
+=== visual/characters and lines: jjvd
+|foo bar baz
+|  second line
+|fourth one
+cursor 3,0 mode n
+register " v /
+register 1 v /
+mark [ 3,0
+mark ] 3,0
+mark < 3,0
+mark > 3,0
+mark . 4
+=== visual/characters and lines: jjvjd
+|foo bar baz
+|  second line
+|h one
+cursor 3,0 mode n
+register " v /fourt
+register 1 v /fourt
+mark [ 3,0
+mark ] 3,0
+mark < 3,0
+mark > 3,4
+mark . 4
+=== visual/characters and lines: jjvy
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 3,0 mode n
+register " v /
+register 0 v /
+mark [ 3,0
+mark ] 3,0
+mark < 3,0
+mark > 3,0
+=== visual/characters and lines: jjVd
+|foo bar baz
+|  second line
+|fourth one
+cursor 3,0 mode n
+register " V 
+register 1 V 
+mark [ 3,0
+mark ] 3,0
+mark < 3,0
+mark > 3,0
+mark . 3
+=== visual/characters and lines: vjjy
+|foo bar baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+register " v bar baz/  second line//
+register 0 v bar baz/  second line//
+mark [ 1,4
+mark ] 3,0
+mark < 1,4
+mark > 3,0
+=== visual/characters and lines: vlU
+|foo BAr baz
+|  second line
+|
+|fourth one
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 1,5
+mark < 1,4
+mark > 1,5
+mark . 1
+=== visual/characters and lines: vj~
+|foo BAR BAZ
+|  SECond line
+|
+|fourth one
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 2,4
+mark < 1,4
+mark > 2,4
+mark . 1
+=== visual/blocks: <C-v>jjd
+|abdefgh
+|ij
+|klnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c//m
+register 1 b c//m
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,2
+mark . 1
+=== visual/blocks: <C-v>jjld
+|abefgh
+|ij
+|klop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cd//mn
+register 1 b cd//mn
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jjhd
+|adefgh
+|i
+|knop
+|^Iqrst
+|uvwxyz
+cursor 1,1 mode n
+register " b bc/j/lm
+register 1 b bc/j/lm
+mark [ 1,1
+mark ] 3,1
+mark < 1,2
+mark > 3,1
+mark . 1
+=== visual/blocks: <C-v>jj$d
+|ab
+|ij
+|kl
+|^Iqrst
+|uvwxyz
+cursor 1,1 mode n
+register " b cdefgh//mnop
+register 1 b cdefgh//mnop
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,2
+mark . 1
+=== visual/blocks: <C-v>jj$y
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cdefgh//mnop
+register 0 b cdefgh//mnop
+mark [ 1,2
+mark ] 3,6
+mark < 1,2
+mark > 3,6
+=== visual/blocks: <C-v>jjy
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c//m
+register 0 b c//m
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,2
+=== visual/blocks: <C-v>jjlyP
+|abcdcdefgh
+|ij
+|klmnmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cd//mn
+register 0 b cd//mn
+mark [ 1,2
+mark ] 3,3
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jjlyp
+|abccddefgh
+|ij 
+|klmmnnop
+|^Iqrst
+|uvwxyz
+cursor 1,3 mode n
+register " b cd//mn
+register 0 b cd//mn
+mark [ 1,3
+mark ] 3,4
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jjly$p
+|abcdefghcd
+|ij      
+|klmnop  mn
+|^Iqrst
+|uvwxyz
+cursor 1,8 mode n
+register " b cd//mn
+register 0 b cd//mn
+mark [ 1,8
+mark ] 3,9
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jjlyGp
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|ucdvwxyz
+| 
+| mn
+cursor 5,1 mode n
+register " b cd//mn
+register 0 b cd//mn
+mark [ 5,1
+mark ] 7,2
+mark < 1,2
+mark > 3,3
+mark . 5
+=== visual/blocks: <C-v>jjjld
+|ab
+|ij
+|kl
+|  rst
+|uvwxyz
+cursor 1,1 mode n
+register " b cdefgh//mnop/      q
+register 1 b cdefgh//mnop/      q
+mark [ 1,2
+mark ] 4,2
+mark < 1,2
+mark > 4,1
+mark . 1
+=== visual/blocks: <C-v>GlldP
+|abcdefgh
+|ij
+|klmnop
+|        qrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c//m/ /w
+register 1 b c//m/ /w
+mark [ 1,2
+mark ] 5,2
+mark < 1,2
+mark > 5,2
+mark . 1
+=== visual/blocks: <C-v>jjIX<Esc>
+|abXcdefgh
+|ijX
+|klXmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,3
+mark < 1,2
+mark > 3,2
+mark . 2
+mark ^ 1,3
+=== visual/blocks: <C-v>jjlIXY<Esc>
+|abXYcdefgh
+|ijXY
+|klXYmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,4
+mark < 1,2
+mark > 3,3
+mark . 2
+mark ^ 1,4
+=== visual/blocks: <C-v>jjAX<Esc>
+|abcXdefgh
+|ij X
+|klmXnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,3
+mark ] 3,4
+mark < 1,2
+mark > 3,2
+mark . 2
+mark ^ 1,4
+=== visual/blocks: <C-v>jjlAXY<Esc>
+|abcdXYefgh
+|ij  XY
+|klmnXYop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,4
+mark ] 3,6
+mark < 1,2
+mark > 3,3
+mark . 2
+mark ^ 1,6
+=== visual/blocks: <C-v>jj$AX<Esc>
+|abcdefghX
+|ijX
+|klmnopX
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,8
+mark ] 3,7
+mark < 1,2
+mark > 3,6
+mark . 2
+mark ^ 1,9
+=== visual/blocks: <C-v>jjcX<Esc>
+|abXdefgh
+|ijX
+|klXnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c//m
+register 1 b c//m
+mark [ 1,2
+mark ] 1,3
+mark < 1,2
+mark > 3,2
+mark . 2
+mark ^ 1,3
+=== visual/blocks: <C-v>jjlcXY<Esc>
+|abXYefgh
+|ijXY
+|klXYop
+|^Iqrst
+|uvwxyz
+cursor 1,3 mode n
+register " b cd//mn
+register 1 b cd//mn
+mark [ 1,2
+mark ] 1,4
+mark < 1,2
+mark > 3,3
+mark . 2
+mark ^ 1,4
+=== visual/blocks: <C-v>jj$cX<Esc>
+|abX
+|ijX
+|klX
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cdefgh//mnop
+register 1 b cdefgh//mnop
+mark [ 1,2
+mark ] 1,3
+mark < 1,2
+mark > 3,3
+mark . 2
+mark ^ 1,3
+=== visual/blocks: <C-v>jjCX<Esc>
+|abX
+|ijX
+|klX
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cdefgh//mnop
+register 1 b cdefgh//mnop
+mark [ 1,2
+mark ] 1,3
+mark < 1,2
+mark > 3,2
+mark . 2
+mark ^ 1,3
+=== visual/blocks: <C-v>jjsX<Esc>
+|abXdefgh
+|ijX
+|klXnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c//m
+register 1 b c//m
+mark [ 1,2
+mark ] 1,3
+mark < 1,2
+mark > 3,2
+mark . 2
+mark ^ 1,3
+=== visual/blocks: <C-v>jjrX
+|abXdefgh
+|ij
+|klXnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,2
+mark . 1
+=== visual/blocks: <C-v>jjlrX
+|abXXefgh
+|ij
+|klXXop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,3
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jj$rX
+|abXXXXXX
+|ij
+|klXXXX
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,6
+mark < 1,2
+mark > 3,6
+mark . 1
+=== visual/blocks: <C-v>jjo
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode ^V
+mark < 1,2
+mark > 3,2
+=== visual/blocks: <C-v>jjlO
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 3,2 mode ^V
+mark < 1,3
+mark > 3,2
+=== visual/blocks: <C-v>jjlOd
+|abefgh
+|ij
+|klop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cd//mn
+register 1 b cd//mn
+mark [ 1,2
+mark ] 3,2
+mark < 1,3
+mark > 3,2
+mark . 1
+=== visual/blocks: <C-v>jjlod
+|abefgh
+|ij
+|klop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cd//mn
+register 1 b cd//mn
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jjlUgv~
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,3
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jj>
+|ab^I  cdefgh
+|ij^I  
+|kl^I  mnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,8
+mark < 1,2
+mark > 3,2
+mark . 1
+=== visual/blocks: <C-v>jj2>
+|ab^I^I  cdefgh
+|ij^I^I  
+|kl^I^I  mnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,9
+mark < 1,2
+mark > 3,2
+mark . 1
+=== visual/blocks: <C-v>jjlD
+|ab
+|ij
+|kl
+|^Iqrst
+|uvwxyz
+cursor 1,1 mode n
+register " b cdefgh//mnop
+register 1 b cdefgh//mnop
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,2
+mark . 1
+=== visual/blocks: <C-v>jjlX
+|abefgh
+|ij
+|klop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cd//mn
+register 1 b cd//mn
+mark [ 1,2
+mark ] 3,2
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jjlY
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cd//mn
+register 0 b cd//mn
+mark [ 1,2
+mark ] 3,3
+mark < 1,2
+mark > 3,3
+=== visual/blocks: <C-v>jjlS<Esc>
+|
+|^Iqrst
+|uvwxyz
+cursor 1,0 mode n
+register " V abcdefgh/ij/klmnop
+register 1 V abcdefgh/ij/klmnop
+mark [ 1,0
+mark ] 1,0
+mark < 1,0
+mark > 2,0
+mark . 1
+mark ^ 1,0
+=== visual/blocks: <C-v>jjJ
+|abcdefgh ij klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,11 mode n
+mark [ 1,8
+mark ] 1,18
+mark < 1,2
+mark > 1,14
+mark . 2
+=== visual/blocks: <C-v>jjlIX<Esc>.
+|abXXcdefgh
+|ijXX
+|klXXmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 3,3
+mark < 1,2
+mark > 3,3
+mark . 2
+mark ^ 1,3
+=== visual/blocks: <C-v>jjlIX<Esc>j.
+|abXcdefgh
+|ijXX
+|klXXmnop
+|  X      qrst
+|uvwxyz
+cursor 2,2 mode n
+mark [ 2,2
+mark ] 4,9
+mark < 1,2
+mark > 3,3
+mark . 3
+mark ^ 2,3
+=== visual/blocks: <C-v>jld.
+|abefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b d/
+register 1 b d/
+register 2 b c/
+mark [ 1,2
+mark ] 2,2
+mark < 1,2
+mark > 2,2
+mark . 1
+=== visual/blocks: <C-v>jldj.
+|abdefgh
+|i
+|kmnop
+|^Iqrst
+|uvwxyz
+cursor 2,0 mode n
+register " b j/l
+register 1 b j/l
+register 2 b c/
+mark [ 2,1
+mark ] 3,1
+mark < 1,2
+mark > 2,1
+mark . 2
+=== visual/blocks: <C-v>jlcX<Esc>j.
+|abXdefgh
+|ijX
+|klXnop
+|^Iqrst
+|uvwxyz
+cursor 2,2 mode n
+register " b X/m
+register 1 b X/m
+register 2 b c/
+mark [ 2,2
+mark ] 2,3
+mark < 1,2
+mark > 2,2
+mark . 3
+mark ^ 2,3
+=== visual/blocks: <C-v>jjlIX<Esc>u
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 3,0
+mark < 1,2
+mark > 3,3
+mark . 1
+mark ^ 1,3
+=== visual/blocks: <C-v>jjIX<CR><Esc>
+|abX
+|cdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 2,0 mode n
+mark [ 1,2
+mark ] 2,0
+mark < 1,2
+mark > 4,2
+mark . 1
+mark ^ 2,0
+=== visual/blocks: <C-v>jjI<Esc>
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,1 mode n
+mark [ 1,2
+mark ] 1,2
+mark < 1,2
+mark > 3,2
+mark ^ 1,2
+=== visual/blocks: <C-v>j
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 2,2 mode ^V
+mark < 1,2
+mark > 2,2
+=== visual/blocks: <C-v>jl
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 2,2 mode ^V
+mark < 1,2
+mark > 2,2
+=== visual/blocks: <C-v>jjj$
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 4,5 mode ^V
+mark < 1,2
+mark > 4,5
+=== visual/blocks: <C-v>jl<Esc>gvd
+|abdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c/
+register 1 b c/
+mark [ 1,2
+mark ] 2,2
+mark < 1,2
+mark > 2,2
+mark . 1
+=== visual/blocks: <C-v>jlv
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 2,2 mode v
+mark < 1,2
+mark > 2,2
+=== visual/blocks: <C-v>jlV
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 2,2 mode V
+mark < 1,0
+mark > 2,0
+=== visual/blocks: vjl<C-v>d
+|abdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c/
+register 1 b c/
+mark [ 1,2
+mark ] 2,2
+mark < 1,2
+mark > 2,2
+mark . 1
+=== visual/blocks: j<C-v>jjd
+|abcdefgh
+|
+|
+|qrst
+|uvwxyz
+cursor 2,0 mode n
+register " b ij/klmnop/^I
+register 1 b ij/klmnop/^I
+mark [ 2,0
+mark ] 4,0
+mark < 2,0
+mark > 4,0
+mark . 2
+=== visual/blocks: jl<C-v>jjIX<Esc>
+|abcdefgh
+|Xij
+|Xklmnop
+|X^Iqrst
+|uvwxyz
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 4,1
+mark < 2,1
+mark > 4,0
+mark . 3
+mark ^ 2,1
+=== visual/blocks: 4G0<C-v>kd
+|abcdefgh
+|ij
+|
+|qrst
+|uvwxyz
+cursor 3,0 mode n
+register " b klmnop/^I
+register 1 b klmnop/^I
+mark [ 3,0
+mark ] 4,0
+mark < 3,0
+mark > 4,0
+mark . 3
+=== visual/blocks: 4G0<C-v>j$d
+|abcdefgh
+|ij
+|klmnop
+|
+|
+cursor 4,0 mode n
+register " b ^Iqrst/uvwxyz
+register 1 b ^Iqrst/uvwxyz
+mark [ 4,0
+mark ] 5,0
+mark < 4,0
+mark > 5,0
+mark . 4
+=== visual/blocks: G<C-v>kkd
+|abcdefgh
+|ij
+|lmnop
+|       qrst
+|vwxyz
+cursor 3,0 mode n
+register " b k/ /u
+register 1 b k/ /u
+mark [ 3,0
+mark ] 5,0
+mark < 3,0
+mark > 5,0
+mark . 3
+=== visual/blocks: <C-v>jjlyG$p
+|abcdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyzcd
+|      
+|      mn
+cursor 5,6 mode n
+register " b cd//mn
+register 0 b cd//mn
+mark [ 5,6
+mark ] 7,7
+mark < 1,2
+mark > 3,3
+mark . 5
+=== visual/blocks: <C-v>jjly3P
+|abcdcdcdcdefgh
+|ij    
+|klmnmnmnmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b cd//mn
+register 0 b cd//mn
+mark [ 1,2
+mark ] 3,7
+mark < 1,2
+mark > 3,3
+mark . 1
+=== visual/blocks: <C-v>jlyjvp
+|abcdefgh
+|ic
+|k lmnop
+|^Iqrst
+|uvwxyz
+cursor 2,1 mode n
+register " v j
+register 0 b c/
+register - v j
+mark [ 2,1
+mark ] 3,1
+mark < 2,1
+mark > 3,1
+mark . 2
+=== visual/blocks: <C-v>jlgU
+|abCdefgh
+|ij
+|klmnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 2,2
+mark < 1,2
+mark > 2,2
+mark . 1
+=== visual/blocks: ylvjj<C-v>p
+|abcdefgh
+|ijc
+|klcnop
+|^Iqrst
+|uvwxyz
+cursor 1,2 mode n
+register " b c//m
+register 0 v c
+register 1 b c//m
+mark [ 1,2
+mark ] 1,2
+mark < 1,2
+mark > 1,2
+mark . 3
+=== visual/blocks: <C-v>jj$jIX<Esc>
+|abXcdefgh
+|ijX
+|klXmnop
+|  X      qrst
+|uvwxyz
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 4,9
+mark < 1,2
+mark > 4,5
+mark . 2
+mark ^ 1,3
+=== visual/japanese blocks: <C-v>jd
+|あうえお
+|abefghij
+|かきxくけ
+cursor 1,1 mode n
+register " b い/cd
+register 1 b い/cd
+mark [ 1,1
+mark ] 2,3
+mark < 1,1
+mark > 2,2
+mark . 1
+=== visual/japanese blocks: <C-v>jjd
+|あうえお
+|abefghij
+|かxくけ
+cursor 1,1 mode n
+register " b い/cd/き
+register 1 b い/cd/き
+mark [ 1,1
+mark ] 3,1
+mark < 1,1
+mark > 3,1
+mark . 1
+=== visual/japanese blocks: <C-v>jld
+|あうえお
+|abefghij
+|かきxくけ
+cursor 1,1 mode n
+register " b い/cd
+register 1 b い/cd
+mark [ 1,1
+mark ] 2,3
+mark < 1,1
+mark > 2,3
+mark . 1
+=== visual/japanese blocks: <C-v>jjy
+|あいうえお
+|abcdefghij
+|かきxくけ
+cursor 1,1 mode n
+register " b い/cd/き
+register 0 b い/cd/き
+mark [ 1,1
+mark ] 3,1
+mark < 1,1
+mark > 3,1
+=== visual/japanese blocks: j<C-v>jd
+|あいうえお
+|abefghij
+|かxくけ
+cursor 2,2 mode n
+register " b cd/き
+register 1 b cd/き
+mark [ 2,2
+mark ] 3,0
+mark < 2,2
+mark > 3,1
+mark . 2
+=== visual/japanese blocks: jl<C-v>jd
+|あいうえお
+|abefghij
+|かxくけ
+cursor 2,2 mode n
+register " b cd/き
+register 1 b cd/き
+mark [ 2,2
+mark ] 3,0
+mark < 2,3
+mark > 3,1
+mark . 2
+=== visual/japanese blocks: <C-v>jIx<Esc>
+|あxいうえお
+|abxcdefghij
+|かきxくけ
+cursor 1,1 mode n
+mark [ 1,1
+mark ] 2,3
+mark < 1,1
+mark > 2,2
+mark . 2
+mark ^ 1,2
+=== visual/japanese blocks: <C-v>jjAx<Esc>
+|あいxうえお
+|abcdxefghij
+|かきxxくけ
+cursor 1,1 mode n
+mark [ 1,2
+mark ] 3,3
+mark < 1,1
+mark > 3,1
+mark . 2
+mark ^ 1,3
+=== visual/japanese blocks: <C-v>jrx
+|あxxうえお
+|abxxefghij
+|かきxくけ
+cursor 1,1 mode n
+mark [ 1,1
+mark ] 2,3
+mark < 1,1
+mark > 2,2
+mark . 1
+=== visual/japanese blocks: <C-v>jr漢
+|あ漢うえお
+|ab漢efghij
+|かきxくけ
+cursor 1,1 mode n
+mark [ 1,1
+mark ] 2,2
+mark < 1,1
+mark > 2,2
+mark . 1
+=== visual/japanese blocks: vjd
+|あdefghij
+|かきxくけ
+cursor 1,1 mode n
+register " v いうえお/abc
+register 1 v いうえお/abc
+mark [ 1,1
+mark ] 1,1
+mark < 1,1
+mark > 1,3
+mark . 2
+=== visual/japanese blocks: vly
+|あいうえお
+|abcdefghij
+|かきxくけ
+cursor 1,1 mode n
+register " v いう
+register 0 v いう
+mark [ 1,1
+mark ] 1,2
+mark < 1,1
+mark > 1,2
+=== visual/japanese blocks: v$d
+|あabcdefghij
+|かきxくけ
+cursor 1,1 mode n
+register " v いうえお/
+register 1 v いうえお/
+mark [ 1,1
+mark ] 1,1
+mark < 1,1
+mark > 1,11
+mark . 2
+=== visual/japanese blocks: vlrか
+|あかかえお
+|abcdefghij
+|かきxくけ
+cursor 1,1 mode n
+mark [ 1,1
+mark ] 1,2
+mark < 1,1
+mark > 1,2
+mark . 1
+=== visual/objects: viw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,6 mode v
+mark < 1,4
+mark > 1,6
+=== visual/objects: vaw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,7 mode v
+mark < 1,4
+mark > 1,7
+=== visual/objects: viwaw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,12 mode v
+mark < 1,4
+mark > 1,12
+=== visual/objects: viwiw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,7 mode v
+mark < 1,4
+mark > 1,7
+=== visual/objects: v2aw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,12 mode v
+mark < 1,3
+mark > 1,12
+=== visual/objects: viwo
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,4 mode v
+mark < 1,4
+mark > 1,6
+=== visual/objects: viwoiw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,3 mode v
+mark < 1,3
+mark > 1,6
+=== visual/objects: viwoaw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,0 mode v
+mark < 1,0
+mark > 1,6
+=== visual/objects: Viw
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 1,6 mode v
+mark < 1,4
+mark > 1,6
+=== visual/objects: vip
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,0 mode V
+mark < 1,0
+mark > 2,0
+=== visual/objects: vap
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 3,0 mode V
+mark < 1,0
+mark > 3,0
+=== visual/objects: 4Gvip
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 5,0 mode V
+mark < 4,0
+mark > 5,0
+=== visual/objects: 4Gvap
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 6,0 mode V
+mark < 4,0
+mark > 6,0
+=== visual/objects: 4Gvipip
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 6,0 mode V
+mark < 4,0
+mark > 6,0
+=== visual/objects: 4Gvapap
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 7,0 mode V
+mark < 4,0
+mark > 7,0
+=== visual/objects: 2Gf bvi(
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,9 mode v
+mark < 2,1
+mark > 2,9
+=== visual/objects: 2Gf bva(
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,10 mode v
+mark < 2,0
+mark > 2,10
+=== visual/objects: 2Gfbvi(
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,6 mode v
+mark < 2,4
+mark > 2,6
+=== visual/objects: 2Gfbva(
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,7 mode v
+mark < 2,3
+mark > 2,7
+=== visual/objects: 2Gfbvi(i(
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,9 mode v
+mark < 2,1
+mark > 2,9
+=== visual/objects: 2Gfbva(a(
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,10 mode v
+mark < 2,0
+mark > 2,10
+=== visual/objects: 2Gfbv2i(
+|one two three
+|(a (b c) d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,9 mode v
+mark < 2,1
+mark > 2,9
+=== visual/objects: 4Gvipd
+|one two three
+|(a (b c) d)
+|
+|
+|q
+cursor 4,0 mode n
+register " V p1/p2
+register 1 V p1/p2
+mark [ 4,0
+mark ] 4,0
+mark < 4,0
+mark > 4,0
+mark . 4
+=== visual/objects: 2Gfbvi(d
+|one two three
+|(a () d)
+|
+|p1
+|p2
+|
+|q
+cursor 2,4 mode n
+register " v b c
+register - v b c
+mark [ 2,4
+mark ] 2,4
+mark < 2,4
+mark > 2,6
+mark . 2

@@ -1,0 +1,47 @@
+[[group]]
+name = "delete"
+text = ["foo bar baz", "  indented line here", "three", "", "five six", "last"]
+at = [1, 4]
+keys = ["dw", "2dw", "d2w", "2d2w", "3dw", "dW", "de", "db", "dge", "d0", "d$", "D", "2D", "dd", "2dd", "d2d", "3dd", "9dd", "x", "3x", "99x", "X", "2X", "9X", "dj", "2dj", "dk", "jdk", "dG", "dgg", "jdgg", "jjdgg", "jd^", "jwd^", "dl", "3dl", "$dl", "$x", "$d3l", "dh", "d5h", "d<Space>", "d9<Space>", "d<BS>", "jd0", "jwdw", "$dw", "$dW", "jjdw", "jjjdw", "Gdw", "G$dw", "Gdd", "Gdk", "Gdj", "jjdj", "jjddjj", "ddp", "ddP", "ddjp", "dwP", "dw$p", "dvj", "dVw", "d<C-v>j", "dvw", "dve", "dv$", "d3G", "jjj5dd", "dddd\"2p", "\"add", "\"adw", "\"aywj\"Ayw", "\"ayyj\"Ayy", "\"ayyw\"Ayw", "\"_dd", "\"_dw", "\"add\"bdd\"ap", "dwjdwjdw", "d)", "d(", "jjjdd", "jjjx", "jjjD", "wdd", "jwdd", "jwyy", "jwdj", "jwdk", "Gdgg"]
+[[group]]
+name = "change"
+text = ["foo bar baz", "  indented line", "three", "", "five six"]
+at = [1, 4]
+keys = ["cwX<Esc>", "cw<Esc>", "2cwX<Esc>", "c2wX<Esc>", "c3wX<Esc>", "ceX<Esc>", "cbX<Esc>", "cWX<Esc>", "ccX<Esc>", "2ccX<Esc>", "jccX<Esc>", "C<Esc>", "CX<Esc>", "2CX<Esc>", "sX<Esc>", "3sX<Esc>", "SX<Esc>", "2SX<Esc>", "c$X<Esc>", "c0X<Esc>", "cjX<Esc>", "ckX<Esc>", "jckX<Esc>", "cGX<Esc>", "hcwX<Esc>", "h2cwX<Esc>", "jcwX<Esc>", "j2cwX<Esc>", "$cwX<Esc>", "$2cwX<Esc>", "jjjccX<Esc>", "jjjcwX<Esc>", "jjjsX<Esc>", "jjcwX<Esc>", "jjc2wX<Esc>", "cwX<Esc>w.", "cwX<Esc>j0.", "ccX<Esc>j.", "3sX<Esc>j.", "cwX<Esc>u", "cwX<Esc>P", "\"acwX<Esc>\"ap", "cvwX<Esc>", "c<C-v>jX<Esc>", "ciwone two<Esc>j.", "cwa<BS>b<Esc>j.", "cc<Esc>", "cc<Esc>u", "GccX<Esc>", "Gc2kX<Esc>", "wcwX<Esc>", "wc2wX<Esc>"]
+[[group]]
+name = "yank and put"
+text = ["foo bar baz", "  indented line", "three"]
+at = [1, 4]
+keys = ["yy", "2yy", "yyp", "yyP", "yy3p", "yy3P", "yyjp", "yyGp", "yyGP", "yw", "ywP", "ywp", "yw3p", "yw3P", "y$", "y$p", "y0", "y0P", "yb", "yj", "yk", "jyk", "jwyk", "jwyj", "jyj", "yG", "ygg", "Gygg", "GyG", "Y", "2Y", "Yp", "yiw", "yaw", "yyjgp", "yygp", "yygP", "ywgp", "ywgP", "yw2gp", "yyGgp", "ye$p", "yvjp", "yvj$p", "yvjP", "yvj2p", "yvjgp", "yvjgP", "y<C-v>jp", "y<C-v>jP", "y<C-v>j$p", "y<C-v>j2p", "wy<C-v>2jp", "\"byy\"bp", "\"byyw\"bP", "yyddp", "yydd\"0p", "ddyyjp\"1p", "yyj]p", "jyyk]p", "jyyk[p", "jyyk]P", "y3wjp", "yl9p", "yyp.", "ywp..", "dd.", "dd.p", "yyVp", "ywjviwp", "ywjVp", "yyjviwp", "yyjviwpp", "yyGVp", "ywj$viwp", "yy2jviwP", "viwyjvep", "y<C-v>jjVp", "ywj<C-v>jp", "yyVGp", "yyVGP"]
+[[group]]
+name = "indent and case"
+text = ["foo bar", "  indented Line", "\ttabbed", "", "END of it"]
+at = [1, 2]
+setup = ["set sw=4"]
+keys = [">>", "3>>", ">j", "jj<<", "j<<", "9>>", "5>>", ">G", "jj>>", "j>>>>", ">>.", ">>u", "Vj>", "Vj3>", "Vjj<", "Vj>.", "guu", "gUU", "g~~", "gUw", "guG", "g~w", "gU$", "gUj", "gUiw", "5GguW", "g~j", "jgUk", "gUgU", "gugu", "gUwj.", "~", "3~", "99~", "~~~~", "3~.", "j3~", "VU", "vwU", "vju", "v$~", "2gUU", "<j", "j$gUU", "j$guk", "V>", "Vj$>", "<C-v>j>", "<C-v>j<", "jjl>>"]
+[[group]]
+name = "join"
+text = ["one", "  two", "", "three.", "four)", ")five", "  ", "six ", "seven"]
+keys = ["J", "3J", "4J", "9J", "99J", "jJ", "jjJ", "3jJ", "4jJ", "5jJ", "6jJ", "7jJ", "8jJ", "gJ", "3gJ", "5gJ", "J.", "Ju", "Vjj J", "VjjJ", "VjjgJ", "VJ", "Jx", "3J2J", "J$"]
+[[group]]
+name = "replace and numbers"
+text = ["abc 007 -5 x-3 0x0f 0b101", "a1b", "99 100 -1 0", "none", "8 9 10"]
+keys = ["rX", "3rX", "99rX", "$rX", "$2rX", "r<CR>", "3r<CR>", "wr<CR>", "rX.", "rXw.", "3rXw.", "r<Esc>", "<C-a>", "5<C-a>", "<C-x>", "9<C-x>", "10<C-x>", "w<C-a>", "2w<C-a>", "2w9<C-a>", "3w<C-a>", "3w<C-x>", "4w<C-a>", "f0;;;<C-a>", "fx;<C-a>", "fx;<C-x>", "$<C-a>", "$3<C-x>", "j<C-a>", "j<C-a>.", "j5<C-a>.", "j5<C-a>2.", "jj<C-a>", "jj$<C-x>", "jjw<C-x>", "jjw99<C-x>", "jjj<C-a>", "Gw<C-a>", "Vj<C-a>", "GVk<C-a>", "GVg<C-a>", "VGg<C-a>", "R12<Esc>", "R12<BS><BS><BS>Z<Esc>", "RX<CR>Y<Esc>", "$RXYZ<Esc>", "3RXY<Esc>", "RXY<Esc>w.", "vwrZ", "vjrZ", "<C-v>jlrZ", "VrZ"]
+[[group]]
+name = "undo"
+# The documentation does not tell where these marks are after an undo
+skip = ["mark [", "mark ]", "mark ."]
+text = ["one two three", "  four", "five", "six"]
+at = [1, 4]
+keys = ["xu", "ddjdd\"1pu.u.", "xxu", "xxuu", "xxuu<C-r>", "xxuu2<C-r>", "ddu", "jddu", "jwddu", "jddGu", "jddGu<C-r>", "3ddu", "Gddu", "Gddggu", "dwjxkuu", "ixyz<Esc>u", "ixyz<Esc>uu", "ixyz<Esc>u<C-r>", "ofoo<Esc>u", "ofoo<Esc>u<C-r>", "Ofoo<Esc>u", "Ofoo<Esc>u<C-r>", "yyjpu", "yyjpu<C-r>", "yyjPu", "jJu", "Ju", "Ju<C-r>", "xjxkxuuu", "xjxkx3u", "xxxU", "xxxUU", "xxxUu", "xxxjxU", "xjxU", "jcwX<Esc>u", "jcwX<Esc>ggu", "dGu", "jdGu", "jdGu<C-r>", "ggdGu", "ggdGu<C-r>", ">>u", ">Gu", ">Gu<C-r>", "gUGu", "GgUggu", "vjdu", "vjdu<C-r>", "wdjku", "qaxjxq@au", "xp u", "xpu", "xpuu", "9u", "5.", "x5u", "Goa<CR>b<CR>c<Esc>u", "Goa<CR>b<CR>c<Esc>ggu<C-r>", "GO<Esc>u", "yy3pu", "ddppuuu", "xGxggu", "xGxgguu", "xGxgguu<C-r>", "$xu", "$xggu", "Dju", "Djxku", "wDGu"]
+[[group]]
+name = "marks after join"
+text = ["one", "  two", "three"]
+# Vim moves '> to a place inside the joined line; here it goes to the end of the line above
+skip = ["mark >"]
+keys = ["vjJ", "vjjJ"]
+[[group]]
+name = "operators at an edge"
+skip = ["mark"]
+text = ["  one", "two", "", "x"]
+keys = [">h", "2G>h", "dh", "yh", "ch<Esc>", "Gdl", "Gdw", "Gde", "Gd5l", "GgUw", "Gdj", "dk", "3Gdl", "3Gd$", "3GgUw", "3Gyw", "3Gcwz<Esc>", "3Gc$z<Esc>", "2Gd9|", "GJ", "2G9j", "2Gd9j", "3k"]

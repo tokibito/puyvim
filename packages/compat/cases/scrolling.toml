@@ -1,0 +1,25 @@
+# The window has 23 lines, as in a terminal of 24
+[[group]]
+name = "from the top"
+lines = 100
+keys = ["<C-d>", "<C-d><C-d>", "5<C-d>", "5<C-d><C-d>", "<C-u>", "<C-f>", "<C-f><C-f>", "2<C-f>", "<C-b>", "<C-e>", "3<C-e>", "10<C-e>", "<C-y>", "20j", "17j", "18j", "19j", "22j", "40j", "60j", "50G", "G", "Ggg", "50Gzt", "50Gzz", "50Gzb", "50Gz<CR>", "50Gz.", "50Gz-", "30zt", "H", "M", "L", "3H", "3L", "8L", "9H", "/line 40<CR>", "/line 23<CR>", "/line 99<CR>", "30%"]
+[[group]]
+name = "from the middle"
+lines = 100
+at = [50, 0]
+keys = ["<C-d>", "<C-u>", "<C-u><C-d>", "<C-f>", "<C-b>", "<C-f><C-b>", "<C-b><C-f>", "<C-e>", "5<C-e>", "20<C-e>", "<C-y>", "5<C-y>", "20<C-y>", "H", "M", "L", "2H", "2L", "Hk", "Lj", "HH", "LL", "ztk", "zbj", "ztH", "zbL", "zt5k", "zt30k", "zb30j", "10k", "20k", "30k", "10j", "dH", "dL", "yM", "ztdj", "5dd", "dggu", "zz<C-e>", "zz3<C-y>"]
+[[group]]
+name = "at the end"
+lines = 100
+at = [100, 0]
+keys = ["<C-d>", "<C-u>", "<C-f>", "<C-b>", "<C-e>", "3<C-e>", "<C-y>", "H", "L", "M", "zt", "zz", "zb", "k", "20k", "ztk", "zt<C-y>", "<C-b><C-b>", "<C-u><C-u>", "<C-u><C-d>", "<C-b><C-f>", "zt<C-u>", "zt<C-b>", "5H", "dd", "ox<Esc>", "zz<C-d>", "zt<C-f>"]
+[[group]]
+name = "without a margin"
+lines = 100
+at = [50, 0]
+setup = ["set so=0"]
+keys = ["<C-d>", "<C-u>", "<C-f>", "<C-b>", "H", "L", "M", "zt", "zb", "ztk", "zbj", "<C-e>", "15<C-e>", "G<C-b>", "G<C-e>", "11j", "12j", "gg22j", "gg23j", "gg<C-f>"]
+[[group]]
+name = "a short text"
+lines = 10
+keys = ["<C-d>", "G<C-u>", "<C-f>", "G<C-b>", "<C-e>", "3<C-e>", "3<C-e><C-y>", "G<C-e>", "H", "M", "L", "2L", "zt", "Gzt", "Gzz"]

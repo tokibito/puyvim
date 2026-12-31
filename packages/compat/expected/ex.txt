@@ -1,0 +1,2224 @@
+=== ex/ranges: :d<CR>
+|one
+|two
+|four
+|five
+|six
+cursor 3,0 mode n
+register " V three
+register 1 V three
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :2d<CR>
+|one
+|three
+|four
+|five
+|six
+cursor 2,0 mode n
+register " V two
+register 1 V two
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: :2,4d<CR>
+|one
+|five
+|six
+cursor 2,0 mode n
+register " V two/three/four
+register 1 V two/three/four
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: :.,.+1d<CR>
+|one
+|two
+|five
+|six
+cursor 3,0 mode n
+register " V three/four
+register 1 V three/four
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :.,$d<CR>
+|one
+|two
+cursor 2,0 mode n
+register " V three/four/five/six
+register 1 V three/four/five/six
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :%d<CR>
+|
+cursor 1,0 mode n
+register " V one/two/three/four/five/six
+register 1 V one/two/three/four/five/six
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/ranges: :$d<CR>
+|one
+|two
+|three
+|four
+|five
+cursor 5,0 mode n
+register " V six
+register 1 V six
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== ex/ranges: :-1d<CR>
+|one
+|three
+|four
+|five
+|six
+cursor 2,0 mode n
+register " V two
+register 1 V two
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: :+d<CR>
+|one
+|two
+|three
+|five
+|six
+cursor 4,0 mode n
+register " V four
+register 1 V four
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== ex/ranges: :+2d<CR>
+|one
+|two
+|three
+|four
+|six
+cursor 5,0 mode n
+register " V five
+register 1 V five
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== ex/ranges: :1,2d|d<CR>
+|four
+|five
+|six
+cursor 1,0 mode n
+register " V three
+register 1 V three
+register 2 V one/two
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/ranges: :/fi/d<CR>
+|one
+|two
+|three
+|four
+|six
+cursor 5,0 mode n
+register " V five
+register 1 V five
+search fi
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== ex/ranges: :?one?d<CR>
+|two
+|three
+|four
+|five
+|six
+cursor 1,0 mode n
+register " V one
+register 1 V one
+search one
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/ranges: :/fi/,$d<CR>
+|one
+|two
+|three
+|four
+cursor 4,0 mode n
+register " V five/six
+register 1 V five/six
+search fi
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== ex/ranges: :2,/fi/d<CR>
+|one
+|six
+cursor 2,0 mode n
+register " V two/three/four/five
+register 1 V two/three/four/five
+search fi
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: :2;+1d<CR>
+|one
+|four
+|five
+|six
+cursor 2,0 mode n
+register " V two/three
+register 1 V two/three
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: :,5d<CR>
+|one
+|two
+|six
+cursor 3,0 mode n
+register " V three/four/five
+register 1 V three/four/five
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :2,d<CR>
+|one
+|four
+|five
+|six
+cursor 2,0 mode n
+register " V two/three
+register 1 V two/three
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: ma:1,'ad<CR>
+|four
+|five
+|six
+cursor 1,0 mode n
+register " V one/two/three
+register 1 V one/two/three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/ranges: :d 2<CR>
+|one
+|two
+|five
+|six
+cursor 3,0 mode n
+register " V three/four
+register 1 V three/four
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :d x<CR>
+|one
+|two
+|four
+|five
+|six
+cursor 3,0 mode n
+register " V three
+register x V three
+register 1 V three
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :2,3d x<CR>"xp
+|one
+|four
+|two
+|three
+|five
+|six
+cursor 3,0 mode n
+register " V two/three
+register x V two/three
+register 1 V two/three
+mark [ 3,0
+mark ] 4,4
+mark . 3
+=== ex/ranges: :1,3y<CR>P
+|one
+|two
+|one
+|two
+|three
+|three
+|four
+|five
+|six
+cursor 3,0 mode n
+register " V one/two/three
+register 0 V one/two/three
+mark [ 3,0
+mark ] 5,4
+mark . 3
+=== ex/ranges: :y x 2<CR>"xp
+|one
+|two
+|three
+|three
+|four
+|four
+|five
+|six
+cursor 4,0 mode n
+register " V three/four
+register x V three/four
+mark [ 4,0
+mark ] 5,3
+mark . 4
+=== ex/ranges: :2<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 2,0 mode n
+=== ex/ranges: :$<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 6,0 mode n
+=== ex/ranges: :99<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 6,0 mode n
+=== ex/ranges: :/five/<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 5,0 mode n
+search five
+=== ex/ranges: :+1<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 4,0 mode n
+=== ex/ranges: :2,4<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 4,0 mode n
+=== ex/ranges: :2|d<CR>
+|one
+|three
+|four
+|five
+|six
+cursor 2,0 mode n
+register " V two
+register 1 V two
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: :4,2d<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 3,1 mode n
+=== ex/ranges: :5,99d<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 3,1 mode n
+=== ex/ranges: :2+2d<CR>
+|one
+|two
+|three
+|five
+|six
+cursor 4,0 mode n
+register " V four
+register 1 V four
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== ex/ranges: :$-1d<CR>
+|one
+|two
+|three
+|four
+|six
+cursor 5,0 mode n
+register " V five
+register 1 V five
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== ex/ranges: :.,'xd<CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 3,1 mode n
+=== ex/ranges: 3:d<CR>
+|one
+|two
+|six
+cursor 3,0 mode n
+register " V three/four/five
+register 1 V three/four/five
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :2,3delete<CR>
+|one
+|four
+|five
+|six
+cursor 2,0 mode n
+register " V two/three
+register 1 V two/three
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/ranges: :d<CR>@:
+|one
+|two
+|five
+|six
+cursor 3,0 mode n
+register " V four
+register 1 V four
+register 2 V three
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :d<CR>2@:
+|one
+|two
+|six
+cursor 3,0 mode n
+register " V five
+register 1 V five
+register 2 V four
+register 3 V three
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :d<CR>@:@@
+|one
+|two
+|six
+cursor 3,0 mode n
+register " V five
+register 1 V five
+register 2 V four
+register 3 V three
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/ranges: :1d<CR>j:<Up><CR>
+|three
+|four
+|five
+|six
+cursor 1,0 mode n
+register " V two
+register 1 V two
+register 2 V one
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/editing: :m0<CR>
+|  two
+|one
+|three
+|^Ifour
+|five
+|six
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/editing: :m$<CR>
+|one
+|three
+|^Ifour
+|five
+|six
+|  two
+cursor 6,2 mode n
+mark [ 6,0
+mark ] 6,0
+mark . 2
+=== ex/editing: :m+1<CR>
+|one
+|three
+|  two
+|^Ifour
+|five
+|six
+cursor 3,2 mode n
+mark [ 3,0
+mark ] 3,0
+mark . 2
+=== ex/editing: :m-2<CR>
+|  two
+|one
+|three
+|^Ifour
+|five
+|six
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/editing: :2,3m$<CR>
+|one
+|^Ifour
+|five
+|six
+|  two
+|three
+cursor 6,0 mode n
+mark [ 5,0
+mark ] 6,0
+mark . 2
+=== ex/editing: :2,3m0<CR>
+|  two
+|three
+|one
+|^Ifour
+|five
+|six
+cursor 2,0 mode n
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== ex/editing: :2,3m4<CR>
+|one
+|^Ifour
+|  two
+|three
+|five
+|six
+cursor 4,0 mode n
+mark [ 3,0
+mark ] 4,0
+mark . 2
+=== ex/editing: :2,4m3<CR>
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,2 mode n
+=== ex/editing: :t.<CR>
+|one
+|  two
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 3,2 mode n
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/editing: :t0<CR>
+|  two
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/editing: :t$<CR>
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+|  two
+cursor 7,2 mode n
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== ex/editing: :2,3t$<CR>
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+|  two
+|three
+cursor 8,0 mode n
+mark [ 7,0
+mark ] 8,0
+mark . 7
+=== ex/editing: :2,3co0<CR>
+|  two
+|three
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,0 mode n
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== ex/editing: :2,3t2<CR>
+|one
+|  two
+|  two
+|three
+|three
+|^Ifour
+|five
+|six
+cursor 4,0 mode n
+mark [ 3,0
+mark ] 4,0
+mark . 3
+=== ex/editing: yy:pu<CR>
+|one
+|  two
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 3,2 mode n
+register " V   two
+register 0 V   two
+mark [ 3,0
+mark ] 3,4
+mark . 3
+=== ex/editing: yy:pu!<CR>
+|one
+|  two
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,2 mode n
+register " V   two
+register 0 V   two
+mark [ 2,0
+mark ] 2,4
+mark . 2
+=== ex/editing: yy:0pu<CR>
+|  two
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 1,2 mode n
+register " V   two
+register 0 V   two
+mark [ 1,0
+mark ] 1,4
+mark . 1
+=== ex/editing: yy:$pu<CR>
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+|  two
+cursor 7,2 mode n
+register " V   two
+register 0 V   two
+mark [ 7,0
+mark ] 7,4
+mark . 7
+=== ex/editing: yw:pu<CR>
+|one
+|  two
+|two
+|three
+|^Ifour
+|five
+|six
+cursor 3,0 mode n
+register " v two
+register 0 v two
+mark [ 3,0
+mark ] 3,2
+mark . 3
+=== ex/editing: "xyy:pu x<CR>
+|one
+|  two
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 3,2 mode n
+register " V   two
+register x V   two
+mark [ 3,0
+mark ] 3,4
+mark . 3
+=== ex/editing: :j<CR>
+|one
+|  two three
+|^Ifour
+|five
+|six
+cursor 2,2 mode n
+mark [ 2,5
+mark ] 2,11
+mark . 3
+=== ex/editing: :1,3j<CR>
+|one two three
+|^Ifour
+|five
+|six
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,13
+mark . 2
+=== ex/editing: :1,3j!<CR>
+|one  twothree
+|^Ifour
+|five
+|six
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,13
+mark . 2
+=== ex/editing: :j3<CR>
+|one
+|  two three four
+|five
+|six
+cursor 2,2 mode n
+mark [ 2,5
+mark ] 2,16
+mark . 3
+=== ex/editing: :2,4><CR>
+|one
+|^I  two
+|^Ithree
+|^I^Ifour
+|five
+|six
+cursor 4,2 mode n
+mark [ 2,0
+mark ] 4,5
+mark . 2
+=== ex/editing: :2,4>><CR>
+|one
+|^I^I  two
+|^I^Ithree
+|^I^I^Ifour
+|five
+|six
+cursor 4,3 mode n
+mark [ 2,0
+mark ] 4,6
+mark . 2
+=== ex/editing: :2,4<lt><CR>
+|one
+|two
+|three
+|four
+|five
+|six
+cursor 4,0 mode n
+mark [ 2,0
+mark ] 4,3
+mark . 2
+=== ex/editing: :><CR>
+|one
+|^I  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,3 mode n
+mark [ 2,0
+mark ] 2,5
+mark . 2
+=== ex/editing: :> 3<CR>
+|one
+|^I  two
+|^Ithree
+|^I^Ifour
+|five
+|six
+cursor 4,2 mode n
+mark [ 2,0
+mark ] 4,5
+mark . 2
+=== ex/editing: :norm Ax<CR>
+|one
+|  twox
+|three
+|^Ifour
+|five
+|six
+cursor 2,5 mode n
+mark [ 2,5
+mark ] 2,6
+mark . 2
+mark ^ 2,6
+=== ex/editing: :%norm Ax<CR>
+|onex
+|  twox
+|threex
+|^Ifourx
+|fivex
+|sixx
+cursor 6,3 mode n
+mark [ 6,3
+mark ] 6,4
+mark . 6
+mark ^ 6,4
+=== ex/editing: :2,4norm Ax<CR>
+|one
+|  twox
+|threex
+|^Ifourx
+|five
+|six
+cursor 4,5 mode n
+mark [ 4,5
+mark ] 4,6
+mark . 4
+mark ^ 4,6
+=== ex/editing: :2,4norm! Ix<CR>
+|one
+|  xtwo
+|xthree
+|^Ixfour
+|five
+|six
+cursor 4,1 mode n
+mark [ 4,1
+mark ] 4,2
+mark . 4
+mark ^ 4,2
+=== ex/editing: :%norm! dw<CR>
+|
+|two
+|
+|four
+|
+|
+cursor 6,0 mode n
+register " v six
+register - v six
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== ex/editing: :%norm fzdw<CR>
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 6,0 mode n
+=== ex/editing: :norm ihello<CR>.
+|one
+|  hellhellootwo
+|three
+|^Ifour
+|five
+|six
+cursor 2,10 mode n
+mark [ 2,6
+mark ] 2,11
+mark . 2
+mark ^ 2,11
+=== ex/editing: :2,3norm dd<CR>
+|one
+|three
+|five
+|six
+cursor 3,0 mode n
+register " V ^Ifour
+register 1 V ^Ifour
+register 2 V   two
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/editing: ma:'a,$d<CR>
+|one
+cursor 1,0 mode n
+register " V   two/three/^Ifour/five/six
+register 1 V   two/three/^Ifour/five/six
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/editing: :k x<CR>gg'xdd
+|one
+|three
+|^Ifour
+|five
+|six
+cursor 2,0 mode n
+register " V   two
+register 1 V   two
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== ex/editing: :2,3d<CR>u
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,2 mode n
+register " V   two/three
+register 1 V   two/three
+mark [ 2,0
+mark ] 3,0
+mark . 2
+=== ex/editing: :%norm Ax<CR>u
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 6,0
+mark . 1
+mark ^ 6,3
+=== ex/editing: :2ka<CR>G'a
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,2 mode n
+mark a 2,2
+=== ex/editing: dd:u<CR>
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,2 mode n
+register " V   two
+register 1 V   two
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/editing: ma:m$<CR>'a
+|one
+|three
+|^Ifour
+|five
+|six
+|  two
+cursor 6,2 mode n
+mark [ 6,0
+mark ] 6,0
+mark . 2
+mark a 6,2
+=== ex/editing: ma:1,3m$<CR>'a
+|^Ifour
+|five
+|six
+|one
+|  two
+|three
+cursor 5,2 mode n
+mark [ 4,0
+mark ] 6,0
+mark . 1
+mark a 5,2
+=== ex/editing: :2,3j<CR>u
+|one
+|  two
+|three
+|^Ifour
+|five
+|six
+cursor 2,2 mode n
+mark [ 2,0
+mark ] 3,0
+mark . 2
+=== ex/substitute: :s/foo/X/<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/g<CR>
+|X bar X
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :%s/foo/X/<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X foo foo
+cursor 7,0 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/foo/X/g<CR>
+|X bar X
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X X X
+cursor 7,0 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/foo/X/gi<CR>
+|X bar X
+|X  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X X X
+cursor 7,0 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/foo<CR>
+| bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+| foo foo
+cursor 7,1 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :s/foo//g<CR>
+| bar 
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,1 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :%s/\<foo\>/[&]/g<CR>
+|[foo] bar [foo]
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|[foo] [foo] [foo]
+cursor 7,0 mode n
+search \<foo\>
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/\(\w\+\) \+\(\w\+\)/\2 \1/<CR>
+|bar foo foo
+|baz Foo
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 7,0 mode n
+search \(\w\+\) \+\(\w\+\)
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :s/foo/\u&/g<CR>
+|Foo bar Foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/\w\+/\u&/g<CR>
+|Foo Bar Foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search \w\+
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/\w\+/\U&/<CR>
+|FOO bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search \w\+
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/\(f\)\(oo\)/\U\1\E\2/g<CR>
+|Foo bar Foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search \(f\)\(oo\)
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/bar/\r/<CR>
+|foo 
+| foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 2,1 mode n
+search bar
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== ex/substitute: :s/ /\r/g<CR>
+|foo
+|bar
+|foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 3,0 mode n
+search  
+mark [ 1,0
+mark ] 3,0
+mark . 1
+=== ex/substitute: :%s/$/;/<CR>
+|foo bar foo;
+|Foo  baz;
+|a/b/c;
+|x.y.z;
+|aaa;
+|;
+|foo foo foo;
+cursor 7,0 mode n
+search $
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/^/> /<CR>
+|> foo bar foo
+|> Foo  baz
+|> a/b/c
+|> x.y.z
+|> aaa
+|> 
+|> foo foo foo
+cursor 7,0 mode n
+search ^
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/x*/-/g<CR>
+|-f-o-o- -b-a-r- -f-o-o
+|-F-o-o- - -b-a-z
+|-a-/-b-/-c
+|-.-y-.-z
+|-a-a-a
+|-
+|-f-o-o- -f-o-o- -f-o-o
+cursor 7,0 mode n
+search x*
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :5s/a*/-/g<CR>
+|foo bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|-
+|
+|foo foo foo
+cursor 5,0 mode n
+search a*
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== ex/substitute: :5s/a/b/g<CR>
+|foo bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|bbb
+|
+|foo foo foo
+cursor 5,0 mode n
+search a
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== ex/substitute: :3s#/#-#g<CR>
+|foo bar foo
+|Foo  baz
+|a-b-c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 3,0 mode n
+search /
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/substitute: :3s/\//-/g<CR>
+|foo bar foo
+|Foo  baz
+|a-b-c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 3,0 mode n
+search \/
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/substitute: :3s+/+\++g<CR>
+|foo bar foo
+|Foo  baz
+|a+b+c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 3,0 mode n
+search /
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/substitute: :4s/./X/g<CR>
+|foo bar foo
+|Foo  baz
+|a/b/c
+|XXXXX
+|aaa
+|
+|foo foo foo
+cursor 4,0 mode n
+search .
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== ex/substitute: :4s/\./X/g<CR>
+|foo bar foo
+|Foo  baz
+|a/b/c
+|xXyXz
+|aaa
+|
+|foo foo foo
+cursor 4,0 mode n
+search \.
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== ex/substitute: :s/foo/X/|s/bar/Y/<CR>
+|X Y foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search bar
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/<CR>j:s<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 2,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/<CR>:&&<CR>
+|X bar X
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/g<CR>u:s<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/g<CR>u:&&<CR>
+|X bar X
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/<CR>G&
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X foo foo
+cursor 7,0 mode n
+search foo
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== ex/substitute: :s/foo/X/<CR>g&
+|X bar X
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X foo foo
+cursor 7,0 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :s/foo/X/<CR>:7&&g<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X X X
+cursor 7,0 mode n
+search foo
+mark [ 7,0
+mark ] 7,0
+mark . 7
+=== ex/substitute: :s/bar/Q/<CR>:s/foo/a~b/<CR>:s/foo/~c/<CR>
+|aQb Q aQbc
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :%s/\n//<CR>
+|foo bar fooFoo  baza/b/cx.y.zaaafoo foo foo
+cursor 1,32 mode n
+search \n
+mark [ 1,11
+mark ] 1,43
+mark . 2
+=== ex/substitute: :%s/\n/,/<CR>
+|foo bar foo,Foo  baz,a/b/c,x.y.z,aaa,,foo foo foo,
+cursor 1,0 mode n
+search \n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :1,2s/\n/ /<CR>
+|foo bar foo Foo  baz a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search \n
+mark [ 1,0
+mark . 1
+=== ex/substitute: :%s/o\nF/X/<CR>
+|foo bar foXoo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search o\nF
+mark [ 1,0
+mark ] 6,0
+mark . 1
+=== ex/substitute: :%s/zzz/y/<CR>
+|foo bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search zzz
+=== ex/substitute: :%s/zzz/y/e<CR>
+|foo bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search zzz
+=== ex/substitute: :s/foo/X/ 3<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 3,0
+mark . 1
+=== ex/substitute: :%s/foo/X/n<CR>
+|foo bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+=== ex/substitute: /foo<CR>:s//X/<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/<CR>u
+|foo bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :%s/foo/X/g<CR>u
+|foo bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/foo/X/g<CR>n
+|X bar X
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X X X
+cursor 7,0 mode n
+search foo
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/\vfo{2}/X/g<CR>
+|X bar X
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X X X
+cursor 7,0 mode n
+search \vfo{2}
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/\cFOO/X/g<CR>
+|X bar X
+|X  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|X X X
+cursor 7,0 mode n
+search \cFOO
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :%s/foo\zs\ze /!/g<CR>
+|foo! bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo! foo! foo
+cursor 7,0 mode n
+search foo\zs\ze 
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/substitute: :s/o/0/g<CR>``
+|f00 bar f00
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search o
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/bar/\t/<CR>
+|foo ^I foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search bar
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/bar/a\\b/<CR>
+|foo a\b foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search bar
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/bar/a\&b/<CR>
+|foo a&b foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search bar
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/foo/X/&<CR>
+|X bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :s/f\(o\)\(x\)*/[\1\2]/<CR>
+|[o]o bar foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search f\(o\)\(x\)*
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute: :2,4s/$/!/<CR>
+|foo bar foo
+|Foo  baz!
+|a/b/c!
+|x.y.z!
+|aaa
+|
+|foo foo foo
+cursor 4,0 mode n
+search $
+mark [ 2,0
+mark ] 4,0
+mark . 2
+=== ex/substitute: :s/bar/\n/<CR>
+|foo ^@ foo
+|Foo  baz
+|a/b/c
+|x.y.z
+|aaa
+|
+|foo foo foo
+cursor 1,0 mode n
+search bar
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute with questions: :%s/foo/X/gc<CR>ynyq
+|X bar foo
+|Foo  baz
+|X foo foo
+cursor 3,2 mode n
+search foo
+mark [ 1,0
+mark ] 3,0
+mark . 3
+=== ex/substitute with questions: :%s/foo/X/gc<CR>a
+|X bar X
+|Foo  baz
+|X X X
+cursor 3,0 mode n
+search foo
+mark [ 1,0
+mark ] 3,0
+mark . 1
+=== ex/substitute with questions: :%s/foo/X/gc<CR>nl
+|foo bar X
+|Foo  baz
+|foo foo foo
+cursor 1,0 mode n
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/substitute with questions: :%s/foo/X/gc<CR>nnyyy
+|foo bar foo
+|Foo  baz
+|X X X
+cursor 3,0 mode n
+search foo
+mark [ 1,0
+mark ] 3,0
+mark . 3
+=== ex/substitute with questions: :%s/foo/X/c<CR>yy
+|X bar foo
+|Foo  baz
+|X foo foo
+cursor 3,0 mode n
+search foo
+mark [ 1,0
+mark ] 3,0
+mark . 3
+=== ex/substitute with questions: :%s/foo/X/gc<CR>q
+|foo bar foo
+|Foo  baz
+|foo foo foo
+cursor 1,0 mode n
+search foo
+=== ex/global: :g/a/d<CR>
+|two
+|four
+cursor 2,0 mode n
+register " V six a
+register 1 V six a
+register 2 V five a
+register 3 V three a
+register 4 V one a
+search a
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :v/a/d<CR>
+|one a
+|three a
+|five a
+|six a
+cursor 3,0 mode n
+register " V four
+register 1 V four
+register 2 V two
+search a
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :g!/a/d<CR>
+|one a
+|three a
+|five a
+|six a
+cursor 3,0 mode n
+register " V four
+register 1 V four
+register 2 V two
+search a
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :g/a/s/a/X/<CR>
+|one X
+|two
+|three X
+|four
+|five X
+|six X
+cursor 6,0 mode n
+search a
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== ex/global: :g/a/s//X/<CR>
+|one X
+|two
+|three X
+|four
+|five X
+|six X
+cursor 6,0 mode n
+search a
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== ex/global: :g/a/norm Ax<CR>
+|one ax
+|two
+|three ax
+|four
+|five ax
+|six ax
+cursor 6,5 mode n
+search a
+mark [ 6,5
+mark ] 6,6
+mark . 6
+mark ^ 6,6
+=== ex/global: :g/a/m0<CR>
+|six a
+|five a
+|three a
+|one a
+|two
+|four
+cursor 1,0 mode n
+search a
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/global: :g/a/t.<CR>
+|one a
+|one a
+|two
+|three a
+|three a
+|four
+|five a
+|five a
+|six a
+|six a
+cursor 10,0 mode n
+search a
+mark [ 10,0
+mark ] 10,0
+mark . 10
+=== ex/global: :g/a/j<CR>
+|one a two
+|three a four
+|five a six a
+cursor 3,0 mode n
+search a
+mark [ 3,6
+mark ] 3,12
+mark . 4
+=== ex/global: :g/^/m0<CR>
+|six a
+|five a
+|four
+|three a
+|two
+|one a
+cursor 1,0 mode n
+search ^
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/global: :2,4g/a/d<CR>
+|one a
+|two
+|four
+|five a
+|six a
+cursor 3,0 mode n
+register " V three a
+register 1 V three a
+search a
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :g/a/d|s/$/!/<CR>
+|two!
+|four!!
+cursor 2,0 mode n
+register " V six a!
+register 1 V six a!
+register 2 V five a
+register 3 V three a
+register 4 V one a
+search $
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== ex/global: :g/zzz/d<CR>
+|one a
+|two
+|three a
+|four
+|five a
+|six a
+cursor 4,0 mode n
+search zzz
+=== ex/global: :g/a/norm dd<CR>
+|two
+|four
+cursor 2,0 mode n
+register " V six a
+register 1 V six a
+register 2 V five a
+register 3 V three a
+register 4 V one a
+search a
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :g/a/.,+1d<CR>
+|
+cursor 1,0 mode n
+register " V five a/six a
+register 1 V five a/six a
+register 2 V three a/four
+register 3 V one a/two
+search a
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== ex/global: :g/a/y A<CR>G"ap
+|one a
+|two
+|three a
+|four
+|five a
+|six a
+|one a
+|three a
+|five a
+|six a
+cursor 7,0 mode n
+register " V one a/three a/five a/six a
+register a V one a/three a/five a/six a
+search a
+mark [ 7,0
+mark ] 10,4
+mark . 7
+=== ex/global: :g#a#d<CR>
+|two
+|four
+cursor 2,0 mode n
+register " V six a
+register 1 V six a
+register 2 V five a
+register 3 V three a
+register 4 V one a
+search a
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :g/two/+1d<CR>
+|one a
+|two
+|four
+|five a
+|six a
+cursor 3,0 mode n
+register " V three a
+register 1 V three a
+search two
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :g/a/-1j<CR>
+|one a two three a
+|four five a six a
+cursor 2,0 mode n
+search a
+mark [ 2,11
+mark ] 2,17
+mark . 3
+=== ex/global: :g/a/norm! oX<CR>
+|one a
+|X
+|two
+|three a
+|X
+|four
+|five a
+|X
+|six a
+|X
+cursor 10,0 mode n
+search a
+mark [ 10,0
+mark ] 10,1
+mark . 10
+mark ^ 10,1
+=== ex/global: :g/a/>|s/a/b/<CR>
+|^Ione b
+|two
+|^Ithree b
+|four
+|^Ifive b
+|^Isix b
+cursor 6,1 mode n
+search a
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== ex/global: :g/a/d<CR>``
+|two
+|four
+cursor 2,0 mode n
+register " V six a
+register 1 V six a
+register 2 V five a
+register 3 V three a
+register 4 V one a
+search a
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== ex/global: :v/a/s/$/-/<CR>
+|one a
+|two-
+|three a
+|four-
+|five a
+|six a
+cursor 4,0 mode n
+search $
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== ex/global: :g/a/co$<CR>
+|one a
+|two
+|three a
+|four
+|five a
+|six a
+|one a
+|three a
+|five a
+|six a
+cursor 10,0 mode n
+search a
+mark [ 10,0
+mark ] 10,0
+mark . 10
+=== ex/sort: :sort<CR>
+|
+|C 2
+|a 9
+|a 9
+|b 1
+|b 10
+|x -5
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort!<CR>
+|x -5
+|b 10
+|b 1
+|a 9
+|a 9
+|C 2
+|
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort n<CR>
+|
+|x -5
+|b 1
+|C 2
+|a 9
+|a 9
+|b 10
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort! n<CR>
+|b 10
+|a 9
+|a 9
+|C 2
+|b 1
+|x -5
+|
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort i<CR>
+|
+|a 9
+|a 9
+|b 1
+|b 10
+|C 2
+|x -5
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort u<CR>
+|
+|C 2
+|a 9
+|b 1
+|b 10
+|x -5
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort iu<CR>
+|
+|a 9
+|b 1
+|b 10
+|C 2
+|x -5
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :2,4sort<CR>
+|b 10
+|C 2
+|a 9
+|a 9
+|
+|x -5
+|b 1
+cursor 2,0 mode n
+mark . 2
+=== ex/sort: :sort /\w /<CR>
+|
+|x -5
+|b 1
+|b 10
+|C 2
+|a 9
+|a 9
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort /\d/ r<CR>
+|
+|b 10
+|b 1
+|C 2
+|x -5
+|a 9
+|a 9
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort nu<CR>
+|
+|x -5
+|b 1
+|C 2
+|a 9
+|b 10
+cursor 1,0 mode n
+mark . 1
+=== ex/sort: :sort<CR>u
+|b 10
+|a 9
+|C 2
+|a 9
+|
+|x -5
+|b 1
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 7,0
+mark . 1
+=== ex/sort: :sort x<CR>
+|
+|x -5
+|a 9
+|a 9
+|b 10
+|b 1
+|C 2
+cursor 1,0 mode n
+mark . 1
+=== ex/retab: :set et|retab<CR>
+|    foo
+|a   b
+|        x  y
+|    z
+cursor 1,3 mode n
+mark . 1
+=== ex/retab: :retab 8<CR>
+|    foo
+|a   b
+|        x  y
+|    z
+cursor 1,3 mode n
+mark . 1
+=== ex/retab: :retab!<CR>
+|^Ifoo
+|a^Ib
+|^I^Ix  y
+|^Iz
+cursor 1,0 mode n
+mark . 1
+=== ex/retab: :retab<CR>
+|^Ifoo
+|a^Ib
+|        x  y
+|^Iz
+cursor 1,0 mode n
+mark . 1

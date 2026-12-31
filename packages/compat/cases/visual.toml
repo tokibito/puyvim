@@ -1,0 +1,23 @@
+[[group]]
+name = "characters and lines"
+skip = ["mark .", "mark >"]
+text = ["foo bar baz", "  second line", "", "fourth one"]
+at = [1, 4]
+keys = ["vd", "vld", "v$d", "vjd", "v2jd", "vG$d", "vjjjd", "vhd", "v0d", "vkd", "vwd", "ved", "viwd", "vfzd", "Vd", "Vjd", "VjD", "VX", "vX", "vjX", "vD", "vy", "vjy", "v$y", "Vy", "Vjy", "jVky", "vjY", "vcx<Esc>", "vjcx<Esc>", "v$cx<Esc>", "Vcx<Esc>", "Vjcx<Esc>", "vsx<Esc>", "vCx<Esc>", "vSx<Esc>", "vRx<Esc>", "vlrx", "vjrx", "vjjrx", "v", "vl", "v$", "vj", "vjo", "vjoh", "vjohd", "V", "Vj", "vV", "vVd", "Vv", "Vvd", "vv", "v<Esc>", "vl<Esc>gv", "vl<Esc>jgvd", "vl<Esc>jvl<Esc>gvd", "Vj<Esc>gvd", "vld.", "vjd.", "Vd.", "vlrxw.", "vlcX<Esc>w.", "vGd", "vggd", "vjJ", "VjJ", "vjgJ", "vIx<Esc>", "vjIx<Esc>", "vAx<Esc>", "vjAx<Esc>", "VIx<Esc>", "VAx<Esc>", "VjAx<Esc>", "vllAx<Esc>", "v3ld", "v3l3h", "vvld", "vap", "vapd", "vjdu", "v/line<CR>d", "v?foo<CR>d", "vnd", "v:d<CR>", "v:<C-u>s/a/X/<CR>", "Vj:s/o/0/g<CR>", "vlmaw`ad", "vjy`>", "vjy`<lt>", "vy$p", "vlx", "$vjd", "$vd", "jjvd", "jjvjd", "jjvy", "jjVd", "vjjy", "vlU", "vj~"]
+[[group]]
+name = "blocks"
+skip = ["mark .", "mark >", "mark ]"]
+text = ["abcdefgh", "ij", "klmnop", "\tqrst", "uvwxyz"]
+at = [1, 2]
+keys = ["<C-v>jjd", "<C-v>jjld", "<C-v>jjhd", "<C-v>jj$d", "<C-v>jj$y", "<C-v>jjy", "<C-v>jjlyP", "<C-v>jjlyp", "<C-v>jjly$p", "<C-v>jjlyGp", "<C-v>jjjld", "<C-v>GlldP", "<C-v>jjIX<Esc>", "<C-v>jjlIXY<Esc>", "<C-v>jjAX<Esc>", "<C-v>jjlAXY<Esc>", "<C-v>jj$AX<Esc>", "<C-v>jjcX<Esc>", "<C-v>jjlcXY<Esc>", "<C-v>jj$cX<Esc>", "<C-v>jjCX<Esc>", "<C-v>jjsX<Esc>", "<C-v>jjrX", "<C-v>jjlrX", "<C-v>jj$rX", "<C-v>jjo", "<C-v>jjlO", "<C-v>jjlOd", "<C-v>jjlod", "<C-v>jjlUgv~", "<C-v>jj>", "<C-v>jj2>", "<C-v>jjlD", "<C-v>jjlX", "<C-v>jjlY", "<C-v>jjlS<Esc>", "<C-v>jjJ", "<C-v>jjlIX<Esc>.", "<C-v>jjlIX<Esc>j.", "<C-v>jld.", "<C-v>jldj.", "<C-v>jlcX<Esc>j.", "<C-v>jjlIX<Esc>u", "<C-v>jjIX<CR><Esc>", "<C-v>jjI<Esc>", "<C-v>j", "<C-v>jl", "<C-v>jjj$", "<C-v>jl<Esc>gvd", "<C-v>jlv", "<C-v>jlV", "vjl<C-v>d", "j<C-v>jjd", "jl<C-v>jjIX<Esc>", "4G0<C-v>kd", "4G0<C-v>j$d", "G<C-v>kkd", "<C-v>jjlyG$p", "<C-v>jjly3P", "<C-v>jlyjvp", "<C-v>jlgU", "ylvjj<C-v>p", "<C-v>jj$jIX<Esc>"]
+[[group]]
+name = "japanese blocks"
+skip = ["mark ]", "mark >", "mark ."]
+text = ["あいうえお", "abcdefghij", "かきxくけ"]
+at = [1, 1]
+keys = ["<C-v>jd", "<C-v>jjd", "<C-v>jld", "<C-v>jjy", "j<C-v>jd", "jl<C-v>jd", "<C-v>jIx<Esc>", "<C-v>jjAx<Esc>", "<C-v>jrx", "<C-v>jr漢", "vjd", "vly", "v$d", "vlrか"]
+[[group]]
+name = "objects"
+text = ["one two three", "(a (b c) d)", "", "p1", "p2", "", "q"]
+at = [1, 5]
+keys = ["viw", "vaw", "viwaw", "viwiw", "v2aw", "viwo", "viwoiw", "viwoaw", "Viw", "vip", "vap", "4Gvip", "4Gvap", "4Gvipip", "4Gvapap", "2Gf bvi(", "2Gf bva(", "2Gfbvi(", "2Gfbva(", "2Gfbvi(i(", "2Gfbva(a(", "2Gfbv2i(", "4Gvipd", "2Gfbvi(d"]
