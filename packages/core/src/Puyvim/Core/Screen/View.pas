@@ -614,10 +614,12 @@ end;
 procedure TView.DrawBottom;
 begin
   var Y := FFrame.Height - FSession.Options.Number(TOption.Cmdheight);
-  if FSession.CommandPrompt <> #0 then
+  if (FSession.CommandPrompt <> #0) or (FSession.Question <> '') then
   begin
     // Long lines go on in the rows above
     var Text := FSession.CommandPrompt + FSession.CommandText;
+    if FSession.Question <> '' then
+      Text := FSession.Question;
     var Shown := '';
     for var C in Text do
       if C < ' ' then
@@ -625,6 +627,8 @@ begin
       else
         Shown := Shown + C;
     var Head := FSession.CommandPrompt + Copy(FSession.CommandText, 1, FSession.CommandCol);
+    if FSession.Question <> '' then
+      Head := Text;
     var Total := FSession.Widths.TextWidth(Shown) + 1;
     var Rows := Min(FFrame.Height, (Total + FFrame.Width - 1) div FFrame.Width);
     Y := Min(Y, FFrame.Height - Rows);

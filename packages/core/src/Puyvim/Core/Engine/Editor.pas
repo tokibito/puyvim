@@ -68,6 +68,8 @@ type
     procedure ReadPositions;
     procedure SavePositions;
     procedure StepListing;
+    procedure UseMouse;
+    procedure StepOnce;
     function PositionsPath: string;
   public
     // Without a frontend, the keys come only from Feed
@@ -107,6 +109,7 @@ uses
   Puyvim.Core.Config.Keys,
   Puyvim.Core.Config.Options,
   Puyvim.Core.Engine.Input,
+  Puyvim.Core.Screen.Viewport,
   Puyvim.Core.Screen.Windows,
   Puyvim.Core.Text.Files,
   Puyvim.Core.Text.Positions,
@@ -182,6 +185,11 @@ begin
   FNormal.OnTool := procedure(Name: Char)
   begin
     OpenTool(Name);
+  end;
+  FNormal.Interrupter := Frontend;
+  FNormal.OnMouse := procedure
+  begin
+    UseMouse;
   end;
   FView.OnRoles := function(const Document: TDocument; Line: Integer): TArray<TRole>
   begin
@@ -606,6 +614,12 @@ begin
     FSession.Say(Format('stdin %dL, %dB', [Document.LineCount, Length(What.Input)]));
   end;
   FCommands.SetArguments(What.Paths);
+  // The first file takes the buffer that is there already, so that it has the number 1
+  if (What.Paths <> nil) and not What.HasInput and (FSession.Documents.Count = 1) then
+  begin
+    FSession.Document.Path := FSession.Host.FullPath(What.Paths[0]);
+    FSession.Document.IsLoaded := False;
+  end;
   try
     for var I := 0 to High(What.Paths) do
     begin
@@ -613,6 +627,7 @@ begin
       if (I = 0) and not What.HasInput then
       begin
         FFiles.Show(Document, True);
+        FSession.Window.Cursor := Document.Cursor;
         FSession.Window.Jumps.Clear;
         FSession.Window.JumpIndex := 0;
       end
@@ -684,7 +699,87 @@ begin
     FSession.Input.Push(Key, True);
 end;
 
+// Clicks go to a place, dragging selects, and the wheel scrolls the window under the mouse
+procedure TEditor.UseMouse;
+begin
+  var X := 0;
+  var Y := 0;
+  var Action := #0;
+  if (FSession.Input.Frontend = nil) or not FSession.Input.Frontend.TakeMouse(X, Y, Action) then
+    Exit;
+  var Hit: TWindow := nil;
+  for var Window in FSession.TabPage.Windows do
+    if (X >= Window.X) and (X < Window.X + Window.Width) and (Y >= Window.Y) and
+        (Y < Window.Y + Window.Height) then
+      Hit := Window;
+  if Hit = nil then
+    Exit;
+  if Action in ['u', 'd'] then
+  begin
+    var Lines := 3;
+    if Action = 'u' then
+      Lines := -3;
+    Hit.Top := EnsureRange(Hit.Top + Lines, 1, Hit.Document.LineCount);
+    KeepCursorInside(Hit, FSession.Widths);
+    Exit;
+  end;
+  if Action = 'r' then
+    Exit;
+  if Action = 'p' then
+  begin
+    FSession.EndVisual;
+    FSession.TabPage.Current := Hit;
+  end
+  else if Hit <> FSession.Window then
+    Exit;
+  var Line := Hit.Top;
+  var Row := Hit.Y;
+  while (Line < Hit.Document.LineCount) and (Row + RowsOf(Hit, FSession.Widths, Line) <= Y) do
+  begin
+    Inc(Row, RowsOf(Hit, FSession.Widths, Line));
+    Inc(Line);
+  end;
+  var Cell := Max(0, X - Hit.X - NumberWidth(Hit)) + Hit.Left + Max(0, Y - Row) * TextWidth(Hit);
+  if (Action = 'm') and not FSession.Visual.IsActive then
+  begin
+    FSession.Visual := Default(TVisualState);
+    FSession.Visual.IsActive := True;
+    FSession.Visual.Start := FSession.Window.Cursor;
+    FSession.Mode := TMode.Visual;
+  end;
+  FSession.MoveTo(TPos.At(Line, FSession.ColAt(Line, Cell)));
+end;
+
 procedure TEditor.Step;
+begin
+  try
+    StepOnce;
+  except
+    // A mistake of puyvim must not take the text of the user with it
+    on E: EInterrupted do
+      raise;
+    on E: ECanceledError do
+      raise;
+    on E: Exception do
+    begin
+      FSession.Input.Flush;
+      FSession.Visual := Default(TVisualState);
+      FSession.Mode := TMode.Normal;
+      FSession.Overlay := nil;
+      FSession.Window.Cursor.Line := EnsureRange(
+        FSession.Window.Cursor.Line,
+        1,
+        FSession.Document.LineCount
+      );
+      FSession.FixCursor;
+      FSession.Complain('This is a mistake in puyvim: ' + E.ClassName + ': ' + E.Message);
+      if FSession.Input.Frontend = nil then
+        raise;
+    end;
+  end;
+end;
+
+procedure TEditor.StepOnce;
 begin
   if (FSession.Listing.Lines.Count > 0) and (FSession.Input.Frontend <> nil) then
     StepListing

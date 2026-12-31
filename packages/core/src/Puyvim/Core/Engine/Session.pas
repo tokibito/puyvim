@@ -180,6 +180,8 @@ type
     // Where the search that is being typed would go
     Preview: TMatch;
     HasPreview: Boolean;
+    // What the user is asked right now
+    Question: string;
     // What 'showcmd' shows
     PendingKeys: string;
     // Ctrl-L: everything is to be drawn anew
@@ -433,12 +435,16 @@ end;
 
 function TSession.Ask(const Question, Keys: string): Char;
 begin
-  repeat
-    Warn(Question);
-    Result := Input.Next(TMapMode.None);
-    if Input.HasEnded or (Result = Escape) then
-      Result := Keys[Length(Keys)];
-  until Keys.Contains(Result);
+  Self.Question := Question;
+  try
+    repeat
+      Result := Input.Next(TMapMode.None);
+      if Input.HasEnded or (Result = Escape) then
+        Result := Keys[Length(Keys)];
+    until Keys.Contains(Result);
+  finally
+    Self.Question := '';
+  end;
   Say('');
 end;
 

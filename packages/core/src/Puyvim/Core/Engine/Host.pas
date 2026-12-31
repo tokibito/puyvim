@@ -58,6 +58,12 @@ type
     // Gives the terminal to the command and waits for Enter afterwards
     procedure RunInteractive(const Shell, Command: string);
     procedure Bell;
+    // Ctrl-Z: back to the shell until the user comes again
+    procedure Suspend;
+    // The user has pressed Ctrl-C while something runs. Lets the program look after its input, too
+    function WasInterrupted: Boolean;
+    // What belongs to KeyMouse
+    function TakeMouse(out X, Y: Integer; out Action: Char): Boolean;
   end;
 
 implementation

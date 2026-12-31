@@ -36,16 +36,6 @@ const
   Enter = #13;
   Tab = #9;
 
-type
-  TMouseAction = (Press, Drag, Release, WheelUp, WheelDown);
-
-  TMouseEvent = record
-    Action: TMouseAction;
-    // Cells from the left and the top of the screen, from 0
-    X: Integer;
-    Y: Integer;
-  end;
-
 // Reads the notation of Vim, such as `<C-w>v` or `:w<CR>`. What is not known stays as it is
 function ParseKeys(const Notation: string): string;
 // The same for a text that may have mistakes. Unknown has the first name that is none
