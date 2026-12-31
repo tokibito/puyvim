@@ -1,0 +1,1023 @@
+=== macros/macros: qaxjq@a
+| foo
+| foo
+|3 foo
+|4 foo
+|5
+cursor 3,0 mode n
+register " v 2
+register a v xj
+register - v 2
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: qaxjq2@a
+| foo
+| foo
+| foo
+|4 foo
+|5
+cursor 4,0 mode n
+register " v 3
+register a v xj
+register - v 3
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== macros/macros: qaxjq9@a
+| foo
+| foo
+| foo
+| foo
+|
+cursor 5,0 mode n
+register " v 5
+register a v xj
+register - v 5
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== macros/macros: qaxjq@a@@
+| foo
+| foo
+| foo
+|4 foo
+|5
+cursor 4,0 mode n
+register " v 3
+register a v xj
+register - v 3
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== macros/macros: qaA!<Esc>jq3@a
+|1 foo!
+|2 foo!
+|3 foo!
+|4 foo!
+|5
+cursor 5,0 mode n
+register a v A!^[j
+mark [ 4,5
+mark ] 4,6
+mark . 4
+mark ^ 4,6
+=== macros/macros: qalld$0jq9@a
+|1 
+|2 
+|3 
+|4 
+|5
+cursor 5,0 mode n
+register " v foo
+register a v lld$0j
+register - v foo
+mark [ 4,2
+mark ] 4,2
+mark . 4
+=== macros/macros: qa0<C-a>jq2@a
+|2 foo
+|3 foo
+|4 foo
+|4 foo
+|5
+cursor 4,0 mode n
+register a v 0^Aj
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== macros/macros: qayyp<C-a>q3@a
+|1 foo
+|2 foo
+|3 foo
+|4 foo
+|5 foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 5,0 mode n
+register " V 4 foo
+register a v yyp^A
+register 0 V 4 foo
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== macros/macros: qaxq"ap
+| xfoo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 1,1 mode n
+register " v 1
+register a v x
+register - v 1
+mark [ 1,1
+mark ] 1,1
+mark . 1
+=== macros/macros: qaxjqqAxjqgg@a
+| oo
+| oo
+|3 foo
+|4 foo
+|5
+cursor 3,1 mode n
+register " v f
+register a v xjxj
+register - v f
+mark [ 2,1
+mark ] 2,1
+mark . 2
+=== macros/macros: qaxjq@au
+| foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2
+register a v xj
+register - v 2
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: qaxjq3@au
+| foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 4
+register a v xj
+register - v 4
+mark [ 2,0
+mark ] 4,0
+mark . 2
+=== macros/macros: qaxjq3@auu
+|1 foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 1,0 mode n
+register " v 4
+register a v xj
+register - v 4
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/macros: qaciwX<Esc>jq2@a.
+|X foo
+|X foo
+|X foo
+|X foo
+|5
+cursor 4,0 mode n
+register " v 4
+register a v ciwX^[j
+register - v 4
+mark [ 4,0
+mark ] 4,1
+mark . 4
+mark ^ 4,1
+=== macros/macros: qadwq@a.
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 1,0 mode n
+register " V 
+register a v dw
+register 1 V 
+register - v foo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/macros: qa9l9lxjq@a
+|1 fo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 2,4 mode n
+register " v o
+register a v 9l9lxj
+register - v o
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== macros/macros: 0y$j@0
+|1 foo
+|2 foo
+|
+|3 foo
+|4 foo
+|5
+cursor 3,0 mode n
+register " v 1 foo
+register 0 v 1 foo
+mark [ 3,0
+mark ] 3,0
+mark . 3
+mark ^ 3,0
+=== macros/macros: "ayyj@a
+|1 foo
+|2 foo
+|
+|
+|3 foo
+|4 foo
+|5
+cursor 4,0 mode n
+register " V 1 foo
+register a V 1 foo
+mark [ 3,0
+mark ] 4,0
+mark . 3
+mark ^ 4,0
+=== macros/macros: qaxjqqb@a@aqgg@b
+| oo
+| oo
+| foo
+|4 foo
+|5
+cursor 3,1 mode n
+register " v f
+register a v xj
+register b v @a@a
+register - v f
+mark [ 2,1
+mark ] 2,1
+mark . 2
+=== macros/macros: qaix<Esc>jqG@a
+|x1 foo
+|2 foo
+|3 foo
+|4 foo
+|x5
+cursor 5,0 mode n
+register a v ix^[j
+mark [ 5,0
+mark ] 5,1
+mark . 5
+mark ^ 5,1
+=== macros/macros: qa/foo<CR>xq2@a
+|1 oo
+|2 oo
+|3 oo
+|4 foo
+|5
+cursor 3,2 mode n
+register " v f
+register a v /foo^Mx
+register - v f
+search foo
+mark [ 3,2
+mark ] 3,2
+mark . 3
+=== macros/macros: qa:s/foo/bar/<CR>jq2@a
+|1 bar
+|2 bar
+|3 bar
+|4 foo
+|5
+cursor 4,0 mode n
+register a v :s/foo/bar/^Mj
+search foo
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== macros/macros: xj.j.
+| foo
+| foo
+| foo
+|4 foo
+|5
+cursor 3,0 mode n
+register " v 3
+register - v 3
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== macros/macros: xj3.
+| foo
+|oo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2 f
+register - v 2 f
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: 3xj.
+|oo
+|oo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2 f
+register - v 2 f
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: 3xj2.
+|oo
+|foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2 
+register - v 2 
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: ddj.
+|2 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " V 3 foo
+register 1 V 3 foo
+register 2 V 1 foo
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: wdwj0w.
+|1 
+|2 
+|3 foo
+|4 foo
+|5
+cursor 2,1 mode n
+register " v foo
+register - v foo
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== macros/macros: Ax<Esc>j.j.
+|1 foox
+|2 foox
+|3 foox
+|4 foo
+|5
+cursor 3,5 mode n
+mark [ 3,5
+mark ] 3,6
+mark . 3
+mark ^ 3,6
+=== macros/macros: :s/o/0/<CR>j.
+|1 f0o
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+search o
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/macros: ma5G'a.
+|1 foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 1,0 mode n
+mark a 1,0
+=== macros/macros: xu.
+| foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 1,0 mode n
+register " v 1
+register - v 1
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/macros: dwu.j.
+|foo
+|foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2 
+register - v 2 
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: ~j.
+|1 foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 2,2 mode n
+=== macros/macros: 3~j2.
+|1 Foo
+|2 fOO
+|3 foo
+|4 foo
+|5
+cursor 2,4 mode n
+mark [ 2,3
+mark ] 2,3
+mark . 2
+=== macros/macros: Jj.
+|1 foo 2 foo
+|3 foo 4 foo
+|5
+cursor 2,5 mode n
+mark [ 2,5
+mark ] 2,11
+mark . 3
+=== macros/macros: rxj.
+|x foo
+|x foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: >>j.
+|^I1 foo
+|^I2 foo
+|3 foo
+|4 foo
+|5
+cursor 2,1 mode n
+mark [ 2,0
+mark ] 2,5
+mark . 2
+=== macros/macros: ddp.
+|2 foo
+|1 foo
+|1 foo
+|3 foo
+|4 foo
+|5
+cursor 3,0 mode n
+register " V 1 foo
+register 1 V 1 foo
+mark [ 3,0
+mark ] 3,4
+mark . 3
+=== macros/macros: yyp.
+|1 foo
+|1 foo
+|1 foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 3,0 mode n
+register " V 1 foo
+register 0 V 1 foo
+mark [ 3,0
+mark ] 3,4
+mark . 3
+=== macros/macros: "ayyj"ap.
+|1 foo
+|2 foo
+|1 foo
+|1 foo
+|3 foo
+|4 foo
+|5
+cursor 4,0 mode n
+register " V 1 foo
+register a V 1 foo
+mark [ 4,0
+mark ] 4,4
+mark . 4
+=== macros/macros: "1ddj"1P.
+|2 foo
+|1 foo
+|1 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " V 1 foo
+register 1 V 1 foo
+register 2 V 1 foo
+mark [ 2,0
+mark ] 2,4
+mark . 2
+=== macros/macros: x"_ddj.
+|2 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 1
+register - v 1
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: <C-a>j.
+|2 foo
+|3 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: 5<C-a>j.
+|6 foo
+|7 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: 5<C-a>j3.
+|6 foo
+|5 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: guu.
+|1 foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,4
+=== macros/macros: gUwj.
+|1 foo
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,1
+=== macros/macros: d/foo<CR>.
+|foo
+|3 foo
+|4 foo
+|5
+cursor 1,0 mode n
+register " v foo/2 
+register 1 v foo/2 
+register 2 v 1 
+register - v 1 
+search foo
+mark [ 1,0
+mark ] 1,0
+mark . 2
+=== macros/macros: dfoj.
+|o
+|o
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2 fo
+register - v 2 fo
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: dtoj.
+|oo
+|oo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2 f
+register - v 2 f
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== macros/macros: dfo;.
+|o
+|2 foo
+|3 foo
+|4 foo
+|5
+cursor 1,0 mode n
+register " v 1 fo
+register - v 1 fo
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/macros: cfoX<Esc>j0.
+|Xo
+|Xo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2 fo
+register - v 2 fo
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== macros/macros: ct X<Esc>j0.
+|X foo
+|X foo
+|3 foo
+|4 foo
+|5
+cursor 2,0 mode n
+register " v 2
+register - v 2
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== macros/registers: dwdwdwP
+|three four
+|second
+|third
+|fourth
+cursor 1,5 mode n
+register " v three 
+register - v three 
+mark [ 1,0
+mark ] 1,5
+mark . 1
+=== macros/registers: dwp
+|tone wo three four
+|second
+|third
+|fourth
+cursor 1,4 mode n
+register " v one 
+register - v one 
+mark [ 1,1
+mark ] 1,4
+mark . 1
+=== macros/registers: ddjdd"1P"2P
+|second
+|one two three four
+|third
+|fourth
+cursor 2,0 mode n
+register " V third
+register 1 V third
+register 2 V one two three four
+mark [ 2,0
+mark ] 2,17
+mark . 2
+=== macros/registers: yyjdd"0P
+|one two three four
+|one two three four
+|third
+|fourth
+cursor 2,0 mode n
+register " V second
+register 0 V one two three four
+register 1 V second
+mark [ 2,0
+mark ] 2,17
+mark . 2
+=== macros/registers: ywdd"-P
+|second
+|third
+|fourth
+cursor 1,0 mode n
+register " V one two three four
+register 0 v one 
+register 1 V one two three four
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/registers: "adw"bdw"aP"bP
+|onetwo  three four
+|second
+|third
+|fourth
+cursor 1,6 mode n
+register " v two 
+register a v one 
+register b v two 
+mark [ 1,3
+mark ] 1,6
+mark . 1
+=== macros/registers: "adw"Adw"aP
+|one two three four
+|second
+|third
+|fourth
+cursor 1,7 mode n
+register " v one two 
+register a v one two 
+mark [ 1,0
+mark ] 1,7
+mark . 1
+=== macros/registers: "ayy"Adw"aP
+|one two three four
+|one 
+|two three four
+|second
+|third
+|fourth
+cursor 1,0 mode n
+register " V one two three four/one 
+register a V one two three four/one 
+mark [ 1,0
+mark ] 2,3
+mark . 1
+=== macros/registers: "adw"Ayy"aP
+|one 
+|two three four
+|two three four
+|second
+|third
+|fourth
+cursor 1,0 mode n
+register " V one /two three four
+register a V one /two three four
+mark [ 1,0
+mark ] 2,13
+mark . 1
+=== macros/registers: "_ddP
+|second
+|third
+|fourth
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/registers: yw"_dwP
+|one two three four
+|second
+|third
+|fourth
+cursor 1,3 mode n
+register " v one 
+register 0 v one 
+mark [ 1,0
+mark ] 1,3
+mark . 1
+=== macros/registers: dd"1p
+|second
+|one two three four
+|third
+|fourth
+cursor 2,0 mode n
+register " V one two three four
+register 1 V one two three four
+mark [ 2,0
+mark ] 2,17
+mark . 2
+=== macros/registers: ddyw"1P
+|one two three four
+|second
+|third
+|fourth
+cursor 1,0 mode n
+register " v second
+register 0 v second
+register 1 V one two three four
+mark [ 1,0
+mark ] 1,17
+mark . 1
+=== macros/registers: d2w"-P
+|one two three four
+|second
+|third
+|fourth
+cursor 1,7 mode n
+register " v one two 
+register - v one two 
+mark [ 1,0
+mark ] 1,7
+mark . 1
+=== macros/registers: dwyy"-p
+|tone wo three four
+|second
+|third
+|fourth
+cursor 1,4 mode n
+register " V two three four
+register 0 V two three four
+register - v one 
+mark [ 1,1
+mark ] 1,4
+mark . 1
+=== macros/registers: "adwP
+|one two three four
+|second
+|third
+|fourth
+cursor 1,3 mode n
+register " v one 
+register a v one 
+mark [ 1,0
+mark ] 1,3
+mark . 1
+=== macros/registers: ddddddP"2P"3P
+|one two three four
+|second
+|third
+|fourth
+cursor 1,0 mode n
+register " V third
+register 1 V third
+register 2 V second
+register 3 V one two three four
+mark [ 1,0
+mark ] 1,17
+mark . 1
+=== macros/registers: dj"1P
+|one two three four
+|second
+|third
+|fourth
+cursor 1,0 mode n
+register " V one two three four/second
+register 1 V one two three four/second
+mark [ 1,0
+mark ] 2,5
+mark . 1
+=== macros/registers: d)"1P
+|one two three four
+|second
+|third
+|fourth
+|
+cursor 1,0 mode n
+register " V one two three four/second/third/fourth
+register 1 V one two three four/second/third/fourth
+mark [ 1,0
+mark ] 4,5
+mark . 1
+=== macros/registers: d%
+|one two three four
+|second
+|third
+|fourth
+cursor 1,0 mode n
+=== macros/registers: d/two<CR>"1P"-P
+|oneone  two three four
+|second
+|third
+|fourth
+cursor 1,6 mode n
+register " v one 
+register 1 v one 
+register - v one 
+search two
+mark [ 1,3
+mark ] 1,6
+mark . 1
+=== macros/registers: cwX<Esc>"-p
+|Xone two three four
+|second
+|third
+|fourth
+cursor 1,3 mode n
+register " v one
+register - v one
+mark [ 1,1
+mark ] 1,3
+mark . 1
+mark ^ 1,1
+=== macros/registers: ccX<Esc>"1p
+|X
+|one two three four
+|second
+|third
+|fourth
+cursor 2,0 mode n
+register " V one two three four
+register 1 V one two three four
+mark [ 2,0
+mark ] 2,17
+mark . 2
+mark ^ 1,1
+=== macros/registers: xp
+|noe two three four
+|second
+|third
+|fourth
+cursor 1,1 mode n
+register " v o
+register - v o
+mark [ 1,1
+mark ] 1,1
+mark . 1
+=== macros/registers: xP
+|one two three four
+|second
+|third
+|fourth
+cursor 1,0 mode n
+register " v o
+register - v o
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== macros/registers: 2xp
+|eon two three four
+|second
+|third
+|fourth
+cursor 1,2 mode n
+register " v on
+register - v on
+mark [ 1,1
+mark ] 1,2
+mark . 1
+=== macros/registers: x"-p
+|noe two three four
+|second
+|third
+|fourth
+cursor 1,1 mode n
+register " v o
+register - v o
+mark [ 1,1
+mark ] 1,1
+mark . 1
+=== macros/registers: "ayw"byw"ap
+|oone ne two three four
+|second
+|third
+|fourth
+cursor 1,4 mode n
+register " v one 
+register a v one 
+register b v one 
+mark [ 1,1
+mark ] 1,4
+mark . 1
+=== macros/registers: yyVjp
+|one two three four
+|third
+|fourth
+cursor 1,0 mode n
+register " V one two three four/second
+register 0 V one two three four
+register 1 V one two three four/second
+mark [ 1,0
+mark ] 1,17
+mark < 1,0
+mark > 1,0
+mark . 1
+=== macros/registers: yyjVpp
+|one two three four
+|one two three four
+|second
+|third
+|fourth
+cursor 3,0 mode n
+register " V second
+register 0 V one two three four
+register 1 V second
+mark [ 3,0
+mark ] 3,5
+mark < 2,0
+mark > 2,0
+mark . 3
+=== macros/registers: ywwviwpp
+|one one two three four
+|second
+|third
+|fourth
+cursor 1,10 mode n
+register " v two
+register 0 v one 
+register - v two
+mark [ 1,8
+mark ] 1,10
+mark < 1,4
+mark > 1,7
+mark . 1
+=== macros/registers: ywwviwPp
+|one one one  three four
+|second
+|third
+|fourth
+cursor 1,11 mode n
+register " v one 
+register 0 v one 
+mark [ 1,8
+mark ] 1,11
+mark < 1,4
+mark > 1,7
+mark . 1

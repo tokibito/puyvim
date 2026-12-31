@@ -1,0 +1,4737 @@
+=== operators/delete: dw
+|foo baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar 
+register - v bar 
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 2dw
+|foo 
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: d2w
+|foo 
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 2d2w
+|foo here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar baz/  indented line 
+register 1 v bar baz/  indented line 
+mark [ 1,4
+mark ] 1,4
+mark . 2
+=== operators/delete: 3dw
+|foo line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar baz/  indented 
+register 1 v bar baz/  indented 
+mark [ 1,4
+mark ] 1,4
+mark . 2
+=== operators/delete: dW
+|foo baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar 
+register - v bar 
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: de
+|foo  baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: db
+|bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " v foo 
+register - v foo 
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: dge
+|foar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+register " v o b
+register - v o b
+mark [ 1,2
+mark ] 1,2
+mark . 1
+=== operators/delete: d0
+|bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " v foo 
+register - v foo 
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: d$
+|foo 
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: D
+|foo 
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 2D
+|foo 
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v bar baz/  indented line here
+register 1 v bar baz/  indented line here
+mark [ 1,4
+mark ] 1,4
+mark . 2
+=== operators/delete: dd
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: 2dd
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here
+register 1 V foo bar baz/  indented line here
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: d2d
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here
+register 1 V foo bar baz/  indented line here
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 3dd
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here/three
+register 1 V foo bar baz/  indented line here/three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: 9dd
+|
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here/three//five six/last
+register 1 V foo bar baz/  indented line here/three//five six/last
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: x
+|foo ar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 3x
+|foo  baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 99x
+|foo 
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: X
+|foobar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v  
+register - v  
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== operators/delete: 2X
+|fobar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+register " v o 
+register - v o 
+mark [ 1,2
+mark ] 1,2
+mark . 1
+=== operators/delete: 9X
+|bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " v foo 
+register - v foo 
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: dj
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here
+register 1 V foo bar baz/  indented line here
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 2dj
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here/three
+register 1 V foo bar baz/  indented line here/three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: dk
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+=== operators/delete: jdk
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here
+register 1 V foo bar baz/  indented line here
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: dG
+|
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here/three//five six/last
+register 1 V foo bar baz/  indented line here/three//five six/last
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: dgg
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: jdgg
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here
+register 1 V foo bar baz/  indented line here
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: jjdgg
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here/three
+register 1 V foo bar baz/  indented line here/three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: jd^
+|foo bar baz
+|  dented line here
+|three
+|
+|five six
+|last
+cursor 2,2 mode n
+register " v in
+register - v in
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== operators/delete: jwd^
+|foo bar baz
+|  line here
+|three
+|
+|five six
+|last
+cursor 2,2 mode n
+register " v indented 
+register - v indented 
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== operators/delete: dl
+|foo ar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: 3dl
+|foo  baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: $dl
+|foo bar ba
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,9 mode n
+register " v z
+register - v z
+mark [ 1,10
+mark ] 1,10
+mark . 1
+=== operators/delete: $x
+|foo bar ba
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,9 mode n
+register " v z
+register - v z
+mark [ 1,10
+mark ] 1,10
+mark . 1
+=== operators/delete: $d3l
+|foo bar ba
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,9 mode n
+register " v z
+register - v z
+mark [ 1,10
+mark ] 1,10
+mark . 1
+=== operators/delete: dh
+|foobar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v  
+register - v  
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== operators/delete: d5h
+|bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " v foo 
+register - v foo 
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: d<Space>
+|foo ar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: d9<Space>
+|foo  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar baz/ 
+register 1 v bar baz/ 
+mark [ 1,4
+mark ] 1,4
+mark . 2
+=== operators/delete: d<BS>
+|foobar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v  
+register - v  
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== operators/delete: jd0
+|foo bar baz
+|dented line here
+|three
+|
+|five six
+|last
+cursor 2,0 mode n
+register " v   in
+register - v   in
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/delete: jwdw
+|foo bar baz
+|  indented here
+|three
+|
+|five six
+|last
+cursor 2,11 mode n
+register " v line 
+register - v line 
+mark [ 2,11
+mark ] 2,11
+mark . 2
+=== operators/delete: $dw
+|foo bar ba
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,9 mode n
+register " v z
+register - v z
+mark [ 1,10
+mark ] 1,10
+mark . 1
+=== operators/delete: $dW
+|foo bar ba
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,9 mode n
+register " v z
+register - v z
+mark [ 1,10
+mark ] 1,10
+mark . 1
+=== operators/delete: jjdw
+|foo bar baz
+|  indented line here
+|thre
+|
+|five six
+|last
+cursor 3,3 mode n
+register " v e
+register - v e
+mark [ 3,4
+mark ] 3,4
+mark . 3
+=== operators/delete: jjjdw
+|foo bar baz
+|  indented line here
+|three
+|five six
+|last
+cursor 4,0 mode n
+register " V 
+register 1 V 
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/delete: Gdw
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|
+cursor 6,0 mode n
+register " v last
+register - v last
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== operators/delete: G$dw
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|las
+cursor 6,2 mode n
+register " v t
+register - v t
+mark [ 6,3
+mark ] 6,3
+mark . 6
+=== operators/delete: Gdd
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+cursor 5,0 mode n
+register " V last
+register 1 V last
+mark [ 6,0
+mark ] 6,0
+mark . 6
+=== operators/delete: Gdk
+|foo bar baz
+|  indented line here
+|three
+|
+cursor 4,0 mode n
+register " V five six/last
+register 1 V five six/last
+mark [ 5,0
+mark ] 5,0
+mark . 5
+=== operators/delete: Gdj
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 6,0 mode n
+=== operators/delete: jjdj
+|foo bar baz
+|  indented line here
+|five six
+|last
+cursor 3,0 mode n
+register " V three/
+register 1 V three/
+mark [ 3,4
+mark ] 3,4
+mark . 3
+=== operators/delete: jjddjj
+|foo bar baz
+|  indented line here
+|
+|five six
+|last
+cursor 5,0 mode n
+register " V three
+register 1 V three
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== operators/delete: ddp
+|  indented line here
+|foo bar baz
+|three
+|
+|five six
+|last
+cursor 2,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/delete: ddP
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,10
+mark . 1
+=== operators/delete: ddjp
+|  indented line here
+|three
+|foo bar baz
+|
+|five six
+|last
+cursor 3,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 3,0
+mark ] 3,10
+mark . 3
+=== operators/delete: dwP
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,7 mode n
+register " v bar 
+register - v bar 
+mark [ 1,4
+mark ] 1,7
+mark . 1
+=== operators/delete: dw$p
+|foo bazbar 
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,10 mode n
+register " v bar 
+register - v bar 
+mark [ 1,7
+mark ] 1,10
+mark . 1
+=== operators/delete: dvj
+|foo dented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar baz/  in
+register 1 v bar baz/  in
+mark [ 1,4
+mark ] 1,4
+mark . 2
+=== operators/delete: dVw
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: d<C-v>j
+|foo ar baz
+|  inented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " b b/d
+register 1 b b/d
+mark [ 1,4
+mark ] 2,4
+mark < 1,4
+mark > 2,4
+mark . 1
+=== operators/delete: dvw
+|foo az
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar b
+register - v bar b
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: dve
+|foo r baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v ba
+register - v ba
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: dv$
+|foo z
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar ba
+register - v bar ba
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: d3G
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here/three
+register 1 V foo bar baz/  indented line here/three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: jjj5dd
+|foo bar baz
+|  indented line here
+|three
+cursor 3,0 mode n
+register " V /five six/last
+register 1 V /five six/last
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/delete: dddd"2p
+|three
+|foo bar baz
+|
+|five six
+|last
+cursor 2,0 mode n
+register " V   indented line here
+register 1 V   indented line here
+register 2 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/delete: "add
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+register " V foo bar baz
+register a V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: "adw
+|foo baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+register " v bar 
+register a v bar 
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: "aywj"Ayw
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 2,4 mode n
+register " v bar dented 
+register a v bar dented 
+mark [ 2,4
+mark ] 2,10
+=== operators/delete: "ayyj"Ayy
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 2,4 mode n
+register " V foo bar baz/  indented line here
+register a V foo bar baz/  indented line here
+mark [ 2,0
+mark ] 2,20
+=== operators/delete: "ayyw"Ayw
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,8 mode n
+register " V foo bar baz/baz
+register a V foo bar baz/baz
+mark [ 1,8
+mark ] 1,10
+=== operators/delete: "_dd
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: "_dw
+|foo baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/delete: "add"bdd"ap
+|three
+|foo bar baz
+|
+|five six
+|last
+cursor 2,0 mode n
+register " V   indented line here
+register a V foo bar baz
+register b V   indented line here
+register 1 V   indented line here
+register 2 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/delete: dwjdwjdw
+|foo baz
+|  inline here
+|thre
+|
+|five six
+|last
+cursor 3,3 mode n
+register " v e
+register - v e
+mark [ 3,4
+mark ] 3,4
+mark . 3
+=== operators/delete: d)
+|foo 
+|
+|five six
+|last
+cursor 1,3 mode n
+register " v bar baz/  indented line here/three
+register 1 v bar baz/  indented line here/three
+mark [ 1,4
+mark ] 1,4
+mark . 2
+=== operators/delete: d(
+|bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " v foo 
+register 1 v foo 
+register - v foo 
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: jjjdd
+|foo bar baz
+|  indented line here
+|three
+|five six
+|last
+cursor 4,0 mode n
+register " V 
+register 1 V 
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/delete: jjjx
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 4,0 mode n
+=== operators/delete: jjjD
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 4,0 mode n
+=== operators/delete: wdd
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 1,2 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/delete: jwdd
+|foo bar baz
+|three
+|
+|five six
+|last
+cursor 2,0 mode n
+register " V   indented line here
+register 1 V   indented line here
+mark [ 2,2
+mark ] 2,2
+mark . 2
+=== operators/delete: jwyy
+|foo bar baz
+|  indented line here
+|three
+|
+|five six
+|last
+cursor 2,11 mode n
+register " V   indented line here
+register 0 V   indented line here
+mark [ 2,0
+mark ] 2,20
+=== operators/delete: jwdj
+|foo bar baz
+|
+|five six
+|last
+cursor 2,0 mode n
+register " V   indented line here/three
+register 1 V   indented line here/three
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/delete: jwdk
+|three
+|
+|five six
+|last
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here
+register 1 V foo bar baz/  indented line here
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== operators/delete: Gdgg
+|
+cursor 1,0 mode n
+register " V foo bar baz/  indented line here/three//five six/last
+register 1 V foo bar baz/  indented line here/three//five six/last
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/change: cwX<Esc>
+|foo X baz
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: cw<Esc>
+|foo  baz
+|  indented line
+|three
+|
+|five six
+cursor 1,3 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== operators/change: 2cwX<Esc>
+|foo X
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: c2wX<Esc>
+|foo X
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: c3wX<Esc>
+|foo X line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar baz/  indented
+register 1 v bar baz/  indented
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: ceX<Esc>
+|foo X baz
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: cbX<Esc>
+|Xbar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,0 mode n
+register " v foo 
+register - v foo 
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: cWX<Esc>
+|foo X baz
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: ccX<Esc>
+|X
+|  indented line
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: 2ccX<Esc>
+|X
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz/  indented line
+register 1 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: jccX<Esc>
+|foo bar baz
+|X
+|three
+|
+|five six
+cursor 2,0 mode n
+register " V   indented line
+register 1 V   indented line
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== operators/change: C<Esc>
+|foo 
+|  indented line
+|three
+|
+|five six
+cursor 1,3 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== operators/change: CX<Esc>
+|foo X
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: 2CX<Esc>
+|foo X
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar baz/  indented line
+register 1 v bar baz/  indented line
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: sX<Esc>
+|foo Xar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v b
+register - v b
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: 3sX<Esc>
+|foo X baz
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: SX<Esc>
+|X
+|  indented line
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: 2SX<Esc>
+|X
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz/  indented line
+register 1 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: c$X<Esc>
+|foo X
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar baz
+register - v bar baz
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: c0X<Esc>
+|Xbar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,0 mode n
+register " v foo 
+register - v foo 
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: cjX<Esc>
+|X
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz/  indented line
+register 1 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: ckX<Esc>
+|foobar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,3 mode n
+register " v  
+register - v  
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== operators/change: jckX<Esc>
+|X
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz/  indented line
+register 1 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: cGX<Esc>
+|X
+cursor 1,0 mode n
+register " V foo bar baz/  indented line/three//five six
+register 1 V foo bar baz/  indented line/three//five six
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/change: hcwX<Esc>
+|fooXbar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,3 mode n
+register " v  
+register - v  
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== operators/change: h2cwX<Esc>
+|fooXbaz
+|  indented line
+|three
+|
+|five six
+cursor 1,3 mode n
+register " v  bar 
+register - v  bar 
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== operators/change: jcwX<Esc>
+|foo bar baz
+|  inX line
+|three
+|
+|five six
+cursor 2,4 mode n
+register " v dented
+register - v dented
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== operators/change: j2cwX<Esc>
+|foo bar baz
+|  inX
+|three
+|
+|five six
+cursor 2,4 mode n
+register " v dented line
+register - v dented line
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== operators/change: $cwX<Esc>
+|foo bar baX
+|  indented line
+|three
+|
+|five six
+cursor 1,10 mode n
+register " v z
+register - v z
+mark [ 1,10
+mark ] 1,11
+mark . 1
+mark ^ 1,11
+=== operators/change: $2cwX<Esc>
+|foo bar baX line
+|three
+|
+|five six
+cursor 1,10 mode n
+register " v z/  indented
+register 1 v z/  indented
+mark [ 1,10
+mark ] 1,11
+mark . 1
+mark ^ 1,11
+=== operators/change: jjjccX<Esc>
+|foo bar baz
+|  indented line
+|three
+|X
+|five six
+cursor 4,0 mode n
+register " V 
+register 1 V 
+mark [ 4,0
+mark ] 4,1
+mark . 4
+mark ^ 4,1
+=== operators/change: jjjcwX<Esc>
+|foo bar baz
+|  indented line
+|three
+|X
+|five six
+cursor 4,0 mode n
+register " V 
+register 1 V 
+mark [ 4,0
+mark ] 4,1
+mark . 4
+mark ^ 4,1
+=== operators/change: jjjsX<Esc>
+|foo bar baz
+|  indented line
+|three
+|X
+|five six
+cursor 4,0 mode n
+mark [ 4,0
+mark ] 4,1
+mark . 4
+mark ^ 4,1
+=== operators/change: jjcwX<Esc>
+|foo bar baz
+|  indented line
+|threX
+|
+|five six
+cursor 3,4 mode n
+register " v e
+register - v e
+mark [ 3,4
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== operators/change: jjc2wX<Esc>
+|foo bar baz
+|  indented line
+|threX six
+cursor 3,4 mode n
+register " v e//five
+register 1 v e//five
+mark [ 3,4
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== operators/change: cwX<Esc>w.
+|foo X X
+|  indented line
+|three
+|
+|five six
+cursor 1,6 mode n
+register " v baz
+register - v baz
+mark [ 1,6
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== operators/change: cwX<Esc>j0.
+|foo X baz
+|Xindented line
+|three
+|
+|five six
+cursor 2,0 mode n
+register " v   
+register - v   
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== operators/change: ccX<Esc>j.
+|X
+|X
+|three
+|
+|five six
+cursor 2,0 mode n
+register " V   indented line
+register 1 V   indented line
+register 2 V foo bar baz
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== operators/change: 3sX<Esc>j.
+|foo X baz
+|  inXted line
+|three
+|
+|five six
+cursor 2,4 mode n
+register " v den
+register - v den
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== operators/change: cwX<Esc>u
+|foo bar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v bar
+register - v bar
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,5
+=== operators/change: cwX<Esc>P
+|foo barX baz
+|  indented line
+|three
+|
+|five six
+cursor 1,6 mode n
+register " v bar
+register - v bar
+mark [ 1,4
+mark ] 1,6
+mark . 1
+mark ^ 1,5
+=== operators/change: "acwX<Esc>"ap
+|foo Xbar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,7 mode n
+register " v bar
+register a v bar
+mark [ 1,5
+mark ] 1,7
+mark . 1
+mark ^ 1,5
+=== operators/change: cvwX<Esc>
+|foo Xr baz
+|  indented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " v ba
+register - v ba
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== operators/change: c<C-v>jX<Esc>
+|foo Xar baz
+|  inXented line
+|three
+|
+|five six
+cursor 1,4 mode n
+register " b b/d
+register 1 b b/d
+mark [ 1,4
+mark ] 1,5
+mark < 1,4
+mark > 2,4
+mark . 2
+mark ^ 1,5
+=== operators/change: ciwone two<Esc>j.
+|foo one two baz
+|  indentedone twoline
+|three
+|
+|five six
+cursor 2,16 mode n
+register " v  
+register - v  
+mark [ 2,10
+mark ] 2,17
+mark . 2
+mark ^ 2,17
+=== operators/change: cwa<BS>b<Esc>j.
+|foo b baz
+|  inb line
+|three
+|
+|five six
+cursor 2,4 mode n
+register " v dented
+register - v dented
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== operators/change: cc<Esc>
+|
+|  indented line
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,0
+=== operators/change: cc<Esc>u
+|foo bar baz
+|  indented line
+|three
+|
+|five six
+cursor 1,0 mode n
+register " V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,0
+=== operators/change: GccX<Esc>
+|foo bar baz
+|  indented line
+|three
+|
+|X
+cursor 5,0 mode n
+register " V five six
+register 1 V five six
+mark [ 5,0
+mark ] 5,1
+mark . 5
+mark ^ 5,1
+=== operators/change: Gc2kX<Esc>
+|foo bar baz
+|  indented line
+|X
+cursor 3,0 mode n
+register " V three//five six
+register 1 V three//five six
+mark [ 3,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== operators/change: wcwX<Esc>
+|foo bar X
+|  indented line
+|three
+|
+|five six
+cursor 1,8 mode n
+register " v baz
+register - v baz
+mark [ 1,8
+mark ] 1,9
+mark . 1
+mark ^ 1,9
+=== operators/change: wc2wX<Esc>
+|foo bar X line
+|three
+|
+|five six
+cursor 1,8 mode n
+register " v baz/  indented
+register 1 v baz/  indented
+mark [ 1,8
+mark ] 1,9
+mark . 1
+mark ^ 1,9
+=== operators/yank and put: yy
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 1,11
+=== operators/yank and put: 2yy
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " V foo bar baz/  indented line
+register 0 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 2,15
+=== operators/yank and put: yyp
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 2,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/yank and put: yyP
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 1,10
+mark . 1
+=== operators/yank and put: yy3p
+|foo bar baz
+|foo bar baz
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 2,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 2,0
+mark ] 4,10
+mark . 2
+=== operators/yank and put: yy3P
+|foo bar baz
+|foo bar baz
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 3,10
+mark . 1
+=== operators/yank and put: yyjp
+|foo bar baz
+|  indented line
+|foo bar baz
+|three
+cursor 3,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 3,0
+mark ] 3,10
+mark . 3
+=== operators/yank and put: yyGp
+|foo bar baz
+|  indented line
+|three
+|foo bar baz
+cursor 4,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 4,0
+mark ] 4,10
+mark . 4
+=== operators/yank and put: yyGP
+|foo bar baz
+|  indented line
+|foo bar baz
+|three
+cursor 3,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 3,0
+mark ] 3,10
+mark . 3
+=== operators/yank and put: yw
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,4
+mark ] 1,7
+=== operators/yank and put: ywP
+|foo bar bar baz
+|  indented line
+|three
+cursor 1,7 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,4
+mark ] 1,7
+mark . 1
+=== operators/yank and put: ywp
+|foo bbar ar baz
+|  indented line
+|three
+cursor 1,8 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,5
+mark ] 1,8
+mark . 1
+=== operators/yank and put: yw3p
+|foo bbar bar bar ar baz
+|  indented line
+|three
+cursor 1,16 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,5
+mark ] 1,16
+mark . 1
+=== operators/yank and put: yw3P
+|foo bar bar bar bar baz
+|  indented line
+|three
+cursor 1,15 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,4
+mark ] 1,15
+mark . 1
+=== operators/yank and put: y$
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " v bar baz
+register 0 v bar baz
+mark [ 1,4
+mark ] 1,10
+=== operators/yank and put: y$p
+|foo bbar bazar baz
+|  indented line
+|three
+cursor 1,11 mode n
+register " v bar baz
+register 0 v bar baz
+mark [ 1,5
+mark ] 1,11
+mark . 1
+=== operators/yank and put: y0
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " v foo 
+register 0 v foo 
+mark [ 1,0
+mark ] 1,3
+=== operators/yank and put: y0P
+|foo foo bar baz
+|  indented line
+|three
+cursor 1,3 mode n
+register " v foo 
+register 0 v foo 
+mark [ 1,0
+mark ] 1,3
+mark . 1
+=== operators/yank and put: yb
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " v foo 
+register 0 v foo 
+mark [ 1,0
+mark ] 1,3
+=== operators/yank and put: yj
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " V foo bar baz/  indented line
+register 0 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 2,15
+=== operators/yank and put: yk
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+=== operators/yank and put: jyk
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " V foo bar baz/  indented line
+register 0 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 2,15
+=== operators/yank and put: jwyk
+|foo bar baz
+|  indented line
+|three
+cursor 1,10 mode n
+register " V foo bar baz/  indented line
+register 0 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 2,15
+=== operators/yank and put: jwyj
+|foo bar baz
+|  indented line
+|three
+cursor 2,11 mode n
+register " V   indented line/three
+register 0 V   indented line/three
+mark [ 2,0
+mark ] 3,5
+=== operators/yank and put: jyj
+|foo bar baz
+|  indented line
+|three
+cursor 2,4 mode n
+register " V   indented line/three
+register 0 V   indented line/three
+mark [ 2,0
+mark ] 3,5
+=== operators/yank and put: yG
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " V foo bar baz/  indented line/three
+register 0 V foo bar baz/  indented line/three
+mark [ 1,0
+mark ] 3,5
+=== operators/yank and put: ygg
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 1,11
+=== operators/yank and put: Gygg
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V foo bar baz/  indented line/three
+register 0 V foo bar baz/  indented line/three
+mark [ 1,0
+mark ] 3,5
+=== operators/yank and put: GyG
+|foo bar baz
+|  indented line
+|three
+cursor 3,0 mode n
+register " V three
+register 0 V three
+mark [ 3,0
+mark ] 3,5
+=== operators/yank and put: Y
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 1,11
+=== operators/yank and put: 2Y
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " V foo bar baz/  indented line
+register 0 V foo bar baz/  indented line
+mark [ 1,0
+mark ] 2,15
+=== operators/yank and put: Yp
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 2,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/yank and put: yiw
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " v bar
+register 0 v bar
+mark [ 1,4
+mark ] 1,6
+=== operators/yank and put: yaw
+|foo bar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,4
+mark ] 1,7
+=== operators/yank and put: yyjgp
+|foo bar baz
+|  indented line
+|foo bar baz
+|three
+cursor 4,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 3,0
+mark ] 3,10
+mark . 3
+=== operators/yank and put: yygp
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 3,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/yank and put: yygP
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 2,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 1,10
+mark . 1
+=== operators/yank and put: ywgp
+|foo bbar ar baz
+|  indented line
+|three
+cursor 1,9 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,5
+mark ] 1,8
+mark . 1
+=== operators/yank and put: ywgP
+|foo bar bar baz
+|  indented line
+|three
+cursor 1,8 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,4
+mark ] 1,7
+mark . 1
+=== operators/yank and put: yw2gp
+|foo bbar bar ar baz
+|  indented line
+|three
+cursor 1,13 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,5
+mark ] 1,12
+mark . 1
+=== operators/yank and put: yyGgp
+|foo bar baz
+|  indented line
+|three
+|foo bar baz
+cursor 4,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 4,0
+mark ] 4,10
+mark . 4
+=== operators/yank and put: ye$p
+|foo bar bazbar
+|  indented line
+|three
+cursor 1,13 mode n
+register " v bar
+register 0 v bar
+mark [ 1,11
+mark ] 1,13
+mark . 1
+=== operators/yank and put: yvjp
+|foo bbar baz
+|  inar baz
+|  indented line
+|three
+cursor 1,5 mode n
+register " v bar baz/  in
+register 0 v bar baz/  in
+mark [ 1,5
+mark ] 2,3
+mark . 1
+=== operators/yank and put: yvj$p
+|foo bar bazbar baz
+|  in
+|  indented line
+|three
+cursor 1,11 mode n
+register " v bar baz/  in
+register 0 v bar baz/  in
+mark [ 1,11
+mark ] 2,3
+mark . 1
+=== operators/yank and put: yvjP
+|foo bar baz
+|  inbar baz
+|  indented line
+|three
+cursor 1,4 mode n
+register " v bar baz/  in
+register 0 v bar baz/  in
+mark [ 1,4
+mark ] 2,3
+mark . 1
+=== operators/yank and put: yvj2p
+|foo bbar baz
+|  inbar baz
+|  inar baz
+|  indented line
+|three
+cursor 1,5 mode n
+register " v bar baz/  in
+register 0 v bar baz/  in
+mark [ 1,5
+mark ] 3,3
+mark . 1
+=== operators/yank and put: yvjgp
+|foo bbar baz
+|  inar baz
+|  indented line
+|three
+cursor 2,4 mode n
+register " v bar baz/  in
+register 0 v bar baz/  in
+mark [ 1,5
+mark ] 2,3
+mark . 1
+=== operators/yank and put: yvjgP
+|foo bar baz
+|  inbar baz
+|  indented line
+|three
+cursor 2,4 mode n
+register " v bar baz/  in
+register 0 v bar baz/  in
+mark [ 1,4
+mark ] 2,3
+mark . 1
+=== operators/yank and put: y<C-v>jp
+|foo bbar baz
+|  inddented line
+|three
+cursor 1,5 mode n
+register " b b/d
+register 0 b b/d
+mark [ 1,5
+mark ] 2,5
+mark < 1,4
+mark > 2,4
+mark . 1
+=== operators/yank and put: y<C-v>jP
+|foo bbar baz
+|  inddented line
+|three
+cursor 1,4 mode n
+register " b b/d
+register 0 b b/d
+mark [ 1,4
+mark ] 2,4
+mark < 1,4
+mark > 2,4
+mark . 1
+=== operators/yank and put: y<C-v>j$p
+|foo bar bazb
+|  indented dline
+|three
+cursor 1,11 mode n
+register " b b/d
+register 0 b b/d
+mark [ 1,11
+mark ] 2,11
+mark < 1,4
+mark > 2,4
+mark . 1
+=== operators/yank and put: y<C-v>j2p
+|foo bbbar baz
+|  indddented line
+|three
+cursor 1,5 mode n
+register " b b/d
+register 0 b b/d
+mark [ 1,5
+mark ] 2,6
+mark < 1,4
+mark > 2,4
+mark . 1
+=== operators/yank and put: wy<C-v>2jp
+|foo bbar bar baz
+|  inddenteented line
+|threee
+cursor 1,5 mode n
+register " b bar b/dente/e
+register 0 b bar b/dente/e
+mark [ 1,5
+mark ] 3,5
+mark < 1,8
+mark > 3,4
+mark . 1
+=== operators/yank and put: "byy"bp
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 2,0 mode n
+register " V foo bar baz
+register b V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/yank and put: "byyw"bP
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V foo bar baz
+register b V foo bar baz
+mark [ 1,0
+mark ] 1,10
+mark . 1
+=== operators/yank and put: yyddp
+|  indented line
+|foo bar baz
+|three
+cursor 2,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+register 1 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/yank and put: yydd"0p
+|  indented line
+|foo bar baz
+|three
+cursor 2,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+register 1 V foo bar baz
+mark [ 2,0
+mark ] 2,10
+mark . 2
+=== operators/yank and put: ddyyjp"1p
+|  indented line
+|three
+|  indented line
+|foo bar baz
+cursor 4,0 mode n
+register " V   indented line
+register 0 V   indented line
+register 1 V foo bar baz
+mark [ 4,0
+mark ] 4,10
+mark . 4
+=== operators/yank and put: yyj]p
+|foo bar baz
+|  indented line
+|  foo bar baz
+|three
+cursor 3,2 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 3,0
+mark ] 3,12
+mark . 3
+=== operators/yank and put: jyyk]p
+|foo bar baz
+|indented line
+|  indented line
+|three
+cursor 2,0 mode n
+register " V   indented line
+register 0 V   indented line
+mark [ 2,0
+mark ] 2,12
+mark . 2
+=== operators/yank and put: jyyk[p
+|indented line
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V   indented line
+register 0 V   indented line
+mark [ 1,0
+mark ] 1,12
+mark . 1
+=== operators/yank and put: jyyk]P
+|indented line
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V   indented line
+register 0 V   indented line
+mark [ 1,0
+mark ] 1,12
+mark . 1
+=== operators/yank and put: y3wjp
+|foo bar baz
+|  indbar baz
+|  indented ented line
+|three
+cursor 2,5 mode n
+register " v bar baz/  indented 
+register 0 v bar baz/  indented 
+mark [ 2,5
+mark ] 3,10
+mark . 2
+=== operators/yank and put: yl9p
+|foo bbbbbbbbbbar baz
+|  indented line
+|three
+cursor 1,13 mode n
+register " v b
+register 0 v b
+mark [ 1,5
+mark ] 1,13
+mark . 1
+=== operators/yank and put: yyp.
+|foo bar baz
+|foo bar baz
+|foo bar baz
+|  indented line
+|three
+cursor 3,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 3,0
+mark ] 3,10
+mark . 3
+=== operators/yank and put: ywp..
+|foo bbar bar bar ar baz
+|  indented line
+|three
+cursor 1,16 mode n
+register " v bar 
+register 0 v bar 
+mark [ 1,13
+mark ] 1,16
+mark . 1
+=== operators/yank and put: dd.
+|three
+cursor 1,0 mode n
+register " V   indented line
+register 1 V   indented line
+register 2 V foo bar baz
+mark [ 1,2
+mark ] 1,2
+mark . 1
+=== operators/yank and put: dd.p
+|three
+|  indented line
+cursor 2,2 mode n
+register " V   indented line
+register 1 V   indented line
+register 2 V foo bar baz
+mark [ 2,0
+mark ] 2,14
+mark . 2
+=== operators/yank and put: yyVp
+|foo bar baz
+|  indented line
+|three
+cursor 1,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+register 1 V foo bar baz
+mark [ 1,0
+mark ] 1,10
+mark < 1,0
+mark > 1,0
+mark . 1
+=== operators/yank and put: ywjviwp
+|foo bar baz
+|  bar  line
+|three
+cursor 2,5 mode n
+register " v indented
+register 0 v bar 
+register - v indented
+mark [ 2,2
+mark ] 2,5
+mark < 2,2
+mark > 2,5
+mark . 2
+=== operators/yank and put: ywjVp
+|foo bar baz
+|bar 
+|three
+cursor 2,0 mode n
+register " V   indented line
+register 0 v bar 
+register 1 V   indented line
+mark [ 2,0
+mark ] 2,3
+mark < 2,0
+mark > 2,0
+mark . 2
+=== operators/yank and put: yyjviwp
+|foo bar baz
+|  
+|foo bar baz
+| line
+|three
+cursor 3,0 mode n
+register " v indented
+register 0 V foo bar baz
+register - v indented
+mark [ 3,0
+mark ] 3,10
+mark < 3,0
+mark > 3,10
+mark . 3
+=== operators/yank and put: yyjviwpp
+|foo bar baz
+|  
+|findentedoo bar baz
+| line
+|three
+cursor 3,8 mode n
+register " v indented
+register 0 V foo bar baz
+register - v indented
+mark [ 3,1
+mark ] 3,8
+mark < 3,0
+mark > 3,10
+mark . 3
+=== operators/yank and put: yyGVp
+|foo bar baz
+|  indented line
+|foo bar baz
+cursor 3,0 mode n
+register " V three
+register 0 V foo bar baz
+register 1 V three
+mark [ 3,0
+mark ] 3,10
+mark < 3,0
+mark > 3,0
+mark . 3
+=== operators/yank and put: ywj$viwp
+|foo bar baz
+|  indented bar 
+|three
+cursor 2,14 mode n
+register " v line
+register 0 v bar 
+register - v line
+mark [ 2,11
+mark ] 2,14
+mark < 2,11
+mark > 2,14
+mark . 2
+=== operators/yank and put: yy2jviwP
+|foo bar baz
+|  indented line
+|
+|foo bar baz
+|
+cursor 4,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 4,0
+mark ] 4,10
+mark < 4,0
+mark > 4,10
+mark . 4
+=== operators/yank and put: viwyjvep
+|foo bar baz
+|  inbar line
+|three
+cursor 2,6 mode n
+register " v dented
+register 0 v bar
+register - v dented
+mark [ 2,4
+mark ] 2,6
+mark < 2,4
+mark > 2,6
+mark . 2
+=== operators/yank and put: y<C-v>jjVp
+|foo bar baz
+|b
+|d
+|three
+cursor 2,0 mode n
+register " V   indented line
+register 0 b b/d
+register 1 V   indented line
+mark [ 2,0
+mark ] 3,0
+mark < 2,0
+mark > 3,0
+mark . 2
+=== operators/yank and put: ywj<C-v>jp
+|foo bar baz
+|  inbar ented line
+|threbar 
+cursor 2,7 mode n
+register " b d/e
+register 0 v bar 
+register 1 b d/e
+mark [ 2,4
+mark ] 2,7
+mark < 2,4
+mark > 2,7
+mark . 3
+=== operators/yank and put: yyVGp
+|foo bar baz
+cursor 1,0 mode n
+register " V foo bar baz/  indented line/three
+register 0 V foo bar baz
+register 1 V foo bar baz/  indented line/three
+mark [ 1,0
+mark ] 1,10
+mark < 1,0
+mark > 1,0
+mark . 2
+=== operators/yank and put: yyVGP
+|foo bar baz
+cursor 1,0 mode n
+register " V foo bar baz
+register 0 V foo bar baz
+mark [ 1,0
+mark ] 1,10
+mark < 1,0
+mark > 1,0
+mark . 2
+=== operators/indent and case: >>
+|    foo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,10
+mark . 1
+=== operators/indent and case: 3>>
+|    foo bar
+|      indented Line
+|^I    tabbed
+|
+|END of it
+cursor 1,4 mode n
+mark [ 1,2
+mark ] 3,10
+mark . 1
+=== operators/indent and case: >j
+|    foo bar
+|      indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,4 mode n
+mark [ 1,2
+mark ] 2,18
+mark . 1
+=== operators/indent and case: jj<<
+|foo bar
+|  indented Line
+|    tabbed
+|
+|END of it
+cursor 3,4 mode n
+mark [ 3,0
+mark ] 3,9
+mark . 3
+=== operators/indent and case: j<<
+|foo bar
+|indented Line
+|^Itabbed
+|
+|END of it
+cursor 2,0 mode n
+mark [ 2,2
+mark ] 2,12
+mark . 2
+=== operators/indent and case: 9>>
+|    foo bar
+|      indented Line
+|^I    tabbed
+|
+|    END of it
+cursor 1,4 mode n
+mark [ 1,2
+mark ] 5,12
+mark . 1
+=== operators/indent and case: 5>>
+|    foo bar
+|      indented Line
+|^I    tabbed
+|
+|    END of it
+cursor 1,4 mode n
+mark [ 1,2
+mark ] 5,12
+mark . 1
+=== operators/indent and case: >G
+|    foo bar
+|      indented Line
+|^I    tabbed
+|
+|    END of it
+cursor 1,4 mode n
+mark [ 1,2
+mark ] 5,12
+mark . 1
+=== operators/indent and case: jj>>
+|foo bar
+|  indented Line
+|^I    tabbed
+|
+|END of it
+cursor 3,5 mode n
+mark [ 3,0
+mark ] 3,10
+mark . 3
+=== operators/indent and case: j>>>>
+|foo bar
+|^I  indented Line
+|^Itabbed
+|
+|END of it
+cursor 2,3 mode n
+mark [ 2,6
+mark ] 2,15
+mark . 2
+=== operators/indent and case: >>.
+|^Ifoo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,1 mode n
+mark [ 1,4
+mark ] 1,7
+mark . 1
+=== operators/indent and case: >>u
+|foo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/indent and case: Vj>
+|    foo bar
+|      indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 2,18
+mark < 1,0
+mark > 2,0
+mark . 1
+=== operators/indent and case: Vj3>
+|^I    foo bar
+|^I      indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,5 mode n
+mark [ 1,0
+mark ] 2,19
+mark < 1,0
+mark > 2,0
+mark . 1
+=== operators/indent and case: Vjj<
+|foo bar
+|indented Line
+|    tabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 3,9
+mark < 1,0
+mark > 3,0
+mark . 1
+=== operators/indent and case: Vj>.
+|^Ifoo bar
+|^I  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,1 mode n
+mark [ 1,4
+mark ] 2,15
+mark < 1,0
+mark > 2,0
+mark . 1
+=== operators/indent and case: guu
+|foo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,6
+=== operators/indent and case: gUU
+|FOO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,6
+mark . 1
+=== operators/indent and case: g~~
+|FOO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,6
+mark . 1
+=== operators/indent and case: gUw
+|foO bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 1,3
+mark . 1
+=== operators/indent and case: guG
+|foo bar
+|  indented line
+|^Itabbed
+|
+|end of it
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 5,8
+mark . 1
+=== operators/indent and case: g~w
+|foO bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 1,3
+mark . 1
+=== operators/indent and case: gU$
+|foO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 1,6
+mark . 1
+=== operators/indent and case: gUj
+|FOO BAR
+|  INDENTED LINE
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 2,14
+mark . 1
+=== operators/indent and case: gUiw
+|FOO bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,2
+mark . 1
+=== operators/indent and case: 5GguW
+|foo bar
+|  indented Line
+|^Itabbed
+|
+|end of it
+cursor 5,0 mode n
+mark [ 5,0
+mark ] 5,3
+mark . 5
+=== operators/indent and case: g~j
+|FOO BAR
+|  INDENTED lINE
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 2,14
+mark . 1
+=== operators/indent and case: jgUk
+|FOO BAR
+|  INDENTED LINE
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 2,14
+mark . 1
+=== operators/indent and case: gUgU
+|FOO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,6
+mark . 1
+=== operators/indent and case: gugu
+|foo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,6
+=== operators/indent and case: gUwj.
+|foO bar
+|  INDENTED Line
+|^Itabbed
+|
+|END of it
+cursor 2,2 mode n
+mark [ 2,2
+mark ] 2,10
+mark . 2
+=== operators/indent and case: ~
+|foO bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,3 mode n
+mark [ 1,2
+mark ] 1,2
+mark . 1
+=== operators/indent and case: 3~
+|foO Bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,5 mode n
+mark [ 1,2
+mark ] 1,4
+mark . 1
+=== operators/indent and case: 99~
+|foO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,6 mode n
+mark [ 1,2
+mark ] 1,5
+mark . 1
+=== operators/indent and case: ~~~~
+|foO BAr
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,6 mode n
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== operators/indent and case: 3~.
+|foO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,6 mode n
+mark [ 1,5
+mark ] 1,5
+mark . 1
+=== operators/indent and case: j3~
+|foo bar
+|  INDented Line
+|^Itabbed
+|
+|END of it
+cursor 2,5 mode n
+mark [ 2,2
+mark ] 2,4
+mark . 2
+=== operators/indent and case: VU
+|FOO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,6
+mark < 1,0
+mark > 1,0
+mark . 1
+=== operators/indent and case: vwU
+|foO Bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 1,4
+mark < 1,2
+mark > 1,4
+mark . 1
+=== operators/indent and case: vju
+|foo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 2,2
+mark < 1,2
+mark > 2,2
+=== operators/indent and case: v$~
+|foO BAR
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 1,7
+mark < 1,2
+mark > 1,7
+mark . 1
+=== operators/indent and case: 2gUU
+|FOO BAR
+|  INDENTED LINE
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 2,14
+mark . 1
+=== operators/indent and case: <j
+|foo bar
+|indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,0 mode n
+mark [ 1,2
+mark ] 2,12
+mark . 1
+=== operators/indent and case: j$gUU
+|foo bar
+|  INDENTED LINE
+|^Itabbed
+|
+|END of it
+cursor 2,2 mode n
+mark [ 2,0
+mark ] 2,14
+mark . 2
+=== operators/indent and case: j$guk
+|foo bar
+|  indented line
+|^Itabbed
+|
+|END of it
+cursor 1,6 mode n
+mark [ 1,0
+mark ] 2,14
+mark . 1
+=== operators/indent and case: V>
+|    foo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,10
+mark < 1,0
+mark > 1,0
+mark . 1
+=== operators/indent and case: Vj$>
+|    foo bar
+|      indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 2,18
+mark < 1,0
+mark > 2,0
+mark . 1
+=== operators/indent and case: <C-v>j>
+|fo    o bar
+|      indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 2,18
+mark < 1,2
+mark > 2,2
+mark . 1
+=== operators/indent and case: <C-v>j<
+|foo bar
+|  indented Line
+|^Itabbed
+|
+|END of it
+cursor 1,2 mode n
+mark [ 1,2
+mark ] 2,14
+mark < 1,2
+mark > 2,2
+mark . 1
+=== operators/indent and case: jjl>>
+|foo bar
+|  indented Line
+|^I    tabbed
+|
+|END of it
+cursor 3,5 mode n
+mark [ 3,1
+mark ] 3,10
+mark . 3
+=== operators/join: J
+|one two
+|
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,7
+mark . 2
+=== operators/join: 3J
+|one two
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,6 mode n
+mark [ 1,3
+mark ] 1,7
+mark . 2
+=== operators/join: 4J
+|one two three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,7 mode n
+mark [ 1,3
+mark ] 1,14
+mark . 2
+=== operators/join: 9J
+|one two three.  four))five six seven
+cursor 1,31 mode n
+mark [ 1,3
+mark ] 1,36
+mark . 2
+=== operators/join: 99J
+|one two three.  four))five six seven
+cursor 1,31 mode n
+mark [ 1,3
+mark ] 1,36
+mark . 2
+=== operators/join: jJ
+|one
+|  two
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 2,4 mode n
+mark [ 2,5
+mark ] 2,5
+mark . 3
+=== operators/join: jjJ
+|one
+|  two
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 3,0 mode n
+mark [ 3,0
+mark ] 3,6
+mark . 4
+=== operators/join: 3jJ
+|one
+|  two
+|
+|three.  four)
+|)five
+|  
+|six 
+|seven
+cursor 4,6 mode n
+mark [ 4,6
+mark ] 4,13
+mark . 5
+=== operators/join: 4jJ
+|one
+|  two
+|
+|three.
+|four))five
+|  
+|six 
+|seven
+cursor 5,5 mode n
+mark [ 5,5
+mark ] 5,10
+mark . 6
+=== operators/join: 5jJ
+|one
+|  two
+|
+|three.
+|four)
+|)five
+|six 
+|seven
+cursor 6,4 mode n
+mark [ 6,5
+mark ] 6,5
+mark . 7
+=== operators/join: 6jJ
+|one
+|  two
+|
+|three.
+|four)
+|)five
+|  six 
+|seven
+cursor 7,2 mode n
+mark [ 7,2
+mark ] 7,6
+mark . 8
+=== operators/join: 7jJ
+|one
+|  two
+|
+|three.
+|four)
+|)five
+|  
+|six seven
+cursor 8,4 mode n
+mark [ 8,4
+mark ] 8,9
+mark . 9
+=== operators/join: 8jJ
+|one
+|  two
+|
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 9,0 mode n
+=== operators/join: gJ
+|one  two
+|
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,8
+mark . 2
+=== operators/join: 3gJ
+|one  two
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,7 mode n
+mark [ 1,3
+mark ] 1,8
+mark . 2
+=== operators/join: 5gJ
+|one  twothree.four)
+|)five
+|  
+|six 
+|seven
+cursor 1,14 mode n
+mark [ 1,3
+mark ] 1,19
+mark . 2
+=== operators/join: J.
+|one two
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,6 mode n
+mark [ 1,7
+mark ] 1,7
+mark . 2
+=== operators/join: Ju
+|one
+|  two
+|
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== operators/join: Vjj J
+|one two three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,7 mode n
+mark [ 1,3
+mark ] 1,14
+mark < 1,0
+mark > 1,0
+mark . 2
+=== operators/join: VjjJ
+|one two
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,6 mode n
+mark [ 1,3
+mark ] 1,7
+mark < 1,0
+mark > 1,0
+mark . 2
+=== operators/join: VjjgJ
+|one  two
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,7 mode n
+mark [ 1,3
+mark ] 1,8
+mark < 1,0
+mark > 1,0
+mark . 2
+=== operators/join: VJ
+|one two
+|
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,7
+mark < 1,0
+mark > 1,0
+mark . 2
+=== operators/join: Jx
+|onetwo
+|
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,3 mode n
+register " v  
+register - v  
+mark [ 1,3
+mark ] 1,3
+mark . 1
+=== operators/join: 3J2J
+|one two three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,7 mode n
+mark [ 1,7
+mark ] 1,14
+mark . 2
+=== operators/join: J$
+|one two
+|
+|three.
+|four)
+|)five
+|  
+|six 
+|seven
+cursor 1,6 mode n
+mark [ 1,3
+mark ] 1,7
+mark . 2
+=== operators/replace and numbers: rX
+|Xbc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/replace and numbers: 3rX
+|XXX 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 1,2
+mark . 1
+=== operators/replace and numbers: 99rX
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+=== operators/replace and numbers: $rX
+|abc 007 -5 x-3 0x0f 0b10X
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,24 mode n
+mark [ 1,24
+mark ] 1,24
+mark . 1
+=== operators/replace and numbers: $2rX
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,24 mode n
+=== operators/replace and numbers: r<CR>
+|
+|bc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,0 mode n
+mark [ 1,0
+mark ] 2,0
+mark . 1
+mark ^ 2,0
+=== operators/replace and numbers: 3r<CR>
+|
+| 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,0 mode n
+mark [ 1,0
+mark ] 2,0
+mark . 1
+mark ^ 2,0
+=== operators/replace and numbers: wr<CR>
+|abc 
+|07 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,0 mode n
+mark [ 1,4
+mark ] 2,0
+mark . 1
+mark ^ 2,0
+=== operators/replace and numbers: rX.
+|Xbc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/replace and numbers: rXw.
+|Xbc X07 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/replace and numbers: 3rXw.
+|XXX XXX -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,6 mode n
+mark [ 1,4
+mark ] 1,6
+mark . 1
+=== operators/replace and numbers: r<Esc>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+=== operators/replace and numbers: <C-a>
+|abc 008 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,6 mode n
+mark [ 1,4
+mark ] 1,6
+mark . 1
+=== operators/replace and numbers: 5<C-a>
+|abc 012 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,6 mode n
+mark [ 1,4
+mark ] 1,6
+mark . 1
+=== operators/replace and numbers: <C-x>
+|abc 006 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,6 mode n
+mark [ 1,4
+mark ] 1,6
+mark . 1
+=== operators/replace and numbers: 9<C-x>
+|abc -002 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,7 mode n
+mark [ 1,4
+mark ] 1,7
+mark . 1
+=== operators/replace and numbers: 10<C-x>
+|abc -003 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,7 mode n
+mark [ 1,4
+mark ] 1,7
+mark . 1
+=== operators/replace and numbers: w<C-a>
+|abc 008 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,6 mode n
+mark [ 1,4
+mark ] 1,6
+mark . 1
+=== operators/replace and numbers: 2w<C-a>
+|abc 007 -4 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,9 mode n
+mark [ 1,8
+mark ] 1,9
+mark . 1
+=== operators/replace and numbers: 2w9<C-a>
+|abc 007 4 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,8 mode n
+mark [ 1,8
+mark ] 1,8
+mark . 1
+=== operators/replace and numbers: 3w<C-a>
+|abc 007 -4 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,9 mode n
+mark [ 1,8
+mark ] 1,9
+mark . 1
+=== operators/replace and numbers: 3w<C-x>
+|abc 007 -6 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,9 mode n
+mark [ 1,8
+mark ] 1,9
+mark . 1
+=== operators/replace and numbers: 4w<C-a>
+|abc 007 -5 x-2 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,13 mode n
+mark [ 1,12
+mark ] 1,13
+mark . 1
+=== operators/replace and numbers: f0;;;<C-a>
+|abc 007 -5 x-3 0x10 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,18 mode n
+mark [ 1,15
+mark ] 1,18
+mark . 1
+=== operators/replace and numbers: fx;<C-a>
+|abc 007 -5 x-3 0x10 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,18 mode n
+mark [ 1,15
+mark ] 1,18
+mark . 1
+=== operators/replace and numbers: fx;<C-x>
+|abc 007 -5 x-3 0x0e 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,18 mode n
+mark [ 1,15
+mark ] 1,18
+mark . 1
+=== operators/replace and numbers: $<C-a>
+|abc 007 -5 x-3 0x0f 0b110
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,24 mode n
+mark [ 1,20
+mark ] 1,24
+mark . 1
+=== operators/replace and numbers: $3<C-x>
+|abc 007 -5 x-3 0x0f 0b010
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,24 mode n
+mark [ 1,20
+mark ] 1,24
+mark . 1
+=== operators/replace and numbers: j<C-a>
+|abc 007 -5 x-3 0x0f 0b101
+|a2b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,1 mode n
+mark [ 2,1
+mark ] 2,1
+mark . 2
+=== operators/replace and numbers: j<C-a>.
+|abc 007 -5 x-3 0x0f 0b101
+|a3b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,1 mode n
+mark [ 2,1
+mark ] 2,1
+mark . 2
+=== operators/replace and numbers: j5<C-a>.
+|abc 007 -5 x-3 0x0f 0b101
+|a11b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,2 mode n
+mark [ 2,1
+mark ] 2,2
+mark . 2
+=== operators/replace and numbers: j5<C-a>2.
+|abc 007 -5 x-3 0x0f 0b101
+|a8b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,1 mode n
+mark [ 2,1
+mark ] 2,1
+mark . 2
+=== operators/replace and numbers: jj<C-a>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|100 100 -1 0
+|none
+|8 9 10
+cursor 3,2 mode n
+mark [ 3,0
+mark ] 3,2
+mark . 3
+=== operators/replace and numbers: jj$<C-x>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 -1
+|none
+|8 9 10
+cursor 3,11 mode n
+mark [ 3,10
+mark ] 3,11
+mark . 3
+=== operators/replace and numbers: jjw<C-x>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 99 -1 0
+|none
+|8 9 10
+cursor 3,4 mode n
+mark [ 3,3
+mark ] 3,4
+mark . 3
+=== operators/replace and numbers: jjw99<C-x>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 1 -1 0
+|none
+|8 9 10
+cursor 3,3 mode n
+mark [ 3,3
+mark ] 3,3
+mark . 3
+=== operators/replace and numbers: jjj<C-a>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 4,0 mode n
+=== operators/replace and numbers: Gw<C-a>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 10 10
+cursor 5,3 mode n
+mark [ 5,2
+mark ] 5,3
+mark . 5
+=== operators/replace and numbers: Vj<C-a>
+|abc 008 -5 x-3 0x0f 0b101
+|a2b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,4
+mark ] 2,1
+mark < 1,0
+mark > 2,0
+mark . 1
+=== operators/replace and numbers: GVk<C-a>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|9 9 10
+cursor 4,0 mode n
+mark [ 5,0
+mark ] 5,0
+mark < 4,0
+mark > 5,0
+mark . 4
+=== operators/replace and numbers: GVg<C-a>
+|abc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|9 9 10
+cursor 5,0 mode n
+mark [ 5,0
+mark ] 5,0
+mark < 5,0
+mark > 5,0
+mark . 5
+=== operators/replace and numbers: VGg<C-a>
+|abc 008 -5 x-3 0x0f 0b101
+|a3b
+|102 100 -1 0
+|none
+|12 9 10
+cursor 1,0 mode n
+mark [ 1,4
+mark ] 5,1
+mark < 1,0
+mark > 5,0
+mark . 1
+=== operators/replace and numbers: R12<Esc>
+|12c 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,1 mode n
+mark [ 1,0
+mark ] 1,2
+mark . 1
+mark ^ 1,2
+=== operators/replace and numbers: R12<BS><BS><BS>Z<Esc>
+|Zbc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== operators/replace and numbers: RX<CR>Y<Esc>
+|X
+|Yc 007 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 2,0 mode n
+mark [ 1,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== operators/replace and numbers: $RXYZ<Esc>
+|abc 007 -5 x-3 0x0f 0b10XYZ
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,26 mode n
+mark [ 1,24
+mark ] 1,27
+mark . 1
+mark ^ 1,27
+=== operators/replace and numbers: 3RXY<Esc>
+|XYXYXY7 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,5 mode n
+mark [ 1,0
+mark ] 1,6
+mark . 1
+mark ^ 1,6
+=== operators/replace and numbers: RXY<Esc>w.
+|XYc XY7 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,5 mode n
+mark [ 1,4
+mark ] 1,6
+mark . 1
+mark ^ 1,6
+=== operators/replace and numbers: vwrZ
+|ZZZZZ07 -5 x-3 0x0f 0b101
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,4
+mark < 1,0
+mark > 1,4
+mark . 1
+=== operators/replace and numbers: vjrZ
+|ZZZZZZZZZZZZZZZZZZZZZZZZZ
+|Z1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 2,0
+mark < 1,0
+mark > 2,0
+mark . 1
+=== operators/replace and numbers: <C-v>jlrZ
+|ZZc 007 -5 x-3 0x0f 0b101
+|ZZb
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 2,1
+mark < 1,0
+mark > 2,1
+mark . 1
+=== operators/replace and numbers: VrZ
+|ZZZZZZZZZZZZZZZZZZZZZZZZZ
+|a1b
+|99 100 -1 0
+|none
+|8 9 10
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,24
+mark < 1,0
+mark > 1,0
+mark . 1
+=== operators/undo: xu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v t
+register - v t
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: ddjdd"1pu.u.
+|  four
+|six
+cursor 2,0 mode n
+register " V five
+register 1 V five
+register 2 V one two three
+mark [ 2,0
+mark ] 2,0
+mark . 3
+=== operators/undo: xxu
+|one wo three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v w
+register - v w
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xxuu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v w
+register - v w
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xxuu<C-r>
+|one wo three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v w
+register - v w
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xxuu2<C-r>
+|one o three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v w
+register - v w
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: ddu
+|one two three
+|  four
+|five
+|six
+cursor 1,0 mode n
+register " V one two three
+register 1 V one two three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: jddu
+|one two three
+|  four
+|five
+|six
+cursor 2,2 mode n
+register " V   four
+register 1 V   four
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/undo: jwddu
+|one two three
+|  four
+|five
+|six
+cursor 3,0 mode n
+register " V five
+register 1 V five
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== operators/undo: jddGu
+|one two three
+|  four
+|five
+|six
+cursor 2,2 mode n
+register " V   four
+register 1 V   four
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/undo: jddGu<C-r>
+|one two three
+|five
+|six
+cursor 2,2 mode n
+register " V   four
+register 1 V   four
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/undo: 3ddu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " V one two three/  four/five
+register 1 V one two three/  four/five
+mark [ 1,0
+mark ] 3,0
+mark . 1
+=== operators/undo: Gddu
+|one two three
+|  four
+|five
+|six
+cursor 4,0 mode n
+register " V six
+register 1 V six
+mark [ 3,0
+mark ] 4,0
+mark . 4
+=== operators/undo: Gddggu
+|one two three
+|  four
+|five
+|six
+cursor 4,0 mode n
+register " V six
+register 1 V six
+mark [ 3,0
+mark ] 4,0
+mark . 4
+=== operators/undo: dwjxkuu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v u
+register - v u
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: ixyz<Esc>u
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,7
+=== operators/undo: ixyz<Esc>uu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,7
+=== operators/undo: ixyz<Esc>u<C-r>
+|one xyztwo three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,7
+=== operators/undo: ofoo<Esc>u
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/undo: ofoo<Esc>u<C-r>
+|one two three
+|foo
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/undo: Ofoo<Esc>u
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: Ofoo<Esc>u<C-r>
+|foo
+|one two three
+|  four
+|five
+|six
+cursor 1,2 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: yyjpu
+|one two three
+|  four
+|five
+|six
+cursor 2,4 mode n
+register " V one two three
+register 0 V one two three
+mark [ 3,0
+mark ] 3,0
+mark . 3
+=== operators/undo: yyjpu<C-r>
+|one two three
+|  four
+|one two three
+|five
+|six
+cursor 2,4 mode n
+register " V one two three
+register 0 V one two three
+mark [ 3,0
+mark ] 4,0
+mark . 3
+=== operators/undo: yyjPu
+|one two three
+|  four
+|five
+|six
+cursor 2,4 mode n
+register " V one two three
+register 0 V one two three
+mark [ 2,0
+mark ] 3,0
+mark . 2
+=== operators/undo: jJu
+|one two three
+|  four
+|five
+|six
+cursor 2,4 mode n
+mark [ 2,0
+mark ] 3,0
+mark . 2
+=== operators/undo: Ju
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== operators/undo: Ju<C-r>
+|one two three four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xjxkxuuu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v w
+register - v w
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xjxkx3u
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v w
+register - v w
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xxxU
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v o
+register - v o
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/undo: xxxUU
+|one  three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v o
+register - v o
+mark [ 1,4
+mark ] 1,4
+mark . 1
+=== operators/undo: xxxUu
+|one  three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v o
+register - v o
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xxxjxU
+|one  three
+|  four
+|five
+|six
+cursor 2,4 mode n
+register " v u
+register - v u
+mark [ 2,4
+mark ] 2,4
+mark . 2
+=== operators/undo: xjxU
+|one wo three
+|  four
+|five
+|six
+cursor 2,4 mode n
+register " v u
+register - v u
+mark [ 2,4
+mark ] 2,4
+mark . 2
+=== operators/undo: jcwX<Esc>u
+|one two three
+|  four
+|five
+|six
+cursor 2,4 mode n
+register " v ur
+register - v ur
+mark [ 2,0
+mark ] 2,0
+mark . 2
+mark ^ 2,5
+=== operators/undo: jcwX<Esc>ggu
+|one two three
+|  four
+|five
+|six
+cursor 2,4 mode n
+register " v ur
+register - v ur
+mark [ 2,0
+mark ] 2,0
+mark . 2
+mark ^ 2,5
+=== operators/undo: dGu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " V one two three/  four/five/six
+register 1 V one two three/  four/five/six
+mark [ 1,0
+mark ] 4,0
+mark . 1
+=== operators/undo: jdGu
+|one two three
+|  four
+|five
+|six
+cursor 2,4 mode n
+register " V   four/five/six
+register 1 V   four/five/six
+mark [ 1,0
+mark ] 4,0
+mark . 2
+=== operators/undo: jdGu<C-r>
+|one two three
+cursor 1,0 mode n
+register " V   four/five/six
+register 1 V   four/five/six
+mark [ 1,0
+mark ] 1,0
+mark . 2
+=== operators/undo: ggdGu
+|one two three
+|  four
+|five
+|six
+cursor 1,0 mode n
+register " V one two three/  four/five/six
+register 1 V one two three/  four/five/six
+mark [ 1,0
+mark ] 4,0
+mark . 1
+=== operators/undo: ggdGu<C-r>
+|
+cursor 1,0 mode n
+register " V one two three/  four/five/six
+register 1 V one two three/  four/five/six
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: >>u
+|one two three
+|  four
+|five
+|six
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: >Gu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 4,0
+mark . 1
+=== operators/undo: >Gu<C-r>
+|^Ione two three
+|^I  four
+|^Ifive
+|^Isix
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 4,0
+mark . 1
+=== operators/undo: gUGu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 4,0
+mark . 1
+=== operators/undo: GgUggu
+|one two three
+|  four
+|five
+|six
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 4,0
+mark . 1
+=== operators/undo: vjdu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v two three/  fou
+register 1 v two three/  fou
+mark [ 1,0
+mark ] 2,0
+mark < 1,4
+mark > 2,4
+mark . 1
+=== operators/undo: vjdu<C-r>
+|one r
+|five
+|six
+cursor 1,4 mode n
+register " v two three/  fou
+register 1 v two three/  fou
+mark [ 1,0
+mark ] 1,0
+mark < 1,4
+mark > 1,5
+mark . 1
+=== operators/undo: wdjku
+|one two three
+|  four
+|five
+|six
+cursor 1,8 mode n
+register " V one two three/  four
+register 1 V one two three/  four
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== operators/undo: qaxjxq@au
+|one wo three
+|  for
+|five
+|six
+cursor 2,4 mode n
+register " v e
+register a v xjx
+register - v e
+mark [ 2,0
+mark ] 3,0
+mark . 2
+=== operators/undo: xp u
+|one wo three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v t
+register - v t
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== operators/undo: xpu
+|one wo three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v t
+register - v t
+mark [ 1,0
+mark ] 2,0
+mark . 1
+=== operators/undo: xpuu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v t
+register - v t
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: 9u
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+=== operators/undo: 5.
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+=== operators/undo: x5u
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v t
+register - v t
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: Goa<CR>b<CR>c<Esc>u
+|one two three
+|  four
+|five
+|six
+cursor 4,0 mode n
+mark [ 4,0
+mark ] 4,0
+mark . 5
+=== operators/undo: Goa<CR>b<CR>c<Esc>ggu<C-r>
+|one two three
+|  four
+|five
+|six
+|a
+|b
+|c
+cursor 4,0 mode n
+mark [ 4,0
+mark ] 7,0
+mark . 5
+=== operators/undo: GO<Esc>u
+|one two three
+|  four
+|five
+|six
+cursor 4,0 mode n
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/undo: yy3pu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " V one two three
+register 0 V one two three
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/undo: ddppuuu
+|one two three
+|  four
+|five
+|six
+cursor 1,0 mode n
+register " V one two three
+register 1 V one two three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xGxggu
+|one wo three
+|  four
+|five
+|six
+cursor 4,0 mode n
+register " v s
+register - v s
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/undo: xGxgguu
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v s
+register - v s
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: xGxgguu<C-r>
+|one wo three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v s
+register - v s
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: $xu
+|one two three
+|  four
+|five
+|six
+cursor 1,12 mode n
+register " v e
+register - v e
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: $xggu
+|one two three
+|  four
+|five
+|six
+cursor 1,12 mode n
+register " v e
+register - v e
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: Dju
+|one two three
+|  four
+|five
+|six
+cursor 1,4 mode n
+register " v two three
+register - v two three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/undo: Djxku
+|one 
+|  four
+|five
+|six
+cursor 2,3 mode n
+register " v o
+register - v o
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/undo: wDGu
+|one two three
+|  four
+|five
+|six
+cursor 1,8 mode n
+register " v three
+register - v three
+mark [ 1,0
+mark ] 1,0
+mark . 1
+=== operators/marks after join: vjJ
+|one two
+|three
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,7
+mark < 1,0
+mark > 1,3
+mark . 2
+=== operators/marks after join: vjjJ
+|one two three
+cursor 1,7 mode n
+mark [ 1,3
+mark ] 1,13
+mark < 1,0
+mark > 1,8
+mark . 2

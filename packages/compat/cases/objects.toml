@@ -1,0 +1,25 @@
+[[group]]
+name = "words"
+text = ["foo  bar(baz) qux", " lead  end", "x"]
+at = [1, 5]
+keys = ["diw", "daw", "2diw", "2daw", "3daw", "d3iw", "ciwX<Esc>", "cawX<Esc>", "yiw", "yaw", "hdiw", "hdaw", "$diw", "$daw", "0daw", "0diw", "diW", "daW", "$daW", "f(diw", "f(daw", "jdiw", "jdaw", "jwdaw", "j$daw", "j$diw", "Gdaw", "viwd", "vawd", "viwiwd", "vawawd", "viwiwiwd", "vlliwd", "$viwd", "viWd", "vaWd", "v2iwd", "v3awd", "$vhhiwd", "$vhhawd", "viwy", "vawy", "diw.", "daw.", "viwd.", "9daw", "j9daw", "jwvawawd"]
+[[group]]
+name = "brackets"
+text = ["f(a, (b c), [d], {e})", "if (x) {", "  one;", "  two;", "}", "()", "<b>text</b>", "tail"]
+at = [1, 6]
+keys = ["di(", "da(", "di)", "dib", "dab", "2di(", "2da(", "3di(", "0di(", "f[di[", "f[da[", "f]di]", "fddi[", "f{di{", "f{da{", "f{diB", "fedi}", "3Gdi{", "3Gda{", "3GdiB", "3GyiB", "3GciBX<Esc>", "3GviBd", "3GviBy", "3GvaBd", "2G$di{", "5Gdi{", "2Gf(di(", "6Gdi(", "6Gci(X<Esc>", "6Gda(", "6Gyi(", "vi(d", "va(d", "vi(i(d", "va(a(d", "v2i(d", "ci(X<Esc>", "7Gdi<lt>", "7Gda<lt>", "7Gfxdi<lt>", "di(.", "8Gdi(", "f,di("]
+[[group]]
+name = "quotes"
+text = ["say \"hello world\" and 'it' `cmd`", "a \"b\\\"c\" d \"e\"", "\"\" x", "no quotes"]
+at = [1, 8]
+keys = ["di\"", "da\"", "ci\"X<Esc>", "yi\"", "ya\"", "0di\"", "0da\"", "f\"di\"", "f\"da\"", "$di\"", "0di'", "0da'", "$di`", "$da`", "2di\"", "vi\"d", "va\"d", "jdi\"", "jda\"", "j0di\"", "j$di\"", "j$da\"", "jjdi\"", "jj0di\"", "jj0ci\"X<Esc>", "Gdi\"", "fadi\"", "f d2i\""]
+[[group]]
+name = "sentences and paragraphs"
+text = ["One here.  Two now! Three", "goes on.", "", "", "Para two.", "  More text.", "", "End."]
+at = [1, 13]
+keys = ["dis", "das", "0dis", "0das", "2dis", "2das", "hhhdis", "hhhdas", "$dis", "$das", "5Gdis", "5Gdas", "6Gdis", "6Gdas", "Gdis", "Gdas", "3Gdis", "3Gdas", "yis", "yas", "visd", "vasd", "dip", "dap", "2dip", "2dap", "3dip", "3Gdip", "3Gdap", "4Gdap", "5Gdip", "5Gdap", "7Gdip", "7Gdap", "Gdip", "Gdap", "yip", "yap", "5Gyip", "6Gyap", "vipd", "vapd", "vipipd", "vapapd", "vipy", "cipX<Esc>", "capX<Esc>", "5GcipX<Esc>", ">ip", "5Ggqip", "dip.", "gUip", "6GgUip"]
+[[group]]
+name = "tags"
+text = ["<div class=\"a>b\">", "  <p>text <b>bold</b> <br> more</p>", "  <p></p>", "</div>"]
+at = [2, 10]
+keys = ["dit", "dat", "2dit", "2dat", "3dit", "fodit", "fodat", "fo2dit", "fo3dit", "fovitd", "fovatd", "fovititd", "fovatatd", "citX<Esc>", "jdit", "jcitX<Esc>", "jdat", "ggdit", "ggdat", "Gdit", "yit", "yat", "0dit", "0dat", "2Gwwdit"]

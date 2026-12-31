@@ -1,0 +1,44 @@
+[[group]]
+name = "words"
+text = ["foo bar(baz)  qux", "", "  next line_1 -- a.b", "last"]
+at = [1, 0]
+keys = ["w", "2w", "3w", "4w", "5w", "6w", "7w", "9w", "99w", "W", "2W", "3W", "e", "2e", "5e", "7e", "E", "2E", "9E", "wb", "4wb", "9wge", "9wgE", "9w2ge", "$b", "G$b", "G$3b", "G$9b", "G$99b", "G$B", "ge", "b", "G$w", "G$e", "wh", "w9h", "l", "3l", "99l", "h", "jw", "jjwe"]
+[[group]]
+name = "japanese"
+text = ["日本語のテキスト、カタカナ漢字ABC123。", "ひらがな　全角空白 half"]
+keys = ["w", "2w", "3w", "4w", "5w", "6w", "9w", "e", "3e", "$b", "$3b", "$", "fキ", "t漢", "dw", "yiw", "wdiw", "wdaw", "x", "3x", "rあ", "~", "jwdaw", "$ge", "lll", "iあ<Esc>", "j4x"]
+[[group]]
+name = "lines"
+text = ["one two three", "  indented", "a", "", "\ttab here", "last line is long"]
+at = [1, 8]
+keys = ["j", "2j", "3j", "4j", "5j", "9j", "jjk", "$j", "$jj", "$5j", "+", "-", "3+", "_", "3_", "G", "3G", "gg", "Ggg", "99G", "0", "^", "$", "3$", "99$", "|", "5|", "99|", "j^", "jg_", "j3g_", "5G4|", "5Gl", "j<CR>", "50%", "1%", "100%"]
+[[group]]
+name = "find"
+text = ["foo(bar, baz) = [a, {b}] \"q(\" ; end", "}"]
+keys = ["fb", "2fb", "3fb", "9fb", "tb", "2tb", "fb;", "fb;,", "tb;", "$Fb", "$Tb", "$Tb;", "$Fb;", "f(%", "f)%", "%", "f[%", "f{%", "$%", "j%", "fz", "dfb", "dtb", "$dFb", "$dTb", "d;", "fbd;", "cfbX<Esc>", "f(d%", "f)d%", "f(y%", "f,D"]
+[[group]]
+name = "paragraphs"
+text = ["one", "two", "", "", "three.  Four! Five?", "six", "", "seven"]
+keys = ["}", "2}", "3}", "4}", "9}", "G{", "G2{", "G9{", "}}{", "{", "4G{", "4G}", "d}", "d2}", "y}", "4Gd{", "Gd{", "2Gd}", "G}", "Gd}", "2Gc}x<Esc>", "ld}", "2Gld}"]
+[[group]]
+name = "sentences"
+text = ["First one.  Second one! Third", "goes on? \"Quoted.\"  End", "", "New par.", "  Indented. Done"]
+keys = [")", "2)", "3)", "4)", "5)", "6)", "7)", "9)", "G$(", "G$2(", "G$3(", "G$4(", "G$5(", "G$6(", "G$7(", "d)", "wd)", "3wd)", "2Gd(", "$(", "w(", "3G(", "3G)", "2Gd)", "3Gd)"]
+[[group]]
+name = "marks"
+text = ["alpha beta", "  gamma delta", "epsilon", "zeta eta"]
+at = [2, 5]
+keys = ["maG'a", "maG`a", "magg'a", "maGd'a", "maGd`a", "maggd'a", "maggy`a", "maG$``", "maG''", "G``", "G''``", "ma3Gmb'ad'b", "`z", "'z", "xG`.", "ixx<Esc>G`^", "ixx<Esc>G`[", "ixx<Esc>G`]", "vwyG`<", "vwyG`>", "Vjygg'>", "gg<C-o>", "G<C-o>", "Ggg<C-o><C-o>", "Ggg<C-o><C-o><C-i>", "magggUG`a", "maddu`a", "maggddx`a", "majdd`a", "kmajjO<Esc>`a"]
+[[group]]
+name = "search"
+text = ["foo bar foo", "baz Foo", "foobar", "x.y foo"]
+keys = ["/foo<CR>", "/foo<CR>n", "/foo<CR>nn", "/foo<CR>nnn", "/foo<CR>nnnn", "/foo<CR>N", "?foo<CR>", "?foo<CR>n", "?foo<CR>N", "2/foo<CR>", "/foo/e<CR>", "/foo/e<CR>n", "/foo/e+1<CR>", "/foo/s+1<CR>", "/foo/b-1<CR>", "/foo/+1<CR>", "/foo/-1<CR>", "/foo/1<CR>n", "/foo/;/bar<CR>", "/bar/e<CR>//<CR>", "/bar/e<CR>/<CR>", "*", "**", "#", "g*", "g#", "2*", "wg*", "/\\cFOO<CR>n", "/nothere<CR>", "d/baz<CR>", "d/foo<CR>", "d/foo/e<CR>", "d/baz/+0<CR>", "c/baz<CR>X<Esc>", "Gd?baz<CR>", "Gd?baz?e<CR>", "dn", "/foo<CR>ggdn", "/foo<CR>GdN", "y/foobar<CR>", "/x\\.y<CR>", "/^foo<CR>", "/o$<CR>", "/o$<CR>n", "/\\<foo\\><CR>nn", "G?^<CR>", "/$<CR>n", "/foo\\|baz<CR>nnn"]
+[[group]]
+name = "brackets"
+text = ["if (a && (b || c)) {", "  call(x, [1, 2]);", "  { inner }", "}"]
+keys = ["2G$[{", "3G$[{", "3G3l[{", "3G3l2[{", "2G9l[(", "2G9l])", "2G9l]}", "f&[(", "f&])", "fb[(", "fb2[(", "2Gd[{", "2Gd]}", "[[", "G[[", "]]", "][", "G[]", "[]"]
+[[group]]
+name = "screen columns"
+text = ["abc\tdef\tghi", "012345678901234567890", "\tx"]
+at = [1, 5]
+keys = ["j", "jj", "jjk", "$j", "10|", "3|", "g0", "g$", "g^", "gm", "gj", "gjgj", "Ggk"]

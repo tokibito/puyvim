@@ -1,0 +1,1918 @@
+=== insert/typing: ix<Esc>
+|foox bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/typing: ax<Esc>
+|foo xbar
+|  indent
+|last
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: Ix<Esc>
+|xfoo bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/typing: Ax<Esc>
+|foo barx
+|  indent
+|last
+cursor 1,7 mode n
+mark [ 1,7
+mark ] 1,8
+mark . 1
+mark ^ 1,8
+=== insert/typing: ox<Esc>
+|foo bar
+|x
+|  indent
+|last
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== insert/typing: Ox<Esc>
+|x
+|foo bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/typing: 3ix<Esc>
+|fooxxx bar
+|  indent
+|last
+cursor 1,5 mode n
+mark [ 1,3
+mark ] 1,6
+mark . 1
+mark ^ 1,6
+=== insert/typing: 3ax<Esc>
+|foo xxxbar
+|  indent
+|last
+cursor 1,6 mode n
+mark [ 1,4
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== insert/typing: 3ox<Esc>
+|foo bar
+|x
+|x
+|x
+|  indent
+|last
+cursor 4,0 mode n
+mark [ 2,0
+mark ] 4,1
+mark . 4
+mark ^ 4,1
+=== insert/typing: 3Ox<Esc>
+|x
+|x
+|x
+|foo bar
+|  indent
+|last
+cursor 3,0 mode n
+mark [ 1,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/typing: 2Ax<CR>y<Esc>
+|foo barx
+|yx
+|y
+|  indent
+|last
+cursor 3,0 mode n
+mark [ 1,7
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/typing: jIx<Esc>
+|foo bar
+|  xindent
+|last
+cursor 2,2 mode n
+mark [ 2,2
+mark ] 2,3
+mark . 2
+mark ^ 2,3
+=== insert/typing: jgIx<Esc>
+|foo bar
+|x  indent
+|last
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== insert/typing: ix<Esc>.
+|fooxx bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Esc>3.
+|fooxxxx bar
+|  indent
+|last
+cursor 1,5 mode n
+mark [ 1,3
+mark ] 1,6
+mark . 1
+mark ^ 1,6
+=== insert/typing: 3ix<Esc>.
+|fooxxxxxx bar
+|  indent
+|last
+cursor 1,7 mode n
+mark [ 1,5
+mark ] 1,8
+mark . 1
+mark ^ 1,8
+=== insert/typing: 3ix<Esc>2.
+|fooxxxxx bar
+|  indent
+|last
+cursor 1,6 mode n
+mark [ 1,5
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== insert/typing: ax<Esc>..
+|foo xxxbar
+|  indent
+|last
+cursor 1,6 mode n
+mark [ 1,6
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== insert/typing: Ax<Esc>j.
+|foo barx
+|  indentx
+|last
+cursor 2,8 mode n
+mark [ 2,8
+mark ] 2,9
+mark . 2
+mark ^ 2,9
+=== insert/typing: ox<Esc>.
+|foo bar
+|x
+|x
+|  indent
+|last
+cursor 3,0 mode n
+mark [ 3,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/typing: Ox<Esc>j.
+|x
+|x
+|foo bar
+|  indent
+|last
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== insert/typing: ix<CR>y<Esc>
+|foox
+|y bar
+|  indent
+|last
+cursor 2,0 mode n
+mark [ 1,3
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== insert/typing: ix<CR>y<Esc>.
+|foox
+|x
+|yy bar
+|  indent
+|last
+cursor 3,0 mode n
+mark [ 2,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/typing: i<CR><Esc>
+|foo
+| bar
+|  indent
+|last
+cursor 2,0 mode n
+mark [ 1,3
+mark ] 2,0
+mark . 1
+mark ^ 2,0
+=== insert/typing: A<CR><Esc>
+|foo bar
+|
+|  indent
+|last
+cursor 2,0 mode n
+mark [ 1,7
+mark ] 2,0
+mark . 1
+mark ^ 2,0
+=== insert/typing: ix<BS><BS>y<Esc>
+|foy bar
+|  indent
+|last
+cursor 1,2 mode n
+mark [ 1,3
+mark ] 1,3
+mark . 1
+mark ^ 1,3
+=== insert/typing: iab cd<C-w>x<Esc>
+|fooab x bar
+|  indent
+|last
+cursor 1,6 mode n
+mark [ 1,3
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== insert/typing: iab cd<C-w><C-w>x<Esc>
+|foox bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Left>y<Esc>
+|fooyx bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Left>y<Esc>.
+|fooyyx bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Left>y<Esc>u
+|foox bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Left>y<Esc>uu
+|foo bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Right>y<Esc>
+|foox ybar
+|  indent
+|last
+cursor 1,5 mode n
+mark [ 1,5
+mark ] 1,6
+mark . 1
+mark ^ 1,6
+=== insert/typing: ix<Up>y<Esc>
+|fooxy bar
+|  indent
+|last
+cursor 1,4 mode n
+mark [ 1,3
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: ix<Down>y<Esc>
+|foox bar
+|  inydent
+|last
+cursor 2,4 mode n
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/typing: ix<Down>y<Esc>j.
+|foox bar
+|  inydent
+|lasyt
+cursor 3,3 mode n
+mark [ 3,3
+mark ] 3,4
+mark . 3
+mark ^ 3,4
+=== insert/typing: ix<Home>y<Esc>
+|yfoox bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/typing: ix<End>y<Esc>
+|foox bary
+|  indent
+|last
+cursor 1,8 mode n
+mark [ 1,8
+mark ] 1,9
+mark . 1
+mark ^ 1,9
+=== insert/typing: ix<Del>y<Esc>
+|fooxybar
+|  indent
+|last
+cursor 1,4 mode n
+mark [ 1,3
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: A<Del>y<Esc>
+|foo bary  indent
+|last
+cursor 1,7 mode n
+mark [ 1,7
+mark ] 1,8
+mark . 1
+mark ^ 1,8
+=== insert/typing: 3ix<Left>y<Esc>
+|fooyx bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Esc>gix<Esc>
+|fooxx bar
+|  indent
+|last
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: ix<Esc>Ggiy<Esc>
+|fooxy bar
+|  indent
+|last
+cursor 1,4 mode n
+mark [ 1,4
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: ix<Esc>u
+|foo bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,4
+=== insert/typing: ix<Esc>u.
+|foox bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/typing: a<Esc>
+|foo bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,4
+mark ] 1,4
+mark ^ 1,4
+=== insert/typing: i<Esc>
+|foo bar
+|  indent
+|last
+cursor 1,2 mode n
+mark [ 1,3
+mark ] 1,3
+mark ^ 1,3
+=== insert/typing: i<Esc>.
+|foo bar
+|  indent
+|last
+cursor 1,1 mode n
+mark [ 1,2
+mark ] 1,2
+mark ^ 1,2
+=== insert/typing: o<Esc>
+|foo bar
+|
+|  indent
+|last
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,0
+mark . 2
+mark ^ 2,0
+=== insert/typing: x3ix<Esc>u
+|foobar
+|  indent
+|last
+cursor 1,3 mode n
+register " v  
+register - v  
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,6
+=== insert/typing: ixyz<Esc>".p
+|fooxyzxyz bar
+|  indent
+|last
+cursor 1,8 mode n
+mark [ 1,6
+mark ] 1,9
+mark . 1
+mark ^ 1,9
+=== insert/typing: ixy<BS>z<Esc>".p
+|fooxzxz bar
+|  indent
+|last
+cursor 1,6 mode n
+mark [ 1,5
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== insert/typing: sab<Esc>
+|fooabbar
+|  indent
+|last
+cursor 1,4 mode n
+register " v  
+register - v  
+mark [ 1,3
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: Rab<Esc>
+|fooabar
+|  indent
+|last
+cursor 1,4 mode n
+mark [ 1,3
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: Rabcdefgh<Esc>
+|fooabcdefgh
+|  indent
+|last
+cursor 1,10 mode n
+mark [ 1,3
+mark ] 1,11
+mark . 1
+mark ^ 1,11
+=== insert/typing: Rabcdefgh<BS><BS><BS><BS><BS><BS><Esc>
+|fooabar
+|  indent
+|last
+cursor 1,4 mode n
+mark [ 1,3
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/typing: 2Rab<Esc>
+|fooabab
+|  indent
+|last
+cursor 1,6 mode n
+mark [ 1,3
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== insert/typing: Rab<Esc>j0.
+|fooabar
+|abindent
+|last
+cursor 2,1 mode n
+mark [ 2,0
+mark ] 2,2
+mark . 2
+mark ^ 2,2
+=== insert/typing: R<C-w>x<Esc>
+|xoo bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/typing: Rab cd<C-w>x<Esc>
+|fooab x
+|  indent
+|last
+cursor 1,6 mode n
+mark [ 1,3
+mark ] 1,7
+mark . 1
+mark ^ 1,7
+=== insert/typing: ix<C-c>y
+|foox bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,3
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/deleting beyond the start: ix<BS><BS><BS><BS><BS>y<Esc>
+|y bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/deleting beyond the start: jIx<BS><BS><BS>y<Esc>
+|foo bar
+|yindent
+|last
+cursor 2,0 mode n
+mark [ 2,2
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== insert/deleting beyond the start: jI<BS><BS><BS>y<Esc>
+|foo baryindent
+|last
+cursor 1,7 mode n
+mark [ 1,7
+mark ] 1,8
+mark . 1
+mark ^ 1,8
+=== insert/deleting beyond the start: iab cd<C-w><C-w><C-w>x<Esc>
+|x bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/deleting beyond the start: i<C-w>x<Esc>
+|x bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/deleting beyond the start: iab cd<C-u>x<Esc>
+|foox bar
+|  indent
+|last
+cursor 1,3 mode n
+mark [ 1,8
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/deleting beyond the start: i<C-u>x<Esc>
+|x bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/deleting beyond the start: iab<C-u><C-u>x<Esc>
+|x bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,3
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/deleting beyond the start: iab<C-u><C-u><C-u>x<Esc>
+|x bar
+|  indent
+|last
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/registers and copies: yiwA<C-r>"<Esc>
+|foo bar
+|second linesecond
+|third
+cursor 2,16 mode n
+register " v second
+register 0 v second
+mark [ 2,11
+mark ] 2,17
+mark . 2
+mark ^ 2,17
+=== insert/registers and copies: yiwA<C-r>0<Esc>.
+|foo bar
+|second linesecondsecond
+|third
+cursor 2,22 mode n
+register " v second
+register 0 v second
+mark [ 2,17
+mark ] 2,23
+mark . 2
+mark ^ 2,23
+=== insert/registers and copies: yyA<C-r>0<Esc>
+|foo bar
+|second linesecond line
+|
+|third
+cursor 3,0 mode n
+register " V second line
+register 0 V second line
+mark [ 2,11
+mark ] 3,0
+mark . 2
+mark ^ 3,0
+=== insert/registers and copies: yyA<C-r>0<Esc>u
+|foo bar
+|second line
+|third
+cursor 2,10 mode n
+register " V second line
+register 0 V second line
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== insert/registers and copies: ia<C-r><C-r>0b<Esc>
+|foo bar
+|secabond line
+|third
+cursor 2,4 mode n
+mark [ 2,3
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/registers and copies: yiwA<C-r><C-r>0<Esc>
+|foo bar
+|second linesecond
+|third
+cursor 2,16 mode n
+register " v second
+register 0 v second
+mark [ 2,11
+mark ] 2,17
+mark . 2
+mark ^ 2,17
+=== insert/registers and copies: yiwciw<C-r>0x<Esc>w.
+|foo bar
+|secondx secondx
+|third
+cursor 2,14 mode n
+register " v line
+register 0 v second
+register - v line
+mark [ 2,8
+mark ] 2,15
+mark . 2
+mark ^ 2,15
+=== insert/registers and copies: ix<Esc>A<C-a><Esc>
+|foo bar
+|secxond linex
+|third
+cursor 2,12 mode n
+mark [ 2,12
+mark ] 2,13
+mark . 2
+mark ^ 2,13
+=== insert/registers and copies: ix<Esc>jA<C-a><Esc>
+|foo bar
+|secxond line
+|thirdx
+cursor 3,5 mode n
+mark [ 3,5
+mark ] 3,6
+mark . 3
+mark ^ 3,6
+=== insert/registers and copies: A<C-y><C-y><Esc>
+|foo bar
+|second line
+|third
+cursor 2,10 mode n
+mark [ 2,11
+mark ] 2,11
+mark ^ 2,11
+=== insert/registers and copies: i<C-y><C-y><Esc>
+|foo bar
+|sec bond line
+|third
+cursor 2,4 mode n
+mark [ 2,3
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/registers and copies: i<C-e><C-e><Esc>
+|foo bar
+|secrdond line
+|third
+cursor 2,4 mode n
+mark [ 2,3
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/registers and copies: i<C-y><Esc>.
+|foo bar
+|sec  ond line
+|third
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/registers and copies: i<C-v>065<Esc>
+|foo bar
+|secAond line
+|third
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/registers and copies: i<C-v>65<Esc>
+|foo bar
+|secAond line
+|third
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/registers and copies: i<C-v>u3042<Esc>
+|foo bar
+|secあond line
+|third
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/registers and copies: i<C-v>x41<Esc>
+|foo bar
+|secAond line
+|third
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/registers and copies: i<C-v><Tab><Esc>
+|foo bar
+|sec^Iond line
+|third
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/registers and copies: i<C-v><Esc><Esc>
+|foo bar
+|sec^[ond line
+|third
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/registers and copies: Ax<C-o>0y<Esc>
+|foo bar
+|ysecond linex
+|third
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== insert/registers and copies: ix<C-o>dwy<Esc>
+|foo bar
+|secxyline
+|third
+cursor 2,4 mode n
+register " v ond 
+register - v ond 
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/registers and copies: A<C-o>hx<Esc>
+|foo bar
+|second lixne
+|third
+cursor 2,9 mode n
+mark [ 2,9
+mark ] 2,10
+mark . 2
+mark ^ 2,10
+=== insert/registers and copies: A<C-o>Dx<Esc>
+|foo bar
+|second linx
+|third
+cursor 2,10 mode n
+register " v e
+register - v e
+mark [ 2,10
+mark ] 2,11
+mark . 2
+mark ^ 2,11
+=== insert/registers and copies: ix<C-o>ddy<Esc>
+|foo bar
+|ythird
+cursor 2,0 mode n
+register " V secxond line
+register 1 V secxond line
+mark [ 2,0
+mark ] 2,1
+mark . 2
+mark ^ 2,1
+=== insert/registers and copies: ix<C-o>jy<Esc>
+|foo bar
+|secxond line
+|thiryd
+cursor 3,4 mode n
+mark [ 3,4
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== insert/registers and copies: ix<C-o>jy<Esc>.
+|foo bar
+|secxond line
+|thiryyd
+cursor 3,4 mode n
+mark [ 3,4
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== insert/registers and copies: Ax<C-o>uy<Esc>
+|foo bar
+|second liney
+|third
+cursor 2,11 mode n
+mark [ 2,11
+mark ] 2,12
+mark . 2
+mark ^ 2,12
+=== insert/registers and copies: ix<C-o>2lz<Esc>
+|foo bar
+|secxonzd line
+|third
+cursor 2,6 mode n
+mark [ 2,6
+mark ] 2,7
+mark . 2
+mark ^ 2,7
+=== insert/completion: ifo<C-n><Esc>
+|foobar foobaz food
+|football
+|football fob foobar
+|bar
+cursor 2,7 mode n
+mark [ 2,0
+mark ] 2,8
+mark . 2
+mark ^ 2,8
+=== insert/completion: ifo<C-n><C-n><Esc>
+|foobar foobaz food
+|fob
+|football fob foobar
+|bar
+cursor 2,2 mode n
+mark [ 2,0
+mark ] 2,3
+mark . 2
+mark ^ 2,3
+=== insert/completion: ifo<C-n><C-n><C-n><C-n><Esc>
+|foobar foobaz food
+|foobaz
+|football fob foobar
+|bar
+cursor 2,5 mode n
+mark [ 2,0
+mark ] 2,6
+mark . 2
+mark ^ 2,6
+=== insert/completion: ifo<C-p><Esc>
+|foobar foobaz food
+|food
+|football fob foobar
+|bar
+cursor 2,3 mode n
+mark [ 2,0
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/completion: ifo<C-p><C-p><Esc>
+|foobar foobaz food
+|foobaz
+|football fob foobar
+|bar
+cursor 2,5 mode n
+mark [ 2,0
+mark ] 2,6
+mark . 2
+mark ^ 2,6
+=== insert/completion: ifo<C-p><C-p><C-p><Esc>
+|foobar foobaz food
+|foobar
+|football fob foobar
+|bar
+cursor 2,5 mode n
+mark [ 2,0
+mark ] 2,6
+mark . 2
+mark ^ 2,6
+=== insert/completion: ifo<C-n> x<Esc>
+|foobar foobaz food
+|football x
+|football fob foobar
+|bar
+cursor 2,9 mode n
+mark [ 2,0
+mark ] 2,10
+mark . 2
+mark ^ 2,10
+=== insert/completion: ifo<C-n><C-p><Esc>
+|foobar foobaz food
+|fo
+|football fob foobar
+|bar
+cursor 2,1 mode n
+mark [ 2,0
+mark ] 2,2
+mark . 2
+mark ^ 2,2
+=== insert/completion: ifo<C-n><Esc>j0.
+|foobar foobaz food
+|football
+|footballfootball fob foobar
+|bar
+cursor 3,7 mode n
+mark [ 3,0
+mark ] 3,8
+mark . 3
+mark ^ 3,8
+=== insert/completion: ifoo<C-p><Esc>
+|foobar foobaz food
+|food
+|football fob foobar
+|bar
+cursor 2,3 mode n
+mark [ 2,0
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/completion: izz<C-n>x<Esc>
+|foobar foobaz food
+|zzx
+|football fob foobar
+|bar
+cursor 2,2 mode n
+mark [ 2,0
+mark ] 2,3
+mark . 2
+mark ^ 2,3
+=== insert/completion: ifo<C-n><C-e>x<Esc>
+|foobar foobaz food
+|fox
+|football fob foobar
+|bar
+cursor 2,2 mode n
+mark [ 2,0
+mark ] 2,3
+mark . 2
+mark ^ 2,3
+=== insert/completion: i<C-n><Esc>
+|foobar foobaz food
+|football
+|football fob foobar
+|bar
+cursor 2,7 mode n
+mark [ 2,0
+mark ] 2,8
+mark . 2
+mark ^ 2,8
+=== insert/completion: 3Gofo<C-p><Esc>
+|foobar foobaz food
+|
+|football fob foobar
+|foobar
+|bar
+cursor 4,5 mode n
+mark [ 4,0
+mark ] 4,6
+mark . 4
+mark ^ 4,6
+=== insert/indent: ox<Esc>
+|foo
+|    bar baz
+|    x
+|^Iqux
+|end
+cursor 3,4 mode n
+mark [ 3,0
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== insert/indent: ox<CR>y<Esc>
+|foo
+|    bar baz
+|    x
+|    y
+|^Iqux
+|end
+cursor 4,4 mode n
+mark [ 3,0
+mark ] 4,5
+mark . 4
+mark ^ 4,5
+=== insert/indent: Ox<Esc>
+|foo
+|    x
+|    bar baz
+|^Iqux
+|end
+cursor 2,4 mode n
+mark [ 2,0
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/indent: o<Esc>
+|foo
+|    bar baz
+|
+|^Iqux
+|end
+cursor 3,0 mode n
+mark [ 3,0
+mark ] 3,0
+mark . 3
+mark ^ 3,0
+=== insert/indent: o<CR>x<Esc>
+|foo
+|    bar baz
+|
+|    x
+|^Iqux
+|end
+cursor 4,4 mode n
+mark [ 3,0
+mark ] 4,5
+mark . 4
+mark ^ 4,5
+=== insert/indent: ox<CR><CR>y<Esc>
+|foo
+|    bar baz
+|    x
+|
+|    y
+|^Iqux
+|end
+cursor 5,4 mode n
+mark [ 3,0
+mark ] 5,5
+mark . 5
+mark ^ 5,5
+=== insert/indent: ix<CR>y<Esc>
+|foo
+|    bax
+|    yr baz
+|^Iqux
+|end
+cursor 3,4 mode n
+mark [ 2,6
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== insert/indent: i<CR><Esc>
+|foo
+|    ba
+|    r baz
+|^Iqux
+|end
+cursor 3,3 mode n
+mark [ 2,6
+mark ] 3,4
+mark . 2
+mark ^ 3,4
+=== insert/indent: A<CR><Esc>
+|foo
+|    bar baz
+|
+|^Iqux
+|end
+cursor 3,0 mode n
+mark [ 2,11
+mark ] 3,0
+mark . 3
+mark ^ 3,0
+=== insert/indent: A<CR>x<Esc>
+|foo
+|    bar baz
+|    x
+|^Iqux
+|end
+cursor 3,4 mode n
+mark [ 2,11
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== insert/indent: 0i<CR>x<Esc>
+|foo
+|
+|xbar baz
+|^Iqux
+|end
+cursor 3,0 mode n
+mark [ 2,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/indent: jox<Esc>
+|foo
+|    bar baz
+|^Iqux
+|^Ix
+|end
+cursor 4,1 mode n
+mark [ 4,0
+mark ] 4,2
+mark . 4
+mark ^ 4,2
+=== insert/indent: jox<CR>y<Esc>
+|foo
+|    bar baz
+|^Iqux
+|^Ix
+|^Iy
+|end
+cursor 5,1 mode n
+mark [ 4,0
+mark ] 5,2
+mark . 5
+mark ^ 5,2
+=== insert/indent: jA<CR>x<Esc>
+|foo
+|    bar baz
+|^Iqux
+|^Ix
+|end
+cursor 4,1 mode n
+mark [ 3,4
+mark ] 4,2
+mark . 4
+mark ^ 4,2
+=== insert/indent: i<C-t>x<Esc>
+|foo
+|^Ibaxr baz
+|^Iqux
+|end
+cursor 2,3 mode n
+mark [ 2,3
+mark ] 2,4
+mark . 2
+mark ^ 2,4
+=== insert/indent: i<C-t><C-t>x<Esc>
+|foo
+|^I    baxr baz
+|^Iqux
+|end
+cursor 2,7 mode n
+mark [ 2,7
+mark ] 2,8
+mark . 2
+mark ^ 2,8
+=== insert/indent: i<C-d>x<Esc>
+|foo
+|baxr baz
+|^Iqux
+|end
+cursor 2,2 mode n
+mark [ 2,2
+mark ] 2,3
+mark . 2
+mark ^ 2,3
+=== insert/indent: i<C-d><C-d>x<Esc>
+|foo
+|baxr baz
+|^Iqux
+|end
+cursor 2,2 mode n
+mark [ 2,2
+mark ] 2,3
+mark . 2
+mark ^ 2,3
+=== insert/indent: o<C-t>x<Esc>
+|foo
+|    bar baz
+|^Ix
+|^Iqux
+|end
+cursor 3,1 mode n
+mark [ 3,0
+mark ] 3,2
+mark . 3
+mark ^ 3,2
+=== insert/indent: o<C-d>x<Esc>
+|foo
+|    bar baz
+|x
+|^Iqux
+|end
+cursor 3,0 mode n
+mark [ 3,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/indent: o<BS>x<Esc>
+|foo
+|    bar baz
+|   x
+|^Iqux
+|end
+cursor 3,3 mode n
+mark [ 3,0
+mark ] 3,4
+mark . 3
+mark ^ 3,4
+=== insert/indent: o<BS><BS>x<Esc>
+|foo
+|    bar baz
+|  x
+|^Iqux
+|end
+cursor 3,2 mode n
+mark [ 3,0
+mark ] 3,3
+mark . 3
+mark ^ 3,3
+=== insert/indent: o<C-u>x<Esc>
+|foo
+|    bar baz
+|x
+|^Iqux
+|end
+cursor 3,0 mode n
+mark [ 3,1
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/indent: o<C-w>x<Esc>
+|foo
+|    bar baz
+|x
+|^Iqux
+|end
+cursor 3,0 mode n
+mark [ 3,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/indent: ccx<Esc>
+|foo
+|    x
+|^Iqux
+|end
+cursor 2,4 mode n
+register " V     bar baz
+register 1 V     bar baz
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/indent: Sx<Esc>
+|foo
+|    x
+|^Iqux
+|end
+cursor 2,4 mode n
+register " V     bar baz
+register 1 V     bar baz
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/indent: cjx<Esc>
+|foo
+|    x
+|end
+cursor 2,4 mode n
+register " V     bar baz/^Iqux
+register 1 V     bar baz/^Iqux
+mark [ 2,4
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/indent: ox<Esc>.
+|foo
+|    bar baz
+|    x
+|    x
+|^Iqux
+|end
+cursor 4,4 mode n
+mark [ 4,0
+mark ] 4,5
+mark . 4
+mark ^ 4,5
+=== insert/indent: ox<Esc>k.
+|foo
+|    bar baz
+|    x
+|    x
+|^Iqux
+|end
+cursor 3,4 mode n
+mark [ 3,0
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== insert/indent: 2ox<Esc>
+|foo
+|    bar baz
+|    x
+|    x
+|^Iqux
+|end
+cursor 4,4 mode n
+mark [ 3,0
+mark ] 4,5
+mark . 4
+mark ^ 4,5
+=== insert/indent: 3ix<CR><Esc>
+|foo
+|    bax
+|    x
+|    x
+|    r baz
+|^Iqux
+|end
+cursor 5,3 mode n
+mark [ 2,6
+mark ] 5,4
+mark . 4
+mark ^ 5,4
+=== insert/indent: Vcx<Esc>
+|foo
+|    x
+|^Iqux
+|end
+cursor 2,4 mode n
+register " V     bar baz
+register 1 V     bar baz
+mark [ 2,4
+mark ] 2,5
+mark < 2,0
+mark > 2,0
+mark . 2
+mark ^ 2,5
+=== insert/indent: jccx<Esc>
+|foo
+|    bar baz
+|^Ix
+|end
+cursor 3,1 mode n
+register " V ^Iqux
+register 1 V ^Iqux
+mark [ 3,1
+mark ] 3,2
+mark . 3
+mark ^ 3,2
+=== insert/indent: r<CR>
+|foo
+|    ba
+|    baz
+|^Iqux
+|end
+cursor 3,3 mode n
+mark [ 2,6
+mark ] 3,4
+mark . 2
+mark ^ 3,4
+=== insert/indent: o  x<CR>y<Esc>
+|foo
+|    bar baz
+|      x
+|      y
+|^Iqux
+|end
+cursor 4,6 mode n
+mark [ 3,0
+mark ] 4,7
+mark . 4
+mark ^ 4,7
+=== insert/tabs: i<Tab><Esc>
+|f   oo
+|^Ibar
+|      baz
+|
+cursor 1,3 mode n
+mark [ 1,1
+mark ] 1,4
+mark . 1
+mark ^ 1,4
+=== insert/tabs: i<Tab>x<Tab>y<Esc>
+|f   x   yoo
+|^Ibar
+|      baz
+|
+cursor 1,8 mode n
+mark [ 1,1
+mark ] 1,9
+mark . 1
+mark ^ 1,9
+=== insert/tabs: i<Tab><BS><Esc>
+|foo
+|^Ibar
+|      baz
+|
+cursor 1,0 mode n
+mark [ 1,1
+mark ] 1,1
+mark . 1
+mark ^ 1,1
+=== insert/tabs: i<Tab><BS>x<Esc>
+|fxoo
+|^Ibar
+|      baz
+|
+cursor 1,1 mode n
+mark [ 1,1
+mark ] 1,2
+mark . 1
+mark ^ 1,2
+=== insert/tabs: i<Tab><Tab><BS>x<Esc>
+|f   xoo
+|^Ibar
+|      baz
+|
+cursor 1,4 mode n
+mark [ 1,1
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/tabs: A<Tab>x<Esc>
+|foo x
+|^Ibar
+|      baz
+|
+cursor 1,4 mode n
+mark [ 1,3
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/tabs: Gi<Tab><Tab><BS><Esc>
+|foo
+|^Ibar
+|      baz
+|    
+cursor 4,3 mode n
+mark [ 4,0
+mark ] 4,4
+mark . 4
+mark ^ 4,4
+=== insert/tabs: 3GI<BS>x<Esc>
+|foo
+|^Ibar
+|    xbaz
+|
+cursor 3,4 mode n
+mark [ 3,6
+mark ] 3,5
+mark . 3
+mark ^ 3,5
+=== insert/tabs: 3GI<BS><BS>x<Esc>
+|foo
+|^Ibar
+|xbaz
+|
+cursor 3,0 mode n
+mark [ 3,4
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== insert/tabs: 2GI<BS>x<Esc>
+|foo
+|    xbar
+|      baz
+|
+cursor 2,4 mode n
+mark [ 2,1
+mark ] 2,5
+mark . 2
+mark ^ 2,5
+=== insert/tabs: 2GI<Tab>x<Esc>
+|foo
+|^I    xbar
+|      baz
+|
+cursor 2,5 mode n
+mark [ 2,1
+mark ] 2,6
+mark . 2
+mark ^ 2,6
+=== insert/tabs: >>
+|    foo
+|^Ibar
+|      baz
+|
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,6
+mark . 1
+=== insert/tabs: 3G>>
+|foo
+|^Ibar
+|          baz
+|
+cursor 3,10 mode n
+mark [ 3,6
+mark ] 3,12
+mark . 3
+=== insert/tabs: 3G<<
+|foo
+|^Ibar
+|  baz
+|
+cursor 3,2 mode n
+mark [ 3,5
+mark ] 3,4
+mark . 3
+=== insert/tabs: 2G>>
+|foo
+|            bar
+|      baz
+|
+cursor 2,12 mode n
+mark [ 2,1
+mark ] 2,14
+mark . 2
+=== insert/tabs: Go<Tab>x<Esc>.
+|foo
+|^Ibar
+|      baz
+|
+|    x
+|    x
+cursor 6,4 mode n
+mark [ 6,0
+mark ] 6,5
+mark . 6
+mark ^ 6,5
+=== insert/tabs: 3Gwi<BS><BS><Esc>
+|foo
+|^Ibar
+|      ba
+cursor 3,7 mode n
+mark [ 3,8
+mark ] 3,8
+mark . 3
+mark ^ 3,8
+=== insert/tabs: i<Tab><Esc>u
+|foo
+|^Ibar
+|      baz
+|
+cursor 1,1 mode n
+mark [ 1,0
+mark ] 1,0
+mark . 1
+mark ^ 1,3
+=== insert/tabs kept: i<Tab>x<Esc>
+|f   xoo
+|^Ibar
+|      baz
+|
+cursor 1,4 mode n
+mark [ 1,1
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/tabs kept: i<Tab><Tab>x<Esc>
+|f^Ixoo
+|^Ibar
+|      baz
+|
+cursor 1,2 mode n
+mark [ 1,1
+mark ] 1,3
+mark . 1
+mark ^ 1,3
+=== insert/tabs kept: i<Tab><Tab><BS>x<Esc>
+|f   xoo
+|^Ibar
+|      baz
+|
+cursor 1,4 mode n
+mark [ 1,1
+mark ] 1,5
+mark . 1
+mark ^ 1,5
+=== insert/tabs kept: Gi<Tab>x<Esc>
+|foo
+|^Ibar
+|      baz
+|    x
+cursor 4,4 mode n
+mark [ 4,0
+mark ] 4,5
+mark . 4
+mark ^ 4,5
+=== insert/tabs kept: Gi<Tab><Tab>x<Esc>
+|foo
+|^Ibar
+|      baz
+|^Ix
+cursor 4,1 mode n
+mark [ 4,0
+mark ] 4,2
+mark . 4
+mark ^ 4,2
+=== insert/tabs kept: Gi<Tab><Tab><Tab>x<Esc>
+|foo
+|^Ibar
+|      baz
+|^I    x
+cursor 4,5 mode n
+mark [ 4,0
+mark ] 4,6
+mark . 4
+mark ^ 4,6
+=== insert/tabs kept: Gi<Tab><Tab><Tab><BS>x<Esc>
+|foo
+|^Ibar
+|      baz
+|^Ix
+cursor 4,1 mode n
+mark [ 4,0
+mark ] 4,2
+mark . 4
+mark ^ 4,2
+=== insert/tabs kept: >>
+|    foo
+|^Ibar
+|      baz
+|
+cursor 1,4 mode n
+mark [ 1,0
+mark ] 1,6
+mark . 1
+=== insert/tabs kept: 2G>>
+|foo
+|^I    bar
+|      baz
+|
+cursor 2,5 mode n
+mark [ 2,1
+mark ] 2,7
+mark . 2
+=== insert/tabs kept: 3G>>
+|foo
+|^Ibar
+|^I  baz
+|
+cursor 3,3 mode n
+mark [ 3,6
+mark ] 3,5
+mark . 3
+=== insert/tabs kept: 3G>>>>
+|foo
+|^Ibar
+|^I      baz
+|
+cursor 3,7 mode n
+mark [ 3,3
+mark ] 3,9
+mark . 3
+=== insert/tabs kept: 3G>>>>>>
+|foo
+|^Ibar
+|^I^I  baz
+|
+cursor 3,4 mode n
+mark [ 3,7
+mark ] 3,6
+mark . 3
+=== insert/tabs kept: 2G<<
+|foo
+|    bar
+|      baz
+|
+cursor 2,4 mode n
+mark [ 2,1
+mark ] 2,6
+mark . 2
+=== insert/tabs kept: 2GI<Tab>x<Esc>
+|foo
+|^I    xbar
+|      baz
+|
+cursor 2,5 mode n
+mark [ 2,1
+mark ] 2,6
+mark . 2
+mark ^ 2,6
+=== insert/text width: A one two three four<Esc>
+|start one
+|two three
+|four
+|aaa bbb ccc ddd eee fff
+|
+|  one two three four five
+|six seven
+cursor 3,3 mode n
+mark [ 1,5
+mark ] 3,4
+mark . 3
+mark ^ 3,4
+=== insert/text width: A abcdefghijklmnop qrs<Esc>
+|start
+|abcdefghijklmnop
+|qrs
+|aaa bbb ccc ddd eee fff
+|
+|  one two three four five
+|six seven
+cursor 3,2 mode n
+mark [ 1,5
+mark ] 3,3
+mark . 3
+mark ^ 3,3
+=== insert/text width: gqG
+|start aaa
+|bbb ccc ddd
+|eee fff
+|
+|  one two
+|three four
+|five six
+|seven
+cursor 8,0 mode n
+mark [ 1,0
+mark ] 8,0
+mark . 7
+=== insert/text width: 2Ggqq
+|start
+|aaa bbb ccc
+|ddd eee fff
+|
+|  one two three four five
+|six seven
+cursor 3,0 mode n
+mark [ 2,0
+mark ] 3,0
+mark . 2
+=== insert/text width: 4GgqG
+|start
+|aaa bbb ccc ddd eee fff
+|
+|  one two
+|three four
+|five six
+|seven
+cursor 7,0 mode n
+mark [ 4,2
+mark ] 7,0
+mark . 6
+=== insert/text width: 4Ggqip
+|start
+|aaa bbb ccc ddd eee fff
+|
+|  one two
+|three four
+|five six
+|seven
+cursor 7,0 mode n
+mark [ 4,0
+mark ] 7,0
+mark . 6
+=== insert/text width: 2GVgq
+|start
+|aaa bbb ccc
+|ddd eee fff
+|
+|  one two three four five
+|six seven
+cursor 3,0 mode n
+mark [ 2,0
+mark ] 3,0
+mark < 2,0
+mark > 2,0
+mark . 2
+=== insert/text width: 2GgwG
+|start
+|aaa bbb ccc
+|ddd eee fff
+|
+|  one two
+|three four
+|five six
+|seven
+cursor 2,0 mode n
+mark [ 2,0
+mark ] 8,0
+mark . 7
+=== insert/text width: jA x<Esc>
+|start
+|aaa bbb ccc
+|ddd eee fff
+|x
+|
+|  one two three four five
+|six seven
+cursor 4,0 mode n
+mark [ 2,11
+mark ] 4,1
+mark . 4
+mark ^ 4,1
+=== insert/text width: Goone two three four five six<Esc>
+|start
+|aaa bbb ccc ddd eee fff
+|
+|  one two three four five
+|six seven
+|one two
+|three four
+|five six
+cursor 8,7 mode n
+mark [ 6,0
+mark ] 8,8
+mark . 8
+mark ^ 8,8
+=== insert/text width: gqap
+|start aaa
+|bbb ccc ddd
+|eee fff
+|
+|  one two three four five
+|six seven
+cursor 4,0 mode n
+mark [ 1,0
+mark ] 4,0
+mark . 2
+=== insert/text width: 4Ggqj
+|start
+|aaa bbb ccc ddd eee fff
+|
+|  one two
+|three four
+|five six
+|seven
+cursor 7,0 mode n
+mark [ 4,2
+mark ] 7,0
+mark . 6
