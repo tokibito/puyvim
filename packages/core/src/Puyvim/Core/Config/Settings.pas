@@ -68,6 +68,9 @@ function TryOptionOfSetting(const Name: string; out Option: TOption): Boolean;
 
 implementation
 
+// Some calls give more than is needed here
+{$WARN unused-variable OFF}
+
 uses
   Puy.Toml,
   Puyvim.Core.Chars.Encodings,

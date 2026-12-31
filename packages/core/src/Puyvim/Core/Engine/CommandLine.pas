@@ -34,6 +34,9 @@ type
 
 implementation
 
+// Some calls give more than is needed here
+{$WARN unused-variable OFF}
+
 uses
   Puyvim.Core.Chars.Widths,
   Puyvim.Core.Config.Keys,

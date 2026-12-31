@@ -4735,3 +4735,202 @@ mark ] 1,13
 mark < 1,0
 mark > 1,8
 mark . 2
+=== operators/operators at an edge: >h
+|^I  one
+|two
+|
+|x
+cursor 1,3 mode n
+mark [ 1,0
+mark ] 1,5
+mark . 1
+=== operators/operators at an edge: 2G>h
+|  one
+|^Itwo
+|
+|x
+cursor 2,1 mode n
+mark [ 2,0
+mark ] 2,3
+mark . 2
+=== operators/operators at an edge: dh
+|  one
+|two
+|
+|x
+cursor 1,0 mode n
+=== operators/operators at an edge: yh
+|  one
+|two
+|
+|x
+cursor 1,0 mode n
+register " v 
+register 0 v 
+mark [ 1,0
+mark ] 1,0
+=== operators/operators at an edge: ch<Esc>
+|  one
+|two
+|
+|x
+cursor 1,0 mode n
+mark [ 1,0
+mark ] 1,0
+mark ^ 1,0
+=== operators/operators at an edge: Gdl
+|  one
+|two
+|
+|
+cursor 4,0 mode n
+register " v x
+register - v x
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/operators at an edge: Gdw
+|  one
+|two
+|
+|
+cursor 4,0 mode n
+register " v x
+register - v x
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/operators at an edge: Gde
+|  one
+|two
+|
+|
+cursor 4,0 mode n
+register " v x
+register - v x
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/operators at an edge: Gd5l
+|  one
+|two
+|
+|
+cursor 4,0 mode n
+register " v x
+register - v x
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/operators at an edge: GgUw
+|  one
+|two
+|
+|X
+cursor 4,0 mode n
+mark [ 4,0
+mark ] 4,0
+mark . 4
+=== operators/operators at an edge: Gdj
+|  one
+|two
+|
+|x
+cursor 4,0 mode n
+=== operators/operators at an edge: dk
+|  one
+|two
+|
+|x
+cursor 1,0 mode n
+=== operators/operators at an edge: 3Gdl
+|  one
+|two
+|
+|x
+cursor 3,0 mode n
+=== operators/operators at an edge: 3Gd$
+|  one
+|two
+|
+|x
+cursor 3,0 mode n
+=== operators/operators at an edge: 3GgUw
+|  one
+|two
+|
+|x
+cursor 3,0 mode n
+mark [ 3,0
+mark ] 3,0
+=== operators/operators at an edge: 3Gyw
+|  one
+|two
+|
+|x
+cursor 3,0 mode n
+register " V 
+register 0 V 
+mark [ 3,0
+mark ] 3,0
+=== operators/operators at an edge: 3Gcwz<Esc>
+|  one
+|two
+|z
+|x
+cursor 3,0 mode n
+register " V 
+register 1 V 
+mark [ 3,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== operators/operators at an edge: 3Gc$z<Esc>
+|  one
+|two
+|z
+|x
+cursor 3,0 mode n
+register " v 
+register - v 
+mark [ 3,0
+mark ] 3,1
+mark . 3
+mark ^ 3,1
+=== operators/operators at an edge: 2Gd9|
+|  one
+|o
+|
+|x
+cursor 2,0 mode n
+register " v tw
+register - v tw
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/operators at an edge: GJ
+|  one
+|two
+|
+|x
+cursor 4,0 mode n
+=== operators/operators at an edge: 2G9j
+|  one
+|two
+|
+|x
+cursor 4,0 mode n
+=== operators/operators at an edge: 2Gd9j
+|  one
+cursor 1,2 mode n
+register " V two//x
+register 1 V two//x
+mark [ 2,0
+mark ] 2,0
+mark . 2
+=== operators/operators at an edge: 3k
+|  one
+|two
+|
+|x
+cursor 1,0 mode n

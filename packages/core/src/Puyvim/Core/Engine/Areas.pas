@@ -129,6 +129,9 @@ begin
   begin
     Result.Before := Text;
     Result.IsShort := True;
+    // In a register, it is as wide as the block
+    if (Cell < Area.FirstCell) and not Area.ToEnd then
+      Result.Middle := StringOfChar(' ', Area.LastCell - Area.FirstCell + 1);
     Exit;
   end;
   Result.Before := Copy(Text, 1, Col);

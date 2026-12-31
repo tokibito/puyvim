@@ -291,10 +291,15 @@ begin
     );
   end;
   var Left := Window.X + Gutter;
+  var Hidden := 0;
+  if not Wraps then
+    Hidden := Window.Left
+  else if Line = Window.Top then
+    Hidden := Window.Skip * Columns;
   // Only the part that can be seen is worked on: lines can be very long
   var Visible := Columns * Result;
   var Marks: TArray<TCellMarks> := nil;
-  SetLength(Marks, Length(Text));
+  SetLength(Marks, Min(Length(Text), Hidden + Window.Width * (Window.Height + 1)));
   MarkMatches(Window, Line, Marks);
   var PastEnd := False;
   MarkSelection(Window, Line, Marks, PastEnd);
@@ -305,9 +310,6 @@ begin
   var ShowsAll := Window.Options.Flag(TOption.List);
   var Cell := 0;
   var Col := 0;
-  var Hidden := 0;
-  if not Wraps then
-    Hidden := Window.Left;
   if (Hidden > 0) and (Length(Text) > 2000) then
   begin
     Col := FSession.Widths.ColOfCell(Text, Hidden, TabWidth);
@@ -358,7 +360,8 @@ begin
       else
         FFrame.Cells[Index].Text := '';
       FFrame.Cells[Index].Role := Role;
-      FFrame.Cells[Index].Marks := Marks[Col];
+      if Col < Length(Marks) then
+        FFrame.Cells[Index].Marks := Marks[Col];
     end;
     // Half a wide character at the edges
     if (Count = 2) and (Pieces = '') then
@@ -471,6 +474,7 @@ begin
       if HasPartner then
       begin
         var Y := Window.Y;
+        Dec(Y, Window.Skip);
         for var I := Window.Top to Found.Line - 1 do
           Inc(Y, RowsOf(Window, FSession.Widths, I));
         var Cell := FSession.CellOf(Found) - Window.Left;
@@ -480,7 +484,8 @@ begin
           Inc(Y, Cell div Columns);
           Cell := Cell mod Columns;
         end;
-        if (Found.Line >= Window.Top) and (Y < Window.Y + Window.Height) and (Cell >= 0) and
+        if (Found.Line >= Window.Top) and (Y >= Window.Y) and (Y < Window.Y + Window.Height) and
+            (Cell >= 0) and
             (Cell < Columns) then
         begin
           Include(

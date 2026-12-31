@@ -240,8 +240,17 @@ function TCharWidths.CellOf(const S: string; Col, TabWidth: Integer): Integer;
 begin
   Result := 0;
   var At := 0;
-  while (At < Col) and (At < Length(S)) do
+  var Count := Length(S);
+  while (At < Col) and (At < Count) do
   begin
+    // Nearly all characters: one cell, and nothing combined with them
+    var Code := Ord(S[At + 1]);
+    if (Code >= 32) and (Code < 127) and ((At + 1 >= Count) or (Ord(S[At + 2]) < $300)) then
+    begin
+      Inc(Result);
+      Inc(At);
+      Continue;
+    end;
     var Next := At + CharLength(S, At);
     if Next > Col then
       Break;
@@ -254,8 +263,18 @@ function TCharWidths.ColOfCell(const S: string; Cell, TabWidth: Integer): Intege
 begin
   Result := 0;
   var At := 0;
-  while Result < Length(S) do
+  var Count := Length(S);
+  while Result < Count do
   begin
+    var Code := Ord(S[Result + 1]);
+    if (Code >= 32) and (Code < 127) and ((Result + 1 >= Count) or (Ord(S[Result + 2]) < $300)) then
+    begin
+      if At >= Cell then
+        Break;
+      Inc(At);
+      Inc(Result);
+      Continue;
+    end;
     Inc(At, CharWidth(S, Result, At, TabWidth));
     if At > Cell then
       Break;

@@ -10,6 +10,8 @@ uses
   System.SysUtils;
 
 type
+  TFilterRun = reference to function(const Command, Input: string): string;
+
   TMemoryHost = class(TRefObject, IHost)
   private
     FFiles: TDictionary<string, TBytes>;
@@ -20,7 +22,7 @@ type
     // Paths that cannot be written
     Protected_: TArray<string>;
     // What RunFilter gives; the default is the input in capital letters
-    OnFilter: reference to function(const Command, Input: string): string;
+    OnFilter: TFilterRun;
     RunningProcesses: TArray<Integer>;
     constructor Create;
     destructor Destroy; override;

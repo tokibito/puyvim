@@ -104,6 +104,9 @@ type
 
 implementation
 
+// Some calls give more than is needed here
+{$WARN unused-variable OFF}
+
 uses
   Puy.Resources,
   Puy.Toml,

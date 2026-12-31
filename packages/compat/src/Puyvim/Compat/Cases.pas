@@ -44,6 +44,7 @@ uses
   Puyvim.Core.Engine.Editor,
   Puyvim.Core.Engine.MemoryHost,
   Puyvim.Core.Engine.Session,
+  Puyvim.Core.Screen.Viewport,
   Puyvim.Core.Text.Positions,
   Puyvim.Core.Text.Registers,
   System.IOUtils,
@@ -70,7 +71,12 @@ begin
   begin
     var Group := Each.AsTable;
     var One := Default(TCase);
-    One.Text := Strings(Group['text'].AsArray);
+    if Group.ContainsKey('lines') then
+      // So many lines with their numbers
+      for var I := 1 to Integer(Group['lines'].AsInt64) do
+        One.Text := One.Text + ['  line ' + IntToStr(I)]
+    else
+      One.Text := Strings(Group['text'].AsArray);
     One.Line := 1;
     if Group.ContainsKey('at') then
     begin
@@ -135,6 +141,7 @@ begin
     Session.Listing.Lines.Clear;
     Session.Window.Cursor := TPos.At(What.Line, 0);
     Session.FixCursor;
+    ShowCursor(Session.Window, Session.Widths);
     if What.Col > 0 then
       Editor.Feed(IntToStr(What.Col) + 'l');
     Editor.Feed(ParseKeys(What.Keys));
@@ -147,12 +154,15 @@ begin
         Mode := 'v';
       end;
     var Cursor := Session.Window.Cursor;
+    var Top := Session.Window.Top;
     if Session.Visual.IsActive then
       Editor.Feed(Escape);
     Document := Session.Document;
     for var Line := 1 to Document.LineCount do
       Result := Result + '|' + ShowKeys(Document.LineAt(Line)) + #10;
     Result := Result + 'cursor ' + Place(Cursor) + ' mode ' + Mode + #10;
+    if Top > 1 then
+      Result := Result + 'top ' + IntToStr(Top) + #10;
     for var Name in RegisterNames do
     begin
       var Text := Session.Registers.Read(Name);
@@ -218,6 +228,8 @@ begin
     Result := Result + '|' + ShowKeys(Each.Value.Replace(#10, #0)) + #10;
   Result := Result + 'cursor ' + PlaceOf(Root.GetValue('cursor')) + ' mode ' +
       ShowKeys(Root.GetValue('mode').Value) + #10;
+  if Root.GetValue('top').Value <> '1' then
+    Result := Result + 'top ' + Root.GetValue('top').Value + #10;
   var Registers := Root.GetValue('registers') as TJSONObject;
   for var Name in RegisterNames do
   begin

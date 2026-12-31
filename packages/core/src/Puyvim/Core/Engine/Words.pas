@@ -274,6 +274,12 @@ begin
     end;
   end;
   var Col := 0;
+  // A paragraph starts with its first line, blanks included
+  if (Line = 1) or (Source.LineAt(Line - 1) = '') then
+  begin
+    Result := [0];
+    HasEnded := False;
+  end;
   while Col < Length(Text) do
   begin
     var C := Text[Col + 1];

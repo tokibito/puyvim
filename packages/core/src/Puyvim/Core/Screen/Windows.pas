@@ -33,6 +33,11 @@ type
     // The first line and the first cell to show
     Top: Integer;
     Left: Integer;
+    // The rows of the first line that are left out, when it has more than the window
+    Skip: Integer;
+    // Ctrl-F may leave the last lines at the top, whatever 'scrolloff' says, until the cursor moves
+    PinnedTop: Integer;
+    PinnedLine: Integer;
     // Where the text is on the screen
     X: Integer;
     Y: Integer;

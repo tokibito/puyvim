@@ -32,6 +32,9 @@ function CommandNames(const Start: string): TArray<string>;
 
 implementation
 
+// Some calls give more than is needed here
+{$WARN unused-variable OFF}
+
 uses
   Puyvim.Core.Regex.Pattern,
   Puyvim.Core.Text.Positions,

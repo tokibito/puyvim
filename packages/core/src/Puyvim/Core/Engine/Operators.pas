@@ -153,6 +153,8 @@ begin
     var Head := Piece.Before;
     var Rest := Piece.Middle + Piece.After;
     if Piece.IsShort then
+      Rest := '';
+    if Piece.IsShort then
       Head := Head + StringOfChar(' ', Cell - Session.Widths.CellOf(Old, Length(Old), TabWidth))
     else if Length(Head) + Length(Rest) = Length(Old) then
       Rest := Old.Substring(Length(Head));

@@ -484,6 +484,14 @@ end;
 procedure TSession.RememberWant;
 begin
   Window.Want := CellOf(Window.Cursor);
+  // On a tab the cursor stands at its end, unless a visual area goes to the left
+  if (Mode in [TMode.Normal, TMode.Visual]) and (Window.Cursor.Col < Length(Line)) and
+      (Line[Window.Cursor.Col + 1] = #9) and
+      (not Visual.IsActive or Visual.Start.IsBefore(Window.Cursor)) then
+    Inc(
+      Window.Want,
+      Widths.CharWidth(Line, Window.Cursor.Col, Window.Want, Document.Options.TabWidth) - 1
+    );
 end;
 
 procedure TSession.FixCursor;

@@ -58,6 +58,10 @@ begin
     if Text.IndexOf(#9) < 0 then
       Exit;
   end;
+  // More rows than the window has are all the same
+  var Enough := Columns * (Window.Height + 1);
+  if Length(Text) > Enough then
+    Text := Text.Substring(0, Enough);
   Result := Max(
     1,
     (Widths.CellOf(Text, Length(Text), Window.Document.Options.TabWidth) + Columns - 1) div Columns
@@ -95,18 +99,29 @@ begin
   Result := Min(Window.Options.Number(TOption.Scrolloff), (Window.Height - 1) div 2);
 end;
 
+// The line in the middle, but no empty rows below the last line
+function MiddleTop(const Window: TWindow; const Widths: TCharWidths; Line: Integer): Integer;
+begin
+  Result := Min(
+    TopFor(Window, Widths, Line, (Window.Height + 1) div 2),
+    TopFor(Window, Widths, Window.Document.LineCount, Window.Height)
+  );
+end;
+
 procedure ShowCursor(const Window: TWindow; const Widths: TCharWidths);
 begin
   var Count := Window.Document.LineCount;
   Window.Top := EnsureRange(Window.Top, 1, Count);
   var Line := Window.Cursor.Line;
   var Keep := Margin(Window);
+  if (Window.PinnedTop = Window.Top) and (Window.PinnedLine = Line) then
+    Keep := 0;
   var Wanted := Max(1, Line - Keep);
   if Wanted < Window.Top then
   begin
     // Far away: the cursor goes to the middle
-    if Window.Top - Wanted >= Window.Height - 1 then
-      Window.Top := TopFor(Window, Widths, Line, (Window.Height + 1) div 2)
+    if Window.Top - Wanted >= Window.Height div 2 - 1 then
+      Window.Top := MiddleTop(Window, Widths, Line)
     else
       Window.Top := Wanted;
   end
@@ -116,20 +131,30 @@ begin
     if (Last > Window.Top + Window.Height - 1) or (Last > LastShown(Window, Widths)) then
     begin
       if Last - (Window.Top + Window.Height - 1) >= Window.Height - 1 then
-        Window.Top := TopFor(Window, Widths, Line, (Window.Height + 1) div 2)
+        Window.Top := MiddleTop(Window, Widths, Line)
       else
         Window.Top := Max(Window.Top, Min(Line, TopFor(Window, Widths, Last, Window.Height)));
       if LastShown(Window, Widths) < Last then
         Window.Top := Min(Line, TopFor(Window, Widths, Last, Window.Height));
     end;
   end;
+  var Columns := TextWidth(Window);
+  var Text := Window.Document.LineAt(Line);
+  Window.Skip := 0;
   if Window.Options.Flag(TOption.Wrap) then
   begin
     Window.Left := 0;
+    if RowsOf(Window, Widths, Line) > Window.Height then
+    begin
+      // The line alone fills the window: the row of the cursor has to be there
+      Window.Top := Line;
+      var Row := Widths.CellOf(Text, Window.Cursor.Col, Window.Document.Options.TabWidth) div
+          Columns;
+      if Row >= Window.Height then
+        Window.Skip := Row - Window.Height div 2;
+    end;
     Exit;
   end;
-  var Columns := TextWidth(Window);
-  var Text := Window.Document.LineAt(Line);
   var TabWidth := Window.Document.Options.TabWidth;
   var Cell := Widths.CellOf(Text, Window.Cursor.Col, TabWidth);
   var Final := Cell + Max(1, Widths.CharWidth(Text, Window.Cursor.Col, Cell, TabWidth)) - 1;

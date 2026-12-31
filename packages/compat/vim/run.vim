@@ -38,6 +38,7 @@ function s:Run(case)
   let @/ = ''
   delmarks!
   clearjumps
+  setlocal scroll=0
   call setcharsearch({'char': ''})
   for command in a:case.setup
     execute command
@@ -47,6 +48,7 @@ function s:Run(case)
   if a:case.col > 0
     execute 'normal! ' . a:case.col . 'l'
   endif
+  redraw
   let v:errmsg = ''
   let keys = eval('"' . substitute(escape(a:case.keys, '\"'), '<', '\\<', 'g') . '"')
   try
@@ -54,6 +56,10 @@ function s:Run(case)
   catch
   endtry
   let result = {'mode': mode(), 'cursor': s:Pos('.')}
+  if mode() ==# 'n'
+    redraw
+  endif
+  let result.top = line('w0')
   if mode() !=# 'n'
     call feedkeys("\<Esc>", 'tx')
   endif

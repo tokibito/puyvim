@@ -954,7 +954,7 @@ begin
           Found := NextSentence(Document, Cursor, Motion.Target)
         else
           Found := PreviousSentence(Document, Cursor, Motion.Target);
-        if not Found then
+        if not Found and ((Input.Operator_ = '') or (Input.Key = '(')) then
           raise ECommandAborted.Create;
         Cursor := Motion.Target;
       end;

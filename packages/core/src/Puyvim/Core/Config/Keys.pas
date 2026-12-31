@@ -47,6 +47,9 @@ function Control(C: Char): Char;
 
 implementation
 
+// Some calls give more than is needed here
+{$WARN unused-variable OFF}
+
 uses
   System.Character,
   System.SysUtils;
@@ -145,7 +148,6 @@ end;
 
 function ParseKeys(const Notation: string): string;
 begin
-  {$WARN unused-variable OFF}
   var Unknown: string;
   TryParseKeys(Notation, Result, Unknown);
 end;

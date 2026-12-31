@@ -882,7 +882,6 @@ procedure TNormalMode.ApplyVisual(const Name: string);
 begin
   var Session := FSession;
   var Area := AreaOfVisual(Session);
-  var Cursor := Session.Window.Cursor;
   if FIsRepeating and (Area.Kind = TRegisterKind.Lines) then
     Area.First.Col := Session.Visual.Start.Col;
   // The last line has no break behind it
@@ -1182,10 +1181,14 @@ begin
         else
           // Behind the end of the area, also when it has whole lines
           if Area.Kind = TRegisterKind.Lines then
-            Session.Window.Cursor.Col := NextCol(
-              Session.Document.LineAt(Area.Stop.Line),
-              Session.Document.VisualEnd.Col
+            Session.Window.Cursor.Col := Min(
+              NextCol(Session.Document.LineAt(Area.Stop.Line), Session.Document.VisualEnd.Col),
+              Session.Document.LengthOf(Area.Stop.Line)
             );
+        if not WasBackwards and
+            (Session.Document.VisualEnd.Col >= Session.Document.LengthOf(Area.Stop.Line)) then
+          // `$` goes one too far
+          Session.Window.Cursor.Col := LastCol(Session.Document.LineAt(Area.Stop.Line));
         Session.Document.VisualStart.Col := 0;
         StartInsert(0, False, 1);
       end;
@@ -1437,16 +1440,15 @@ begin
   var Session := FSession;
   var First := Session.Window.Cursor.Line;
   var Count := Max(2, FCount);
-  if Session.Visual.IsActive then
+  var WasVisual := Session.Visual.IsActive;
+  if WasVisual then
   begin
     var Area := AreaOfVisual(Session);
     First := Area.First.Line;
     Count := Max(2, Area.LineCount);
     Session.EndVisual;
     Session.Window.Cursor := Area.First;
-  end
-  else
-    Remember;
+  end;
   if First >= Session.Document.LineCount then
   begin
     // One line is joined to itself when more were asked for
@@ -1454,6 +1456,8 @@ begin
       Session.MoveTo(TPos.At(First, 0));
     raise ECommandAborted.Create;
   end;
+  if not WasVisual then
+    Remember;
   Count := Min(Count, Session.Document.LineCount - First + 1);
   Session.CheckChangeable;
   JoinLines(Session, First, Count, WithBlanks);
@@ -1676,6 +1680,8 @@ begin
     Line := Max(1, Line - Lines);
   end;
   Window.Cursor.Line := Line;
+  KeepCursorInside(Window, Session.Widths);
+  Line := Window.Cursor.Line;
   if Session.Options.Flag(TOption.Startofline) then
     Session.MoveToLine(Line)
   else
@@ -1687,20 +1693,26 @@ begin
   var Session := FSession;
   var Window := Session.Window;
   var Count := Session.Document.LineCount;
-  var Rows := Max(1, Window.Height - 2);
+
   for var I := 1 to FCount do
     if Down then
     begin
       if Window.Top >= Count then
         Break;
-      Window.Top := Min(Count, Max(Window.Top + 1, LastShown(Window, Session.Widths) - 1));
+      begin
+        var Last := LastShown(Window, Session.Widths);
+        if Last < Count then
+          Window.Top := Max(Window.Top + 1, Last - 1)
+        else
+          Window.Top := Count;
+      end;
     end
     else
     begin
       if Window.Top = 1 then
       begin
         if I = 1 then
-          Window.Cursor.Line := Max(1, Window.Cursor.Line - Rows);
+          raise ECommandAborted.Create;
         Break;
       end;
       Window.Top := TopFor(Window, Session.Widths, Min(Count, Window.Top + 1), Window.Height);
@@ -1710,6 +1722,11 @@ begin
     Session.MoveToLine(Window.Cursor.Line)
   else
     Session.MoveKeepingWant(Window.Cursor.Line);
+  if Down then
+  begin
+    Window.PinnedTop := Window.Top;
+    Window.PinnedLine := Window.Cursor.Line;
+  end;
 end;
 
 procedure TNormalMode.RunColon(const Start: string);
@@ -2072,7 +2089,7 @@ begin
       begin
         // An empty line has nothing to delete, but `.` does it again
         Remember;
-        raise ECommandAborted.Create;
+        Exit;
       end;
       if Key = 'X' then
         RunOperatorWith('d', 'h')

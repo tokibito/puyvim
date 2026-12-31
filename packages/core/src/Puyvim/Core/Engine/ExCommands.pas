@@ -78,6 +78,9 @@ type
 
 implementation
 
+// Some calls give more than is needed here
+{$WARN unused-variable OFF}
+
 uses
   Puyvim.Core.Chars.Widths,
   Puyvim.Core.Config.Keys,
@@ -762,6 +765,8 @@ begin
   case Command.Name of
     'delete':
     begin
+      if Document.IsEmpty then
+        raise EEditorError.Create('E749: Empty buffer');
       DeleteArea(FSession, AreaOfLines(Max(1, First), Last), Register_, False);
       FSession.MoveToLine(FSession.Window.Cursor.Line);
     end;
@@ -787,7 +792,7 @@ begin
         FSession.MoveToLine(First);
       end
       else
-        FSession.MoveTo(TPos.At(First, FSession.Window.Cursor.Col));
+        FSession.MoveKeepingWant(First);
     end;
     'print', 'Print', 'number', '#', 'list':
     begin
