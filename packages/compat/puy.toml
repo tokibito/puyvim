@@ -1,0 +1,9 @@
+[package]
+name = "@puyvim/compat"
+version.workspace = true
+edition.workspace = true
+toolchain.workspace = true
+license.workspace = true
+
+[dependencies]
+"@puyvim/core" = { workspace = true }
