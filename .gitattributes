@@ -1,0 +1,2 @@
+# `puy fmt --check` has to give the same result on Windows
+* text=auto eol=lf
