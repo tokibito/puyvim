@@ -1,0 +1,21 @@
+name: Debug
+on:
+  push:
+    branches: [claude/youthful-noether-dfzwcd]
+    paths: ['debug/**']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: |
+          irm "https://github.com/puy-lang/puy/releases/download/v0.4.0/install.ps1" | iex
+          "$HOME\.puy\bin" >> $env:GITHUB_PATH
+      - run: |
+          puy build debug/probe.pas -o debug/probe.exe
+          pip install pywinpty
+          python debug/run.py
