@@ -110,6 +110,8 @@ begin
     One.Line := 1 + Next(Length(One.Text));
     One.Col := Next(8);
     One.Skip := ['mark'];
+    // Something for `.` that is the same on both sides
+    One.Keys := 'i<Esc>';
     for var J := 0 to Next(4) do
       One.Keys := One.Keys + Command;
     One.Name := IntToStr(I) + ' at ' + IntToStr(One.Line) + ',' + IntToStr(One.Col) + ' in ' +
@@ -118,6 +120,7 @@ begin
   end;
   var Expected := RunInVim(Args[0], '.', Cases);
   var Differences := 0;
+  var Stopped := 0;
   for var I := 0 to Count - 1 do
   begin
     var Actual := '';
@@ -128,21 +131,27 @@ begin
         Actual := E.ClassName + ': ' + E.Message + #10;
     end;
     var Theirs := WithoutSkipped(Cases[I], Expected[I]);
-    if Actual = Theirs then
+    if (Actual = Theirs) or (Theirs = '') then
+    begin
+      if Theirs = '' then
+      begin
+        Inc(Stopped);
+        WriteLn('Vim stops: ', Cases[I].Name);
+      end;
       Continue;
+    end;
     Inc(Differences);
-    if Differences <= 25 then
+    if Differences <= 60 then
     begin
       WriteLn('=== ', Cases[I].Name);
-      WriteLn('from');
-      for var Line in Cases[I].Text do
-        WriteLn('  |', Line);
-      WriteLn('vim');
-      WriteLn('  ', Theirs.Replace(#10, #10'  ').TrimRight);
-      WriteLn('puyvim');
-      WriteLn('  ', Actual.Replace(#10, #10'  ').TrimRight);
+      for var Line in Theirs.Split([#10]) do
+        if (Line <> '') and not (#10 + Actual).Contains(#10 + Line + #10) then
+          WriteLn('  vim    ', Line);
+      for var Line in Actual.Split([#10]) do
+        if (Line <> '') and not (#10 + Theirs).Contains(#10 + Line + #10) then
+          WriteLn('  puyvim ', Line);
     end;
   end;
-  WriteLn(Differences, ' differences in ', Count, ' cases');
+  WriteLn(Differences, ' differences in ', Count, ' cases, ', Stopped, ' stopped Vim');
   ExitCode := Ord(Differences > 0);
 end.

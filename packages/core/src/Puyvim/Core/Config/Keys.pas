@@ -30,6 +30,8 @@ const
   // Something waits that is not a key: a text that was pasted, or what the mouse did
   KeyPaste = #$FDEE;
   KeyMouse = #$FDEF;
+  // Of the editor itself: the letter behind it says which of its tools is meant
+  KeyTool = #$FFFE;
   Escape = #27;
   Enter = #13;
   Tab = #9;

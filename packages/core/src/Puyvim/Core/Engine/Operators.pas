@@ -295,10 +295,14 @@ begin
   var Cells := Abs(Amount) * Document.Options.IndentWidth;
   for var Line := Area.First.Line to Area.Stop.Line do
   begin
-    if Session.CellOf(TPos.At(Line, MaxInt)) < Area.FirstCell then
-      Continue;
     var Text := Document.LineAt(Line);
+    if (Text = '') or (Session.CellOf(TPos.At(Line, MaxInt)) < Area.FirstCell) then
+      Continue;
     var Col := Session.ColAt(Line, Area.FirstCell);
+    // The blanks before the block are written anew, too
+    if Amount > 0 then
+      while (Col > 0) and (Text[Col] in [' ', #9]) do
+        Dec(Col);
     var Stop := Col;
     while (Stop < Length(Text)) and (Text[Stop + 1] in [' ', #9]) do
       Inc(Stop);
@@ -379,6 +383,7 @@ begin
   begin
     var Next := Document.LineAt(Line);
     Col := Length(Text);
+    var Above := Document.LineAt(Line - 1).TrimRight([' ', #9]);
     if WithBlanks then
     begin
       Next := Next.TrimLeft([' ', #9]);
@@ -390,11 +395,12 @@ begin
         begin
           if Last = ' ' then
           begin
-            if Session.Options.Flag(TOption.Joinspaces) and (Length(Text) > 1) and
+            if Session.Options.Flag(TOption.Joinspaces) and (Above <> '') and (Length(Text) > 1) and
                 (Text[Length(Text) - 1] in ['.', '!', '?']) then
               Text := Text + ' ';
           end
-          else if Session.Options.Flag(TOption.Joinspaces) and (Last in ['.', '!', '?']) then
+          else if Session.Options.Flag(TOption.Joinspaces) and (Above <> '') and
+              (Last in ['.', '!', '?']) then
             Text := Text + '  '
           else
             Text := Text + ' ';
@@ -631,6 +637,12 @@ begin
       for var I := 1 to Session.Widths.TextWidth(Piece.Middle) div
           Max(1, Session.Widths.TextWidth(New)) do
         Middle := Middle + New;
+      // A wide character does not fit into what is left
+      Middle := Middle +
+          StringOfChar(
+            ' ',
+            Max(0, Session.Widths.TextWidth(Piece.Middle) - Session.Widths.TextWidth(Middle))
+          );
       Document.SetLine(Line, Piece.Before + Middle + Piece.After);
     end;
   end

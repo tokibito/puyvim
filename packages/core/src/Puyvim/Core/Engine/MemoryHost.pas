@@ -43,6 +43,7 @@ type
     procedure WritePrivateFile(const Path, Text: string);
     procedure ChangePrivateFile(const Path: string; const Change: TContentChange);
     function StateFolder: string;
+    function ConfigFolder: string;
     function RunFilter(const Shell, Command, Input: string; out Output: string): Integer;
     function ProcessId: Integer;
     function IsProcessRunning(Id: Integer): Boolean;
@@ -201,6 +202,11 @@ end;
 function TMemoryHost.StateFolder: string;
 begin
   Result := '/state';
+end;
+
+function TMemoryHost.ConfigFolder: string;
+begin
+  Result := '/config';
 end;
 
 function TMemoryHost.RunFilter(const Shell, Command, Input: string; out Output: string): Integer;

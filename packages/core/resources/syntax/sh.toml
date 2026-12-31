@@ -1,0 +1,46 @@
+[words]
+keyword = "case do done elif else esac fi for function if in select then until while"
+function = """
+alias bg break cd command continue declare echo eval exec exit export false fg getopts hash jobs kill let local printf pwd read readonly
+return set shift shopt source test time trap true type typeset ulimit umask unalias unset wait"""
+
+[[rule]]
+match = '\\.'
+role = "string"
+
+[[rule]]
+start = "'"
+end = "'"
+role = "string"
+
+[[rule]]
+start = '"'
+end = '"'
+skip = '\\.'
+role = "string"
+name = "text"
+
+[[rule]]
+match = '\$(\{[^}]*\}|\h\w*|[0-9@*#?$!-])'
+in = ["main", "text"]
+role = "preprocessor"
+
+[[rule]]
+match = '(^|[ \t;&|(])\zs#.*$'
+role = "comment"
+
+[[rule]]
+match = '^\s*\zs[a-zA-Z_][a-zA-Z0-9_-]*\ze\s*\(\)'
+role = "function"
+
+[[rule]]
+match = '<\h\w*\ze\=(\=)@!'
+role = "type"
+
+[[rule]]
+match = '<\d+>'
+role = "number"
+
+[[rule]]
+match = '[|&;<>=!]+'
+role = "operator"

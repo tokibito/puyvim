@@ -24,7 +24,6 @@ type
   TFiles = class
   private
     FSession: TSession;
-    // Files with an open swap file of this program
     function SwapPathOf(const Document: TDocument): string;
     function CheckSwap(const Document: TDocument): Boolean;
     function EncodeDocument(const Document: TDocument; const Lines: TArray<string>): TArray<Byte>;
@@ -34,6 +33,8 @@ type
       const Options: TWriteOptions
     );
   public
+    // The setting `final_newline = "never"`
+    NeverEndsFiles: Boolean;
     constructor Create(const Session: TSession);
     // Reads the file of the buffer, unless that was done already
     procedure Load(const Document: TDocument);
@@ -325,6 +326,8 @@ begin
     raise EEditorError.Create('E213: Cannot convert (add ! to write without conversion)');
   Form.HasMark := Options.Flag(TOption.Bomb);
   Form.EndsWithNewline := Options.Flag(TOption.Endofline) or Options.Flag(TOption.Fixendofline);
+  if NeverEndsFiles then
+    Form.EndsWithNewline := False;
   // An empty buffer makes an empty file
   if (Length(Lines) = 1) and (Lines[0] = '') and Document.IsEmpty and not Document.IsNew then
     Form.EndsWithNewline := Options.Flag(TOption.Endofline) and (Document.UndoCount = 0) and

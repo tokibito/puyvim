@@ -1,0 +1,28 @@
+[words]
+constant = "true false null"
+
+[[rule]]
+match = '"([^"\\]|\\.)*"\ze\s*:'
+role = "type"
+
+[[rule]]
+start = '"'
+end = '"'
+skip = '\\.'
+role = "string"
+one_line = true
+
+[[rule]]
+start = '/\*'
+end = '\*/'
+role = "comment"
+
+[[rule]]
+start = '//'
+end = '$'
+role = "comment"
+one_line = true
+
+[[rule]]
+match = '-?\d+(\.\d+)?([eE][+-]?\d+)?'
+role = "number"

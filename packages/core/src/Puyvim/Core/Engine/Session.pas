@@ -117,6 +117,10 @@ type
     // Whether the cursor goes behind it, as with `gp`
     CursorBehind: Boolean;
     Version: Integer;
+    // Where the cursor was before
+    Cursor: TPos;
+    // Ctrl-P or Ctrl-N was used
+    IsCycling: Boolean;
   end;
 
   TSession = class
@@ -159,6 +163,9 @@ type
     GlobalMarks: TDictionary<Char, TJump>;
     RecordingTo: Char;
     Histories: array[0..1] of TList<string>;
+    // The keys for an older and a newer text right after `p`
+    OlderKey: Char;
+    NewerKey: Char;
     Pasted: TPasted;
     // The line at the bottom
     Message_: string;
@@ -293,6 +300,8 @@ begin
   ScreenWidth := 80;
   ScreenHeight := 24;
   Search.Forward := True;
+  OlderKey := #16;
+  NewerKey := #14;
   FTab := TTabPage.Create(NewWindow(AddDocument('')));
   Tabs.Add(FTab);
   Document.IsLoaded := True;

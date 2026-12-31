@@ -193,7 +193,11 @@ begin
     end
     else
       Pos := TPos.At(1, 0);
-    if Pos.IsSame(FSession.Window.Cursor) then
+    // With an operator, there is always the character under the cursor
+    if TPos.At(Pos.Line, Min(Pos.Col, LastCol(FSession.Document.LineAt(Pos.Line)))).IsSame(
+      FSession.Window.Cursor
+    ) and
+        ((Input.Operator_ = '') or not (Kind in ['w', 'e'])) then
       raise ECommandAborted.Create;
     Break;
   end;
@@ -221,7 +225,7 @@ begin
           Pos := TPos.At(Pos.Line + 1, 0)
         else
         begin
-          if I = 1 then
+          if (I = 1) and (Input.Operator_ = '') then
             raise ECommandAborted.Create;
           Break;
         end;
@@ -241,7 +245,7 @@ begin
     end
     else
     begin
-      if I = 1 then
+      if (I = 1) and (Input.Operator_ = '') then
         raise ECommandAborted.Create;
       Break;
     end;
@@ -253,7 +257,7 @@ function TMotions.UpDown(const Input: TMotionInput; Lines: Integer): TMotion;
 begin
   var Line := FSession.Window.Cursor.Line;
   var Target := EnsureRange(Line + Lines, 1, FSession.Document.LineCount);
-  if (Target = Line) or ((Input.Operator_ <> '') and (Target <> Line + Lines)) then
+  if Target = Line then
     raise ECommandAborted.Create;
   Result := ToLine(Target, False);
   Result.Target.Col := Min(
@@ -591,7 +595,7 @@ begin
   Result := '';
   for var C in Text do
   begin
-    if C in ['\', '.', '*', '[', ']', '^', '$', '~', '/'] then
+    if C in ['\', '.', '*', '[', '^', '$', '~', '/'] then
       Result := Result + '\';
     Result := Result + C;
   end;
@@ -876,17 +880,12 @@ begin
         Motion.Target.Col := Document.LengthOf(Line);
     end;
     '|':
-    begin
       Motion := ToPos(
         TPos.At(
           Cursor.Line,
           Min(FSession.ColAt(Cursor.Line, Input.Count - 1), LastCol(FSession.Line))
         )
       );
-      if (Input.Operator_ <> '') and
-          (FSession.CellOf(TPos.At(Cursor.Line, MaxInt)) < Input.Count) then
-        Motion.Target.Col := Document.LengthOf(Cursor.Line);
-    end;
     'w', KeyShiftRight: Motion := Words(Input, False, 'w');
     'W': Motion := Words(Input, True, 'w');
     'b', KeyShiftLeft: Motion := Words(Input, False, 'b');

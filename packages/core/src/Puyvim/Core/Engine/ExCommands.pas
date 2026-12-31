@@ -298,6 +298,7 @@ begin
     Exit;
   end;
   // The marks of the lines go with them
+  var OldInsert := Document.LastInsert;
   var Moved := Default(TNamedMarks);
   for var Name := 'a' to 'z' do
     Moved[Name] := Document.Marks[Name];
@@ -312,6 +313,8 @@ begin
     Document.InsertLines(After, Lines);
     Document.DeleteLines(Command.First + Length(Lines), Length(Lines));
   end;
+  if (OldInsert.Line >= Command.First) and (OldInsert.Line <= Command.Last) then
+    Document.LastInsert := TPos.At(After + 1 + OldInsert.Line - Command.First, OldInsert.Col);
   for var Name := 'a' to 'z' do
     if (Moved[Name].Line >= Command.First) and (Moved[Name].Line <= Command.Last) then
       Document.Marks[Name] := TPos.At(
@@ -779,8 +782,12 @@ begin
     'join':
     begin
       if Last > First then
+      begin
         JoinLines(FSession, First, Last - First + 1, not Command.HasBang);
-      FSession.MoveToLine(First);
+        FSession.MoveToLine(First);
+      end
+      else
+        FSession.MoveTo(TPos.At(First, FSession.Window.Cursor.Col));
     end;
     'print', 'Print', 'number', '#', 'list':
     begin
@@ -809,9 +816,8 @@ begin
       else
         for var Line := First to Last do
         begin
-          if Line > FSession.Document.LineCount then
-            Break;
-          FSession.Window.Cursor := TPos.At(Line, 0);
+          // When the lines have become fewer, on the last one
+          FSession.Window.Cursor := TPos.At(Min(Line, FSession.Document.LineCount), 0);
           FSession.OnRunKeys(Command.Argument, not Command.HasBang);
         end;
     end;

@@ -1,0 +1,23 @@
+[[rule]]
+match = '^(diff|index|Index:|new file|deleted file|similarity|rename|old mode|new mode).*$'
+role = "preprocessor"
+
+[[rule]]
+match = '^(---|\+\+\+) .*$'
+role = "title"
+
+[[rule]]
+match = '^\@\@.*$'
+role = "function"
+
+[[rule]]
+match = '^[+>].*$'
+role = "added"
+
+[[rule]]
+match = '^[-<].*$'
+role = "removed"
+
+[[rule]]
+match = '^!.*$'
+role = "changed"

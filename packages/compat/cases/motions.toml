@@ -42,3 +42,7 @@ name = "screen columns"
 text = ["abc\tdef\tghi", "012345678901234567890", "\tx"]
 at = [1, 5]
 keys = ["j", "jj", "jjk", "$j", "10|", "3|", "g0", "g$", "g^", "gm", "gj", "gjgj", "Ggk"]
+[[group]]
+name = "word under the cursor"
+text = ["a.b a.b", "[x] [x]", "x^2 ^2", "~y ~y", "$z $z", "*q *q", "\\p \\p", "/r /r", "{s} {s}", "])", "a-b a-b"]
+keys = ["l*", "2G*", "2Gll*", "3Gl*", "4G*", "5G*", "6G*", "7G*", "8G*", "9G*", "10G*", "11Gl*", "2G#", "5G#", "11G*", "8G#"]

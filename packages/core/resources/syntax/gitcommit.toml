@@ -1,0 +1,36 @@
+[[rule]]
+start = '^# -+ \>8 -+$'
+end = '%^a%$'
+role = "comment"
+contains = ["patch"]
+
+[[rule]]
+match = '^#\s*(modified|new file|deleted|renamed|copied|typechange):.*$'
+role = "type"
+
+[[rule]]
+match = '^#.*$'
+role = "comment"
+
+[[rule]]
+match = '^\+.*$'
+in = "patch"
+role = "added"
+
+[[rule]]
+match = '^-.*$'
+in = "patch"
+role = "removed"
+
+[[rule]]
+match = '^\@\@.*$'
+in = "patch"
+role = "function"
+
+[[rule]]
+match = '^(Co-Authored-By|Co-authored-by|Signed-off-by|Reviewed-by|Fixes|Closes):'
+role = "keyword"
+
+[[rule]]
+match = '#\d+'
+role = "number"

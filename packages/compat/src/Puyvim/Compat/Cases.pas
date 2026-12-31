@@ -24,7 +24,8 @@ type
 function ReadCases(const Path: string): TArray<TCase>;
 // One line of text for each part of the result: the lines, the cursor, the mode, the registers and the marks
 function RunHere(const What: TCase): string;
-// The same from Vim. Vim is the command, with blanks between its arguments. Folder is that of the package
+// The same from Vim. Vim is the command, with blanks between its arguments. Folder is that of the package. A case that ends or
+// stops Vim gives ''
 function RunInVim(const Vim, Folder: string; const Cases: TArray<TCase>): TArray<string>;
 // The result of RunHere and RunInVim in the form of a file, and back
 function SaveResults(const Cases: TArray<TCase>; const Results: TArray<string>): string;
@@ -37,6 +38,7 @@ implementation
 
 uses
   Puy.Process,
+  Puy.Tasks,
   Puy.Toml,
   Puyvim.Core.Config.Keys,
   Puyvim.Core.Engine.Editor,
@@ -234,9 +236,8 @@ begin
       Result := Result + MarkLine(Name, PlaceOf(Marks.GetValue(Name)));
 end;
 
-function RunInVim(const Vim, Folder: string; const Cases: TArray<TCase>): TArray<string>;
+function CasesAsJson(const Cases: TArray<TCase>): string;
 begin
-  Result := nil;
   var List := TJSONArray.Create;
   for var Each in Cases do
   begin
@@ -254,13 +255,20 @@ begin
     Item.AddPair('keys', Each.Keys);
     List.Add(Item);
   end;
+  Result := List.ToJSON;
+end;
+
+// What Vim has written until it ended or the time was over
+function RunOnce(const Vim, Folder: string; const Cases: TArray<TCase>): TArray<string>;
+begin
+  Result := nil;
   var Id := TGUID.NewGuid.ToString.Trim(['{', '}']);
   var Input := TPath.Combine(TPath.GetTempPath, 'puyvim-cases-' + Id + '.json');
   var Output := TPath.Combine(TPath.GetTempPath, 'puyvim-results-' + Id + '.json');
-  TFile.WriteAllText(Input, List.ToJSON);
+  TFile.WriteAllText(Input, CasesAsJson(Cases));
   try
     var Words := Vim.Split([' ']);
-    TCommand.Create(Words[0])
+    var Child := TCommand.Create(Words[0])
         .Args(Copy(Words, 1, Length(Words)))
         .Args([
           '-u',
@@ -275,31 +283,52 @@ begin
           '--cmd',
           Format(
             'let g:cases="%s" | let g:results="%s"',
-            [
-              Input.Replace('\', '/'),
-              Output.Replace('\', '/')
-            ]
+            [Input.Replace('\', '/'), Output.Replace('\', '/')]
           ),
           '-S',
           TPath.Combine(Folder, 'vim', 'run.vim')
         ])
         .Stdin(TStdio.Null)
         .Stdout(TStdio.Null)
-        .Status;
-    if not TFile.Exists(Output) then
-      raise Exception.Create('Vim has written no results: ' + Vim);
-    for var Line in TFile.ReadAllLines(Output) do
-      Result := Result + [Describe(Line)];
+        .Stderr(TStdio.Null)
+        .Spawn;
+    // It hangs when it has written nothing new for a while
+    var Written: Int64 := -1;
+    while TTask.Select([Child.Exited, TTask.After(3000)]) = 1 do
+    begin
+      var Size: Int64 := 0;
+      if TFile.Exists(Output) then
+        Size := TFile.GetSize(Output);
+      if Size = Written then
+      begin
+        Child.Kill;
+        Break;
+      end;
+      Written := Size;
+    end;
+    Child.Wait;
+    if TFile.Exists(Output) then
+      for var Line in TFile.ReadAllLines(Output) do
+        if Line.EndsWith('}') then
+          Result := Result + [Describe(Line)];
   finally
     TFile.Delete(Input);
     if TFile.Exists(Output) then
       TFile.Delete(Output);
   end;
-  if Length(Result) <> Length(Cases) then
-    raise Exception.Create(
-      'Vim has written ' + IntToStr(Length(Result)) + ' results for ' + IntToStr(Length(Cases)) +
-          ' cases'
-    );
+end;
+
+function RunInVim(const Vim, Folder: string; const Cases: TArray<TCase>): TArray<string>;
+begin
+  Result := nil;
+  while Length(Result) < Length(Cases) do
+  begin
+    var Some := RunOnce(Vim, Folder, Copy(Cases, Length(Result), Length(Cases)));
+    Result := Result + Some;
+    // Some keys end or stop Vim
+    if Length(Result) < Length(Cases) then
+      Result := Result + [''];
+  end;
 end;
 
 function SaveResults(const Cases: TArray<TCase>; const Results: TArray<string>): string;

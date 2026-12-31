@@ -40,3 +40,8 @@ text = ["one", "  two", "three"]
 # Vim moves '> to a place inside the joined line; here it goes to the end of the line above
 skip = ["mark >"]
 keys = ["vjJ", "vjjJ"]
+[[group]]
+name = "operators at an edge"
+skip = ["mark"]
+text = ["  one", "two", "", "x"]
+keys = [">h", "2G>h", "dh", "yh", "ch<Esc>", "Gdl", "Gdw", "Gde", "Gd5l", "GgUw", "Gdj", "dk", "3Gdl", "3Gd$", "3GgUw", "3Gyw", "3Gcwz<Esc>", "3Gc$z<Esc>", "2Gd9|", "GJ", "2G9j", "2Gd9j", "3k"]

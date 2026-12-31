@@ -1,0 +1,102 @@
+ignore_case = true
+
+[words]
+keyword = """
+absolute abstract and array as asm assembler automated begin case cdecl class const constructor default deprecated destructor
+dispinterface div do downto dynamic else end except export external far file final finalization finally for forward function goto
+helper if implementation implements in index inherited initialization inline interface is label library message mod name near nil
+nodefault not object of on operator or out overload override package packed pascal private procedure program property protected
+public published raise read readonly record reference register reintroduce repeat requires resourcestring safecall sealed set shl
+shr static stdcall stored strict string then threadvar to try type unit unsafe until uses var virtual weak while with write
+writeonly xor"""
+type = """
+AnsiChar AnsiString Boolean Byte ByteBool Cardinal Char Comp Currency Double Extended Int64 Integer LongBool LongInt LongWord
+NativeInt NativeUInt OleVariant PChar Pointer RawByteString Real ShortInt ShortString Single SmallInt TArray TBytes TClass TDate
+TDateTime TObject TTime UInt64 UnicodeString UTF8String Variant WideChar WideString Word WordBool"""
+constant = "True False Self Result"
+preprocessor = "Exit Break Continue"
+
+[dialects.puy]
+type = "TRefObject TFunc TProc Nullable"
+
+[dialects.delphi]
+keyword = "dispid"
+type = "TInterfacedObject TProc TFunc PByte PInteger AnsiChar THandle"
+
+[dialects.fpc]
+keyword = "bitpacked cvar generic specialize objcclass objccategory otherwise"
+type = "PtrInt PtrUInt QWord DWord SizeInt SizeUInt TStrings"
+
+[[rule]]
+start = "'''"
+end = "'''"
+role = "string"
+
+[[rule]]
+start = "'"
+end = "'"
+skip = "''"
+role = "string"
+one_line = true
+
+[[rule]]
+start = '\{\$'
+end = '\}'
+role = "preprocessor"
+
+[[rule]]
+start = '\(\*\$'
+end = '\*\)'
+role = "preprocessor"
+
+[[rule]]
+start = '\{'
+end = '\}'
+role = "comment"
+name = "comment"
+
+[[rule]]
+start = '\(\*'
+end = '\*\)'
+role = "comment"
+name = "comment"
+
+[[rule]]
+start = '//'
+end = '$'
+role = "comment"
+name = "comment"
+one_line = true
+
+[[rule]]
+match = '<(TODO|FIXME|XXX)>'
+in = "comment"
+role = "todo"
+
+[[rule]]
+match = '#(\$\x+|\d+)'
+role = "string"
+
+[[rule]]
+match = '\$\x+|\%[01]+>'
+role = "number"
+
+[[rule]]
+match = '\d[0-9_]*(\.\d+)?([eE][+-]?\d+)?'
+role = "number"
+
+[[rule]]
+match = '\[\zs\h\w*\ze[(\]]'
+role = "preprocessor"
+
+[[rule]]
+match = '<[TEI]\u\w*>'
+role = "type"
+
+[[rule]]
+match = '\h\w*\ze\('
+role = "function"
+
+[[rule]]
+match = '[-+*/=<>:@^.,;&()]+|\[|\]'
+role = "operator"

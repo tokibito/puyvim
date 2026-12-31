@@ -21,6 +21,8 @@ type
     FirstCell: Integer;
     LastCell: Integer;
     ToEnd: Boolean;
+    // The motion had its last character in it. Matters only when there is none
+    WasInclusive: Boolean;
     function LineCount: Integer;
   end;
 
@@ -79,7 +81,13 @@ begin
   Session.VisualRange(Result.First, Result.Stop);
   case Session.Visual.Kind of
     TVisualKind.Lines:
+    begin
+      var Line := Session.Window.Cursor.Line;
       Result := AreaOfLines(Result.First.Line, Result.Stop.Line);
+      // Upwards, the cursor keeps its column
+      if Line < Session.Visual.Start.Line then
+        Result.First.Col := Session.Window.Cursor.Col;
+    end;
     TVisualKind.Block:
     begin
       Result.Kind := TRegisterKind.Block;

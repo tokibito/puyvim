@@ -90,6 +90,7 @@ type
   public
     // `p` and Ctrl-P right after it: the text before or after in the history of yanks. False when it is not for them
     OnCyclePaste: reference to function(Older: Boolean): Boolean;
+    OnTool: reference to procedure(Name: Char);
     constructor Create(
       const Session: TSession;
       const Files: TFiles;
@@ -281,11 +282,7 @@ begin
     try
       Session.IsPending := False;
       Session.PendingKeys := '';
-      var WasFresh := Session.Pasted.IsFresh;
       RunCommand;
-      if WasFresh and Session.Pasted.IsFresh and
-          (Session.Pasted.Version <> Session.Document.Version) then
-        Session.Pasted.IsFresh := False;
     except
       on ECommandAborted do
       begin
@@ -364,8 +361,14 @@ begin
     else
       Break;
   end;
-  if (Key <> #16) and (Key <> #14) then
-    Session.Pasted.IsFresh := Session.Pasted.IsFresh and (Key in [KeyPaste]);
+  // Ctrl-P and Ctrl-N belong to the text that was just put
+  if Session.Pasted.IsFresh then
+  begin
+    if ((Key = Session.OlderKey) or (Key = Session.NewerKey)) and Assigned(OnCyclePaste) and
+        OnCyclePaste(Key = Session.OlderKey) then
+      Exit;
+    Session.Pasted.IsFresh := False;
+  end;
   if Session.Visual.IsActive then
     RunVisualKey(Key)
   else
@@ -448,6 +451,7 @@ begin
     end;
   end;
   Result := AreaOfChars(First, Last);
+  Result.WasInclusive := IsInclusive;
   // Deleting all that a few lines have, but for blanks, deletes the lines
   if (Name = 'd') and (Force = #0) and (Last.Line > First.Line) and
       (Document.LineAt(Last.Line).Substring(Last.Col).Trim([' ', #9]) = '') and
@@ -492,6 +496,8 @@ begin
   if IsDouble then
   begin
     // Like the motion `_`, but as many lines as there are
+    if (FCount > 1) and (FSession.Window.Cursor.Line = FSession.Document.LineCount) then
+      raise ECommandAborted.Create;
     var Motion := Default(TMotion);
     Motion.IsLines := True;
     Motion.Target.Line := Min(
@@ -541,7 +547,7 @@ begin
     raise ECommandAborted.Create;
   if Document <> FSession.Document then
     raise ECommandAborted.Create;
-  Apply(Name, AreaOf(Name, Motion, #0), Motion.IsLarge);
+  Apply(Name, AreaOf(Name, Motion, #0), Motion.IsLarge, Key = '_');
 end;
 
 procedure TNormalMode.Apply(
@@ -556,6 +562,10 @@ begin
   var Cursor := Session.Window.Cursor;
   var IsEmpty := (Area.Kind = TRegisterKind.Chars) and Area.First.IsSame(Area.Stop) and
       not Area.HasBreak;
+  // A block of one character at the end of its line has nothing in it
+  if (Area.Kind = TRegisterKind.Block) and (Area.LineCount = 1) and
+      (Area.FirstCell = Area.LastCell) then
+    IsEmpty := BlockPiece(Session, Area.First.Line, Area).IsShort;
   if Name <> 'y' then
     Session.CheckChangeable;
   case Name of
@@ -570,6 +580,8 @@ begin
     'd':
     begin
       Remember;
+      if (Area.Kind = TRegisterKind.Lines) and Document.IsEmpty then
+        raise ECommandAborted.Create;
       if IsEmpty then
       begin
         Session.MoveTo(Area.First);
@@ -603,7 +615,8 @@ begin
     'gu', 'gU', 'g~':
     begin
       Remember;
-      ChangeCase(Session, Area, Name[2]);
+      if not IsEmpty then
+        ChangeCase(Session, Area, Name[2]);
       if Area.Kind = TRegisterKind.Block then
         Session.MoveTo(TPos.At(Area.First.Line, Session.ColAt(Area.First.Line, Area.FirstCell)))
       else
@@ -666,6 +679,7 @@ procedure TNormalMode.StartInsert(Opens: Integer; IsReplace: Boolean; Count: Int
 begin
   var Session := FSession;
   Session.IsPending := False;
+  Session.Say('');
   var Start := Default(TInsertStart);
   Start.Count := Count;
   Start.Opens := Opens;
@@ -754,7 +768,8 @@ begin
       var Indent := '';
       if Document.Options.Flag(TOption.Autoindent) then
         Indent := Session.IndentText(Session.IndentOf(Area.First.Line));
-      Session.Registers.Delete(FRegister, TextOf(Session, Area), False);
+      if not Document.IsEmpty then
+        Session.Registers.Delete(FRegister, TextOf(Session, Area), False);
       PlaceForUndo(Area);
       if Area.LineCount > 1 then
         Document.DeleteLines(Area.First.Line + 1, Area.LineCount - 1);
@@ -787,7 +802,11 @@ begin
       DeleteArea(Session, Area, FRegister, IsLarge);
     end
     else
+    begin
+      if Area.WasInclusive then
+        Session.Registers.Delete(FRegister, TextOf(Session, Area), False);
       Session.Window.Cursor := Area.First;
+    end;
   end;
   FKeys := Keys;
   StartInsert(0, False, 1);
@@ -806,6 +825,7 @@ begin
       Session.Visual.Kind := Kind;
     Exit;
   end;
+  Session.Say('');
   Session.Visual := Default(TVisualState);
   Session.Visual.IsActive := True;
   Session.Visual.Kind := Kind;
@@ -853,9 +873,9 @@ begin
   var Cursor := Session.Window.Cursor;
   if FIsRepeating and (Area.Kind = TRegisterKind.Lines) then
     Area.First.Col := Session.Visual.Start.Col;
+  // The last line has no break behind it
   if (Name = 'd') or (Name = 'c') or (Name = 'y') then
-    if (Area.Kind = TRegisterKind.Chars) and Area.HasBreak and
-        (Area.Stop.Line = Session.Document.LineCount) and (Name <> 'y') then
+    if Area.HasBreak and (Area.Stop.Line = Session.Document.LineCount) then
       Area.HasBreak := False;
   if Name = 'c' then
   begin
@@ -877,10 +897,7 @@ begin
         Session.MoveTo(TPos.At(Area.First.Line, Session.ColAt(Area.First.Line, Area.FirstCell)))
       else if Area.Kind = TRegisterKind.Lines then
       begin
-        if Cursor.IsBefore(Session.LastVisual.Start) then
-          Session.MoveTo(Cursor)
-        else
-          Session.MoveTo(TPos.At(Area.First.Line, 0));
+        Session.MoveTo(Area.First);
       end
       else
         Session.MoveTo(Area.First);
@@ -947,9 +964,13 @@ begin
   var Session := FSession;
   var Text := Session.Registers.Read(FRegister);
   if Text.IsEmpty then
-    raise EEditorError.Create(
-      'E353: Nothing in register ' + IfThen(FRegister = #0, '"', FRegister)
-    );
+  begin
+    // Nothing takes the place of the area
+    if Keep then
+      FRegister := '_';
+    ApplyVisual('d');
+    Exit;
+  end;
   Remember;
   var Area := AreaOfVisual(Session);
   var Document := Session.Document;
@@ -1128,6 +1149,7 @@ begin
     'I', 'A':
     begin
       var Area := AreaOfVisual(Session);
+      var WasBackwards := Session.Window.Cursor.IsBefore(Session.Visual.Start);
       if Session.Visual.Kind = TVisualKind.Block then
         InsertInBlock(Area, Key = 'A')
       else if Key = 'I' then
@@ -1143,12 +1165,15 @@ begin
         Remember;
         Session.EndVisual;
         Session.Window.Cursor := Area.Stop;
-        // Behind the end of the area, also when it has whole lines
-        if Area.Kind = TRegisterKind.Lines then
-          Session.Window.Cursor.Col := NextCol(
-            Session.Document.LineAt(Area.Stop.Line),
-            Session.Document.VisualEnd.Col
-          );
+        if WasBackwards then
+          Session.Window.Cursor.Col := 0
+        else
+          // Behind the end of the area, also when it has whole lines
+          if Area.Kind = TRegisterKind.Lines then
+            Session.Window.Cursor.Col := NextCol(
+              Session.Document.LineAt(Area.Stop.Line),
+              Session.Document.VisualEnd.Col
+            );
         Session.Document.VisualStart.Col := 0;
         StartInsert(0, False, 1);
       end;
@@ -1293,6 +1318,7 @@ begin
   Options.Count := FCount;
   Options.CursorBehind := CursorBehind;
   Options.FitIndent := FitIndent;
+  var Cursor_ := Session.Window.Cursor;
   PutText(Session, Text, Options);
   if CursorBehind then
   begin
@@ -1314,6 +1340,7 @@ begin
   Session.Pasted.Count := FCount;
   Session.Pasted.CursorBehind := CursorBehind;
   Session.Pasted.Version := Session.Document.Version;
+  Session.Pasted.Cursor := Cursor_;
 end;
 
 procedure TNormalMode.ReplaceChar;
@@ -1404,11 +1431,17 @@ begin
     First := Area.First.Line;
     Count := Max(2, Area.LineCount);
     Session.EndVisual;
+    Session.Window.Cursor := Area.First;
   end
   else
     Remember;
   if First >= Session.Document.LineCount then
+  begin
+    // One line is joined to itself when more were asked for
+    if FCount > 2 then
+      Session.MoveTo(TPos.At(First, 0));
     raise ECommandAborted.Create;
+  end;
   Count := Min(Count, Session.Document.LineCount - First + 1);
   Session.CheckChangeable;
   JoinLines(Session, First, Count, WithBlanks);
@@ -2213,16 +2246,15 @@ begin
         PutText(Session, TRegisterText.OfChars(Text), Options);
         Session.MoveTo(Session.Window.Cursor);
       end;
+    KeyTool:
+      if Assigned(OnTool) then
+        OnTool(ReadKey);
     KeyMouse, #0: ;
     Escape, #3:
       if Session.Input.HasEnded then
         Exit;
   else
     begin
-      if (Key in [#16, #14]) and Session.Pasted.IsFresh and Assigned(OnCyclePaste) and
-          OnCyclePaste(Key = #16) then
-        Exit;
-      Session.Pasted.IsFresh := False;
       var Input := Default(TMotionInput);
       Input.Key := Key;
       Input.Count := FCount;

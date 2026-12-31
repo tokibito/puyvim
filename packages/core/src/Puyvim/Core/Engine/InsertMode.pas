@@ -356,7 +356,10 @@ begin
     begin
       // Nothing to bring back: only the cursor goes
       var Finder := TWordFinder.Create(Document, False);
-      if Cursor.Col > 0 then
+      if (Cursor.Col = 0) and (Cursor.Line > 1) then
+        FSession.Window.Cursor := TPos.At(Cursor.Line - 1, Document.LengthOf(Cursor.Line - 1))
+      else if Cursor.Col > 0 then
+      begin
         case Key of
           KeyBackspace: Cursor.Col := PrevCol(FSession.Line, Cursor.Col);
           #23:
@@ -365,7 +368,8 @@ begin
         else
           Cursor.Col := 0;
         end;
-      FSession.Window.Cursor.Col := Cursor.Col;
+        FSession.Window.Cursor.Col := Cursor.Col;
+      end;
       Exit;
     end;
     var Times := 1;
@@ -470,16 +474,7 @@ begin
     end;
   else
     begin
-      // Ctrl-U keeps the indent while there is something behind it
       Col := Limit;
-      if Limit = 0 then
-      begin
-        var Indent := 0;
-        while (Indent < Cursor.Col) and (Line[Indent + 1] in [' ', #9]) do
-          Inc(Indent);
-        if Indent < Cursor.Col then
-          Col := Indent;
-      end;
     end;
   end;
   Document.SetLine(Cursor.Line, Copy(Line, 1, Col) + Line.Substring(Cursor.Col));
@@ -883,7 +878,11 @@ begin
       if not Before.IsSame(FSession.Window.Cursor) then
         RestartAt;
     end;
-    KeyMouse, KeyF1..KeyF12: ;
+    #7:
+      // `Ctrl-G u` begins a new step for undo
+      if FSession.Input.Next(TMapMode.None) = 'u' then
+        FSession.Document.CloseStep;
+    KeyMouse, KeyF1..KeyF12, #24, #29: ;
   else
     TypeChar(Key);
   end;

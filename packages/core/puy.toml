@@ -4,4 +4,4 @@ version.workspace = true
 edition.workspace = true
 toolchain.workspace = true
 license.workspace = true
-resources = ["resources/encodings/*.txt"]
+resources = ["resources/encodings/*.txt", "resources/syntax/*.toml", "resources/colors/*.toml"]

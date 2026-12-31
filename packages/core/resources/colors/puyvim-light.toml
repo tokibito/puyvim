@@ -1,0 +1,57 @@
+name = "puyvim-light"
+background = "light"
+
+[palette]
+base = "#FAF9F6"
+raised = "#EFEDE7"
+higher = "#DDDAD1"
+text = "#2B303A"
+quiet = "#656C79"
+blue = "#2A5DB0"
+green = "#3F6B22"
+amber = "#8F5200"
+teal = "#0B6A6A"
+purple = "#7A3E93"
+red = "#B3261E"
+
+[roles]
+plain = { fg = "text", bg = "base" }
+comment = "quiet"
+keyword = "blue"
+string = "green"
+number = "amber"
+type = "teal"
+function = "purple"
+constant = "amber"
+operator = "text"
+preprocessor = "blue"
+tag = "blue"
+title = { fg = "blue", bold = true }
+emphasis = { fg = "text", bold = true }
+added = "green"
+removed = "red"
+changed = "amber"
+error = { fg = "red", underline = true }
+todo = { fg = "amber", bold = true, underline = true }
+non_text = "quiet"
+line_number = "quiet"
+current_line_number = "text"
+status_line = { fg = "text", bg = "higher", bold = true }
+other_status_line = { fg = "quiet", bg = "raised" }
+separator = { fg = "quiet", bg = "raised" }
+tab_line = { fg = "quiet", bg = "raised" }
+current_tab = { fg = "text", bg = "base", bold = true }
+message = "text"
+warning = "amber"
+error_message = { fg = "red", bold = true }
+prompt = "text"
+menu = { fg = "text", bg = "raised" }
+current_menu_item = { fg = "base", bg = "blue", bold = true }
+mode = { fg = "text", bold = true }
+
+[marks]
+cursor_line = { bg = "raised" }
+selected = { bg = "#C9D8F0" }
+found = { fg = "text", bg = "#F2D27A", underline = true }
+found_now = { fg = "base", bg = "green", bold = true, underline = true }
+bracket = { bg = "#C9D8F0", bold = true, underline = true }

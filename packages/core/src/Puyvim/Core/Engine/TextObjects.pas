@@ -392,9 +392,16 @@ begin
     var Outer := First;
     if not FindUnmatched(Document, First, Open, Close, False, 1, Outer) then
     begin
-      // Not inside: the next pair in the line
-      Outer.Col := Document.LineAt(Pos.Line).IndexOf(Open, Pos.Col);
-      if HasArea or (Outer.Col < 0) or not First.IsSame(Pos) then
+      // Not inside: the next pair
+      if HasArea or not First.IsSame(Pos) then
+        raise ECommandAborted.Create;
+      Outer.Col := Document.LineAt(Outer.Line).IndexOf(Open, Pos.Col);
+      while (Outer.Col < 0) and (Outer.Line < Document.LineCount) do
+      begin
+        Inc(Outer.Line);
+        Outer.Col := Document.LineAt(Outer.Line).IndexOf(Open);
+      end;
+      if Outer.Col < 0 then
         raise ECommandAborted.Create;
       Count := 1;
     end;

@@ -37,6 +37,8 @@ type
     procedure ChangePrivateFile(const Path: string; const Change: TContentChange);
     // Where swap files, the positions in files and the like go
     function StateFolder: string;
+    // Where config.toml is
+    function ConfigFolder: string;
     // Gives the text to the command and gets what it writes, errors included
     function RunFilter(const Shell, Command, Input: string; out Output: string): Integer;
     function ProcessId: Integer;

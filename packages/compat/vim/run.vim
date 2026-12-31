@@ -38,6 +38,7 @@ function s:Run(case)
   let @/ = ''
   delmarks!
   clearjumps
+  call setcharsearch({'char': ''})
   for command in a:case.setup
     execute command
   endfor
@@ -82,9 +83,7 @@ function s:Run(case)
   return result
 endfunction
 
-let s:out = []
 for s:case in json_decode(join(readfile(g:cases), "\n"))
-  call add(s:out, json_encode(s:Run(s:case)))
+  call writefile([json_encode(s:Run(s:case))], g:results, 'a')
 endfor
-call writefile(s:out, g:results)
 qall!

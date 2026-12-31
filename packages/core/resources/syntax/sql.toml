@@ -1,0 +1,58 @@
+ignore_case = true
+
+[words]
+keyword = """
+add all alter and any as asc begin between by cascade case check collate column commit constraint create cross current database
+default delete desc distinct drop else end escape except exists explain fetch first for foreign from full function grant group having
+if ilike in index inner insert intersect into is join key last lateral left like limit materialized merge natural not nulls offset on
+or order outer over partition primary procedure recursive references returning returns revoke right rollback row rows select set some
+table temporary then to transaction trigger truncate union unique update using values view when where window with"""
+type = """
+bigint bigserial binary bit blob boolean bytea char character clob date datetime decimal double float int integer interval json jsonb
+numeric precision real serial smallint text time timestamp timestamptz tinyint uuid varbinary varchar xml"""
+constant = "true false null"
+
+[[rule]]
+start = '/\*'
+end = '\*/'
+role = "comment"
+
+[[rule]]
+start = '--'
+end = '$'
+role = "comment"
+one_line = true
+
+[[rule]]
+start = "'"
+end = "'"
+skip = "''"
+role = "string"
+
+[[rule]]
+start = '"'
+end = '"'
+role = "type"
+one_line = true
+
+[[rule]]
+start = '`'
+end = '`'
+role = "type"
+one_line = true
+
+[[rule]]
+match = '\d+(\.\d+)?([eE][+-]?\d+)?'
+role = "number"
+
+[[rule]]
+match = '\h\w*\ze\('
+role = "function"
+
+[[rule]]
+match = '[:$@]\w+'
+role = "preprocessor"
+
+[[rule]]
+match = '[-+*/=<>%!|.,;]+'
+role = "operator"

@@ -28,6 +28,19 @@ type
     function PreviousEnd(var Pos: TPos): Boolean;
   end;
 
+type
+  // Some lines of a text, with the numbers they have there. The others look empty
+  TNearLines = class(TLineSource)
+  private
+    FSource: TLineSource;
+    FFirst: Integer;
+    FLast: Integer;
+  public
+    constructor Create(const Source: TLineSource; First, Last: Integer);
+    function LineCount: Integer; override;
+    function LineAt(Line: Integer): string; override;
+  end;
+
 function LastPos(const Source: TLineSource): TPos;
 // The start of the sentence after Pos, or of the one before it
 function NextSentence(const Source: TLineSource; const Pos: TPos; out Found: TPos): Boolean;
@@ -57,6 +70,26 @@ uses
   Puyvim.Core.Chars.Widths,
   System.Math,
   System.SysUtils;
+
+constructor TNearLines.Create(const Source: TLineSource; First, Last: Integer);
+begin
+  inherited Create;
+  FSource := Source;
+  FFirst := First;
+  FLast := Last;
+end;
+
+function TNearLines.LineCount: Integer;
+begin
+  Result := Min(FLast, FSource.LineCount);
+end;
+
+function TNearLines.LineAt(Line: Integer): string;
+begin
+  Result := '';
+  if Line >= FFirst then
+    Result := FSource.LineAt(Line);
+end;
 
 { TWordFinder }
 
@@ -115,6 +148,9 @@ begin
   if StopAtLineEnd and (Pos.Col >= Length(Source.LineAt(Pos.Line))) and (Pos.Line = Start.Line) and
       not IsEmptyLine(Pos) then
     Exit(True);
+  // From an empty line, an operator goes to the next line
+  if StopAtLineEnd and IsEmptyLine(Pos) and (Pos.Line = Start.Line) then
+    Exit(StepForward(Pos));
   while KindAt(Pos) = ClassBlank do
   begin
     if IsEmptyLine(Pos) and (Pos.Line <> Start.Line) then
