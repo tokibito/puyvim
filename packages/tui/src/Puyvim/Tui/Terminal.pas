@@ -421,34 +421,43 @@ begin
   var WasKilled := False;
   while not IsDone and not WasKilled do
   begin
-    TConsole.WithRawMode(
-      procedure
-      begin
-        EnterScreen;
-        var Seen := FHost.Ticks;
-        try
-          while not IsDone and not FWantsShell and not FWantsStop do
-          begin
-            {$WARN unused-variable OFF}
-            var Signal: TSignal;
-            {$WARN unused-variable ON}
-            if (Watcher <> nil) and Watcher.TryReceive(Signal) then
+    try
+      TConsole.WithRawMode(
+        procedure
+        begin
+          EnterScreen;
+          var Seen := FHost.Ticks;
+          try
+            while not IsDone and not FWantsShell and not FWantsStop do
             begin
-              WasKilled := True;
-              Break;
+              {$WARN unused-variable OFF}
+              var Signal: TSignal;
+              {$WARN unused-variable ON}
+              if (Watcher <> nil) and Watcher.TryReceive(Signal) then
+              begin
+                WasKilled := True;
+                Break;
+              end;
+              // After a stop from outside, the shell has changed the mode of the terminal
+              if FHost.Ticks - Seen > 1000 then
+                Break;
+              Seen := FHost.Ticks;
+              TTask.Select([Work, TTask.After(50)]);
             end;
-            // After a stop from outside, the shell has changed the mode of the terminal
-            if FHost.Ticks - Seen > 1000 then
-              Break;
-            Seen := FHost.Ticks;
-            TTask.Select([Work, TTask.After(50)]);
+          finally
+            LeaveScreen;
           end;
-        finally
-          LeaveScreen;
-        end;
-      end,
-      [TRawModeOption.CtrlCAsByte]
-    );
+        end,
+        [TRawModeOption.CtrlCAsByte]
+      );
+    except
+      // The editor would wait for keys for ever
+      FHasEnded := True;
+      FWantsShell := False;
+      FWantsStop := False;
+      Work.Wait;
+      raise;
+    end;
     if FWantsShell or FWantsStop then
       RunShell;
   end;

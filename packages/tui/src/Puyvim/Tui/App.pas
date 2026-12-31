@@ -40,6 +40,24 @@ const
   // Not for users: the text of the standard input, from the first start of the program
   InputFileOption = '--input-file=';
   InputFileName = 'puyvim-input-';
+  // On Windows, the arguments of the first start. PowerShell would change quotes in them
+  ArgumentsVariable = 'PUYVIM_ARGUMENTS';
+  // Raw mode needs a console that is open for writing, too, and TStdio.FromFile opens it only for reading
+  ConsoleOpener = '''
+    $k = Add-Type -PassThru -Namespace Puyvim -Name Kernel -MemberDefinition @'
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    public static extern IntPtr CreateFile(string name, uint access, uint share, IntPtr security, uint how, uint flags, IntPtr template);
+    [DllImport("kernel32.dll")]
+    public static extern bool SetHandleInformation(IntPtr handle, uint mask, uint flags);
+    [DllImport("kernel32.dll")]
+    public static extern bool SetStdHandle(int which, IntPtr handle);
+    '@
+    $h = $k::CreateFile('CONIN$', 3221225472, 3, [IntPtr]::Zero, 3, 0, [IntPtr]::Zero)
+    [void] $k::SetHandleInformation($h, 1, 1)
+    [void] $k::SetStdHandle(-10, $h)
+    & $env:PUYVIM_PROGRAM $env:PUYVIM_INPUT
+    exit $LASTEXITCODE
+    ''';
 
   Usage = '''
     usage: puyvim [OPTION...] [FILE...]
@@ -140,18 +158,24 @@ begin
     Stream.WriteBuffer(Text, Length(Text));
     Stream.Close;
   end;
-  var Args: TArray<string> := [InputFileOption + Path];
-  for var Arg in TCommandLine.Arguments do
-    Args := Args + [Arg];
-  var Terminal := '/dev/tty';
-  if IsWindows then
-    Terminal := 'CONIN$';
-  var Command := TCommand.Create(GetExecutablePath).Args(Args).Stdin(TStdio.FromFile(Terminal));
   try
     if IsWindows then
-      Result := Integer(Command.Status.Code)
+      Result := Integer(
+        TCommand.Create('powershell')
+            .Args(['-NoProfile', '-NonInteractive', '-Command', ConsoleOpener])
+            .Env('PUYVIM_PROGRAM', GetExecutablePath)
+            .Env('PUYVIM_INPUT', InputFileOption + Path)
+            .Env(ArgumentsVariable, string.Join(#10, TCommandLine.Arguments))
+            .Stdin(TStdio.Null)
+            .Status
+            .Code
+      )
     else
-      Command.Exec;
+      TCommand.Create(GetExecutablePath)
+          .Args([InputFileOption + Path])
+          .Args(TCommandLine.Arguments)
+          .Stdin(TStdio.FromFile('/dev/tty'))
+          .Exec;
   except
     on E: Exception do
     begin
@@ -167,6 +191,12 @@ begin
   var What := Default(TArguments);
   try
     What := Parse(Args);
+    if (What.InputFile <> '') and IsWindows then
+    begin
+      var InputFile := What.InputFile;
+      What := Parse(GetEnvironmentVariable(ArgumentsVariable).Split([#10]));
+      What.InputFile := InputFile;
+    end;
   except
     on E: EUsage do
     begin

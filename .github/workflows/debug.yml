@@ -2,7 +2,7 @@ name: Debug
 on:
   push:
     branches: [claude/youthful-noether-dfzwcd]
-    paths: ['debug/**']
+    paths: ['debug/**', 'packages/**', 'tests/**']
 permissions:
   contents: read
 jobs:
@@ -16,6 +16,6 @@ jobs:
           irm "https://github.com/puy-lang/puy/releases/download/v0.4.0/install.ps1" | iex
           "$HOME\.puy\bin" >> $env:GITHUB_PATH
       - run: |
-          puy build debug/probe.pas -o debug/probe.exe
+          puy build
           pip install pywinpty
-          python debug/run.py
+          python tests/terminal.py
