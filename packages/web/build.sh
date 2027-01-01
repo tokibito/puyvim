@@ -22,11 +22,24 @@ fetch @xterm/addon-fit addon-fit 0.11.0 26003b4517a132b64e4ff228fd88a5fda3fff5e6
 
 rm -rf "$site"
 mkdir -p "$site"
+files=$work/files
+mkdir "$files"
 # Compressed by itself, as not every server does it
 puy build --target web --compress -o "$work/program" puyvim-web
-cp "$work"/program/{puy.js,puy-stub.wasm,puyvim-web.wasm,puyvim-web.puyc} "$site/"
-cp packages/web/site/* "$site/"
-cp "$work/xterm/lib/xterm.mjs" "$work/xterm/css/xterm.css" "$work/addon-fit/lib/addon-fit.mjs" "$site/"
+cp "$work"/program/{puy.js,puy-stub.wasm,puyvim-web.wasm,puyvim-web.puyc} "$files/"
+cp packages/web/site/*.{js,css} "$files/"
+cp packages/web/site/{icon.svg,icon.png,manifest.webmanifest} "$site/"
+cp "$work/xterm/lib/xterm.mjs" "$work/xterm/css/xterm.css" "$work/addon-fit/lib/addon-fit.mjs" "$files/"
+# A reload gets only index.html again, and the browser may take the rest from its cache for ten minutes. So each version has a folder of
+# its own, or the new page would run with old scripts
+build=$(python3 -c '
+import hashlib, pathlib, sys
+all = hashlib.sha256()
+for path in sorted(pathlib.Path(sys.argv[1]).iterdir()):
+    all.update(path.name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+print(all.hexdigest()[:12])' "$files")
+mv "$files" "$site/$build"
+sed "s/@BUILD@/$build/g" packages/web/site/index.html > "$site/index.html"
 {
   echo "puyvim"
   echo
