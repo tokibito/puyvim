@@ -205,6 +205,8 @@ type
     OnGoToDocument: reference to procedure(const Document: TDocument);
     // One command of normal mode, for Ctrl-O
     OnOneCommand: reference to procedure;
+    // What KeyMouse asks for, in normal and insert mode
+    OnMouse: reference to procedure;
     OnDocumentOpened: reference to procedure(const Document: TDocument);
     OnDocumentClosed: reference to procedure(const Document: TDocument);
     constructor Create(const AHost: IHost; const Frontend: IFrontend);

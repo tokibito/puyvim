@@ -92,7 +92,6 @@ type
     // `p` and Ctrl-P right after it: the text before or after in the history of yanks. False when it is not for them
     OnCyclePaste: reference to function(Older: Boolean): Boolean;
     OnTool: reference to procedure(Name: Char);
-    OnMouse: reference to procedure;
     constructor Create(
       const Session: TSession;
       const Files: TFiles;
@@ -2283,8 +2282,7 @@ begin
       if Assigned(OnTool) then
         OnTool(ReadKey);
     KeyMouse:
-      if Assigned(OnMouse) then
-        OnMouse();
+      FSession.OnMouse();
     #0: ;
     Escape, #3:
       if Session.Input.HasEnded then

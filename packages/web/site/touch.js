@@ -6,6 +6,9 @@
 // Something for Backspace to delete, which would not be told otherwise
 const Filler = "\u00a0".repeat(8);
 
+// Safari on iOS, and the other browsers there, which are all WebKit
+const isIOS = CSS.supports("-webkit-touch-callout", "none");
+
 const Keys = {
   Enter: "\r", Escape: "\x1b", Tab: "\t", Backspace: "\x7f", Delete: "\x1b[3~",
   ArrowUp: "\x1b[A", ArrowDown: "\x1b[B", ArrowRight: "\x1b[C", ArrowLeft: "\x1b[D",
@@ -17,6 +20,9 @@ export function watchTouch({ term, send, area, typing, composing }) {
   let seen = Filler;
   let isComposing = false;
   let takesText = false;
+  // How much of `seen` were commands, while a composition goes on
+  let spent = 0;
+  let enterTimer;
   term.parser.registerOscHandler(7770, (data) => {
     takesText = data === "text";
     return true;
@@ -52,6 +58,7 @@ export function watchTouch({ term, send, area, typing, composing }) {
     typing.value = Filler;
     typing.setSelectionRange(Filler.length, Filler.length);
     seen = Filler;
+    spent = 0;
   }
 
   function follow() {
@@ -62,7 +69,10 @@ export function watchTouch({ term, send, area, typing, composing }) {
     while (same < old.length && same < next.length && old[same] === next[same]) same++;
     const added = next.slice(same).join("");
     const gone = old.length - same;
-    if (gone > 0) send("\x7f".repeat(gone));
+    // Commands cannot be taken back when the keyboard turns them into other letters; without others, it was Backspace
+    const back = added === "" ? gone : old.length - Math.max(same, spent);
+    if (back > 0) send("\x7f".repeat(back));
+    spent = Math.min(spent, same);
     // Japanese and the like: only what has been chosen counts
     if (isComposing && /[^\x20-\x7e]/.test(added)) {
       seen = next.slice(0, same).join("");
@@ -74,21 +84,35 @@ export function watchTouch({ term, send, area, typing, composing }) {
     for (const char of added) send(char === "\n" ? "\r" : char);
     seen = now;
     // The Japanese keyboard of Gboard composes English letters, too, and the next Enter would only end that. A command is complete, so
-    // the change of the text area breaks it off
-    if (isComposing && added !== "" && !takesText) reset();
+    // the change of the text area breaks it off. The keyboard of iOS would not notice, and put the letters in once more
+    if (isComposing && added !== "" && !takesText) {
+      if (isIOS) spent = next.length;
+      else reset();
+    }
   }
 
-  typing.addEventListener("compositionstart", () => { isComposing = true; });
+  // Enter on iOS only ends the composition, and there is no other sign of it. After a command it has to count. What comes right behind
+  // it, such as a space, or the end of typing tells that it was something else
+  function awaitEnter() {
+    enterTimer = setTimeout(() => { if (document.activeElement === typing) send("\r"); }, 30);
+  }
+
+  typing.addEventListener("compositionstart", () => { clearTimeout(enterTimer); isComposing = true; });
   // Before the text area has it, or where no `input` comes until the end
   typing.addEventListener("compositionupdate", (event) => {
     if (/[^\x20-\x7e]/.test(event.data ?? "")) show(event.data);
   });
   typing.addEventListener("compositionend", () => {
+    const isSpent = spent > 0 && typing.value === seen && spent === [...seen].length;
     isComposing = false;
     follow();
     reset();
+    if (isSpent) awaitEnter();
   });
-  typing.addEventListener("input", () => {
+  typing.addEventListener("input", (event) => {
+    clearTimeout(enterTimer);
+    // Safari takes the composition away before it puts in what was chosen
+    if (isComposing && /^delete(ByComposition|CompositionText)$/.test(event.inputType)) return;
     follow();
     if (!isComposing) reset();
   });
@@ -103,6 +127,7 @@ export function watchTouch({ term, send, area, typing, composing }) {
       data = String.fromCharCode(event.key.charCodeAt(0) & 0x1f);
     }
     if (data === undefined) return;
+    clearTimeout(enterTimer);
     event.preventDefault();
     send(data);
     reset();

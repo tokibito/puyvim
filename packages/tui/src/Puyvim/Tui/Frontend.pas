@@ -21,6 +21,8 @@ type
     FIdleSince: Int64;
     FCheckedAt: Int64;
     FMouseIsOn: Boolean;
+    // Of the last KeyMouse. Not every mode asks for it, and it must not be left for the next one
+    FReport: TMouseReport;
     FSawBackground: Boolean;
     procedure StartReading;
     procedure FollowSize;
@@ -57,6 +59,7 @@ type
 implementation
 
 uses
+  Puyvim.Core.Config.Keys,
   Puyvim.Core.Config.Options,
   Puyvim.Core.Engine.Session,
   System.Math;
@@ -199,6 +202,8 @@ begin
     end;
   end;
   Key := FDecoder.Keys.Dequeue;
+  if Key = KeyMouse then
+    FReport := FDecoder.Mouse.Dequeue;
   FNeedsDrawing := True;
   FIdleSince := FHost.Ticks;
   Result := True;
@@ -213,16 +218,11 @@ end;
 
 function TFrontend.TakeMouse(out X, Y: Integer; out Action: Char): Boolean;
 begin
-  X := 0;
-  Y := 0;
-  Action := #0;
-  Result := FDecoder.Mouse.Count > 0;
-  if not Result then
-    Exit;
-  var Report := FDecoder.Mouse.Dequeue;
-  X := Report.X;
-  Y := Report.Y;
-  Action := Report.Action;
+  X := FReport.X;
+  Y := FReport.Y;
+  Action := FReport.Action;
+  Result := Action <> #0;
+  FReport := Default(TMouseReport);
 end;
 
 function TFrontend.WasInterrupted: Boolean;
