@@ -1,0 +1,51 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: [packages/core/**, packages/tui/**, packages/web/**, puy.toml, LICENSE, .github/workflows/pages.yml]
+  # By hand, such as after GitHub Pages was turned on
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A deployment that has started is finished
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Puy
+        # bash (not the default `bash -e`) also sets pipefail, so a failed download fails the step
+        shell: bash
+        env:
+          # Keep in step with `toolchain` in puy.toml
+          PUY_VERSION: 0.4.0
+        run: |
+          curl -fsSL "https://github.com/puy-lang/puy/releases/download/v${PUY_VERSION}/install.sh" | sh
+          echo "$HOME/.puy/bin" >> "$GITHUB_PATH"
+      - name: Build the page
+        run: packages/web/build.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

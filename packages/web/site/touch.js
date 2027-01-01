@@ -1,0 +1,131 @@
+// Touch: fingers as a mouse, and the keyboards of phones.
+//
+// Those keyboards tell no keys. They change a text, often a whole word at once, and may take letters back. xterm.js waits for the end
+// of the word, but in normal mode each letter is a command. So the changes of a text area are followed here.
+
+// Something for Backspace to delete, which would not be told otherwise
+const Filler = "\u00a0".repeat(8);
+
+const Keys = {
+  Enter: "\r", Escape: "\x1b", Tab: "\t", Backspace: "\x7f", Delete: "\x1b[3~",
+  ArrowUp: "\x1b[A", ArrowDown: "\x1b[B", ArrowRight: "\x1b[C", ArrowLeft: "\x1b[D",
+  Home: "\x1b[H", End: "\x1b[F", PageUp: "\x1b[5~", PageDown: "\x1b[6~", F4: "\x1bOS",
+};
+
+export function watchTouch({ term, send, area, typing }) {
+  let isOn = false;
+  let seen = Filler;
+  let isComposing = false;
+
+  function reset() {
+    typing.value = Filler;
+    typing.setSelectionRange(Filler.length, Filler.length);
+    seen = Filler;
+  }
+
+  function follow() {
+    const now = typing.value;
+    const old = [...seen];
+    const next = [...now];
+    let same = 0;
+    while (same < old.length && same < next.length && old[same] === next[same]) same++;
+    const added = next.slice(same).join("");
+    // Japanese and the like: only what has been chosen counts
+    if (isComposing && /[^\x20-\x7e]/.test(added)) return;
+    const gone = old.length - same;
+    if (gone > 0) send("\x7f".repeat(gone));
+    // One by one, as Ctrl counts for one key
+    for (const char of added) send(char === "\n" ? "\r" : char);
+    seen = now;
+  }
+
+  typing.addEventListener("compositionstart", () => { isComposing = true; });
+  typing.addEventListener("compositionend", () => {
+    isComposing = false;
+    follow();
+    reset();
+  });
+  typing.addEventListener("input", () => {
+    follow();
+    if (!isComposing) reset();
+  });
+  typing.addEventListener("paste", (event) => {
+    event.preventDefault();
+    term.paste(event.clipboardData.getData("text/plain"));
+  });
+  typing.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.keyCode === 229) return;
+    let data = Keys[event.key];
+    if (event.ctrlKey && !event.altKey && !event.metaKey && /^[@-_a-z ]$/.test(event.key)) {
+      data = String.fromCharCode(event.key.charCodeAt(0) & 0x1f);
+    }
+    if (data === undefined) return;
+    event.preventDefault();
+    send(data);
+    reset();
+  });
+
+  // xterm.js draws the cursor of the program only while it has the focus
+  const tell = (name) => term.textarea.dispatchEvent(new FocusEvent(name));
+  typing.addEventListener("focus", () => { document.body.classList.add("typing"); tell("focus"); });
+  typing.addEventListener("blur", () => { document.body.classList.remove("typing"); tell("blur"); });
+
+  // ---- Fingers ----
+
+  function cellOf(touch) {
+    const box = term.element.querySelector(".xterm-screen").getBoundingClientRect();
+    const cell = (at, size, count) => Math.min(count, Math.max(1, Math.floor((at / size) * count) + 1));
+    return [cell(touch.clientX - box.left, box.width, term.cols), cell(touch.clientY - box.top, box.height, term.rows)];
+  }
+
+  function report(button, touch, end = "M") {
+    // As `mouse` can be turned off in puyvim
+    if (term.modes.mouseTrackingMode !== "none") send(`\x1b[<${button};${cellOf(touch).join(";")}${end}`);
+  }
+
+  let first = null;
+  let lastY = 0;
+  let hasMoved = false;
+
+  area.addEventListener("touchstart", (event) => {
+    first = event.touches.length === 1 ? event.touches[0] : null;
+    lastY = first?.clientY ?? 0;
+    hasMoved = false;
+  }, { passive: true });
+  area.addEventListener("touchmove", (event) => {
+    if (!first) return;
+    const touch = event.touches[0];
+    // The wheel moves by three lines
+    const step = (term.element.querySelector(".xterm-screen").clientHeight / term.rows) * 3;
+    if (Math.hypot(touch.clientX - first.clientX, touch.clientY - first.clientY) > 10) hasMoved = true;
+    while (Math.abs(touch.clientY - lastY) >= step) {
+      const down = touch.clientY < lastY;
+      report(down ? 65 : 64, first);
+      lastY += down ? -step : step;
+    }
+  }, { passive: true });
+  area.addEventListener("touchend", (event) => {
+    // No made-up mouse events, which would take the focus away
+    event.preventDefault();
+    if (!first || hasMoved) return;
+    report(0, first);
+    report(0, first, "m");
+    first = null;
+    typing.focus({ preventScroll: true });
+  });
+
+  reset();
+  return {
+    get isOn() { return isOn; },
+    turn(on) {
+      isOn = on;
+      area.hidden = !on;
+      typing.hidden = !on;
+    },
+    focus() { typing.focus({ preventScroll: true }); },
+    toggle() {
+      if (document.activeElement === typing) typing.blur();
+      else typing.focus({ preventScroll: true });
+    },
+  };
+}

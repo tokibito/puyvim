@@ -193,3 +193,50 @@ end.
 ```
 
 迂回: Unicodeのデータから作った表で、自分で区切り、幅を数える(DECISIONS D-16、D-17)。正規表現の `\p{gcb=…}` を組み合わせて区切ることもできる。
+
+## F-13 不足・中: ブラウザーで動くプログラムに、端末がない
+
+`puy build --target web` のプログラムでは、`TConsole.IsTerminal` がいつもFalseで、`Size` と `WithRawMode` は例外になる。標準入力のパイプ
+(`stdin: { pipe: true }`)と `onStdout` はあるので、xterm.jsとは文字をやり取りできる。足りないのは、端末であることと大きさを伝える方法。
+
+```pascal
+program F13; // puy build --target web f13.pas
+uses Puy.Console, System.SysUtils;
+begin
+  WriteLn(TConsole.IsTerminal(TStandardStream.Input)); // FALSE
+  try
+    WriteLn(TConsole.Size.Columns);
+  except
+    on E: Exception do
+      WriteLn(E.Message); // none of the standard streams is a terminal with a size
+  end;
+  try
+    TConsole.WithRawMode(procedure begin end);
+  except
+    on E: Exception do
+      WriteLn(E.Message); // standard input is not a terminal
+  end;
+end.
+```
+
+迂回: 大きさは `TBrowser.Expose` の関数でページから受け取り、rawモードは使わない(DECISIONS D-18)。
+`start({ terminal: { columns, rows } })` と `run.terminal.resize(columns, rows)` があれば、端末のプログラムの多くがそのままブラウザーで動く。
+
+## F-14 不具合・低: `TFileSystem.Install` のあとも、作業フォルダが元のまま
+
+`TMemoryFileSystem.Create('/demo')` を使うと、相対パスのファイルは `/demo` にできるのに、`GetCurrentDir` と `TPath.GetFullPath` は元の
+ファイルシステムの作業フォルダを返す。相対パスを絶対パスに直してから開くと、別の場所を見てしまう。
+
+```pascal
+program F14;
+uses Puy.Testing, System.IOUtils, System.SysUtils;
+begin
+  TFileSystem.Install(TMemoryFileSystem.Create('/demo'));
+  TFile.WriteAllText('a.txt', 'x');
+  WriteLn(TFile.Exists('/demo/a.txt')); // TRUE
+  WriteLn(GetCurrentDir);               // 起動したフォルダ。/demoではない
+  WriteLn(TPath.GetFullPath('a.txt'));  // 起動したフォルダの下
+end.
+```
+
+迂回: `core` の `TMemoryHost` を使う。

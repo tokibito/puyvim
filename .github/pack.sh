@@ -9,7 +9,7 @@ for target in linux-x64 linux-arm64 macos-x64 macos-arm64 windows-x64 windows-ar
   folder=dist/release/$name
   mkdir "$folder"
   # Not with --compress: unpacking at each start takes longer than an editor may
-  puy build --target "$target"
+  puy build --target "$target" puyvim
   cp README.md LICENSE "$folder/"
   puy licenses --with-text --include-toolchain --target "$target" > "$folder/LICENSES.txt"
   case $target in
