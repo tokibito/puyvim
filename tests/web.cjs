@@ -309,6 +309,84 @@ const tests = {
     await sees(page, "/互換");
   },
 
+  // A click that nobody asks for must not be left for the next one
+  async phone_taps_in_every_mode(open) {
+    const page = await open({ ...devices["iPhone 13"], defaultBrowserType: undefined });
+    await sees(page, "Welcome");
+    const tap = async (row, column) => {
+      const screen = await page.locator(".xterm-screen").boundingBox();
+      const height = (await page.locator(".xterm-rows > div").first().boundingBox()).height;
+      const width = (await page.locator(".xterm-cursor").boundingBox()).width;
+      await page.touchscreen.tap(screen.x + (column + 0.5) * width, screen.y + (row + 0.5) * height);
+    };
+    const button = (text) => page.locator("#keys button", { hasText: text }).tap();
+    await tap(0, 2);
+    await page.keyboard.type("i");
+    await sees(page, "-- INSERT --");
+    await tap(2, 2);
+    await page.keyboard.type("1");
+    await sees(page, "A 1Vim-compatible");
+    await button("Esc");
+    await sees(page, "-- INSERT --", false);
+    await button(":");
+    await tap(4, 0);
+    await button("Esc");
+    await tap(0, 2);
+    await page.keyboard.type("i2");
+    await sees(page, "# 2Welcome");
+  },
+
+  // Chromium made to look like iOS, whose keyboard does not notice that the text area has changed and ends with what it has
+  async ios_enter_after_a_command(open) {
+    const page = await open(devices["Pixel 7"], () => {
+      const supports = CSS.supports.bind(CSS);
+      CSS.supports = (...args) => args[0] === "-webkit-touch-callout" || supports(...args);
+    });
+    await sees(page, "Welcome");
+    await page.locator("#touch").tap({ position: { x: 20, y: 12 } });
+    const cdp = await page.context().newCDPSession(page);
+    const compose = (text) => cdp.send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length });
+    // As Safari: the composition is deleted, and then comes what was chosen
+    const finish = (text) => page.evaluate((chosen) => {
+      const typing = document.getElementById("typing");
+      const change = (value, inputType) => {
+        typing.value = value;
+        // Chromium does not take the names that only Safari has
+        typing.dispatchEvent(Object.defineProperty(new InputEvent("input"), "inputType", { value: inputType }));
+      };
+      const before = typing.value.replace(/[^\u00a0]+$/, "");
+      change(before, "deleteByComposition");
+      change(before + chosen, "insertFromComposition");
+      typing.dispatchEvent(new CompositionEvent("compositionend", { data: chosen }));
+    }, text);
+    await compose("A");
+    await sees(page, "-- INSERT --");
+    await finish("A");
+    await sees(page, "puyvim\n\n\nA Vim");
+    await page.keyboard.type("new");
+    await sees(page, "puyvim\nnew\n");
+    await page.locator("#keys button", { hasText: "Esc" }).tap();
+    await sees(page, "-- INSERT --", false);
+    // The letters behind the command belong to the same composition. Enter only ends that, as everywhere on iOS
+    await compose("A");
+    await sees(page, "-- INSERT --");
+    await compose("Ab");
+    await compose("Abc");
+    await sees(page, "newbc");
+    await finish("Abc");
+    await page.waitForTimeout(200);
+    await sees(page, "puyvim\nnewbc\n\nA Vim");
+    // A space ends it, too
+    await page.locator("#keys button", { hasText: "Esc" }).tap();
+    await sees(page, "-- INSERT --", false);
+    await compose("A");
+    await sees(page, "-- INSERT --");
+    await finish("A");
+    await cdp.send("Input.insertText", { text: " " });
+    await page.keyboard.type("d");
+    await sees(page, "newbc d\n\nA Vim");
+  },
+
   // Some keyboards tell the text area nothing until the end
   async phone_composes_without_input(open) {
     const page = await open(devices["Pixel 7"]);
@@ -360,10 +438,11 @@ const tests = {
   const run = async ([name, test]) => {
     const contexts = [];
     const problems = [];
-    const open = async (options = {}) => {
+    const open = async (options = {}, prepare = undefined) => {
       const context = await browser.newContext(options);
       contexts.push(context);
       const page = await context.newPage();
+      if (prepare) await page.addInitScript(prepare);
       page.on("pageerror", (error) => problems.push(error.message));
       page.on("response", (response) => { if (response.status() >= 400) problems.push(response.url()); });
       await page.goto(`http://127.0.0.1:${server.address().port}/puyvim/`);

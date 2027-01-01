@@ -53,6 +53,7 @@ type
     function CollectWords(const Base: string; Forward: Boolean): TArray<string>;
     procedure OneCommand;
     procedure RestartAt;
+    procedure UseMouse;
   public
     constructor Create(const Session: TSession);
     // The cursor is where the text goes
@@ -766,6 +767,25 @@ begin
   FSession.Window.Cursor.Col := Col + Length(New);
 end;
 
+procedure TInsertMode.UseMouse;
+begin
+  var Window := FSession.Window;
+  var Before := Window.Cursor;
+  var Document := FSession.Document;
+  FSession.OnMouse();
+  FSession.FixCursor;
+  if (FSession.Window = Window) and Before.IsSame(Window.Cursor) then
+    Exit;
+  // The click may have gone to another window, but what was typed belongs to this one
+  var Line := Document.LineAt(Before.Line);
+  if (FIndentedLine = Before.Line) and (Line <> '') and (Line.Trim([' ', #9]) = '') then
+    Document.SetLine(Before.Line, '');
+  FIndentedLine := 0;
+  Document.CloseStep;
+  FSession.FixCursor;
+  RestartAt;
+end;
+
 // Ctrl-O
 procedure TInsertMode.OneCommand;
 begin
@@ -882,7 +902,9 @@ begin
       // `Ctrl-G u` begins a new step for undo
       if FSession.Input.Next(TMapMode.None) = 'u' then
         FSession.Document.CloseStep;
-    KeyMouse, KeyF1..KeyF12, #24, #29: ;
+    KeyMouse:
+      UseMouse;
+    KeyF1..KeyF12, #24, #29: ;
   else
     TypeChar(Key);
   end;

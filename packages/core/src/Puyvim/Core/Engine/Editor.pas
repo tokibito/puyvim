@@ -187,7 +187,7 @@ begin
     OpenTool(Name);
   end;
   FSession.Interrupter := Frontend;
-  FNormal.OnMouse := procedure
+  FSession.OnMouse := procedure
   begin
     UseMouse;
   end;
@@ -724,7 +724,8 @@ begin
     KeepCursorInside(Hit, FSession.Widths);
     Exit;
   end;
-  if Action = 'r' then
+  // Nothing is selected in insert mode
+  if (Action = 'r') or ((Action = 'm') and (FSession.Mode in [TMode.Insert, TMode.Replace])) then
     Exit;
   if Action = 'p' then
   begin
@@ -734,7 +735,7 @@ begin
   else if Hit <> FSession.Window then
     Exit;
   var Line := Hit.Top;
-  var Row := Hit.Y;
+  var Row := Hit.Y - Hit.Skip;
   while (Line < Hit.Document.LineCount) and (Row + RowsOf(Hit, FSession.Widths, Line) <= Y) do
   begin
     Inc(Row, RowsOf(Hit, FSession.Widths, Line));
