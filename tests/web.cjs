@@ -32,6 +32,16 @@ async function sees(page, text, wanted = true) {
   }
 }
 
+// Not with waitForFunction, which takes the promise of readText for a yes
+async function holds(page, text) {
+  const end = Date.now() + 5000;
+  let found;
+  while ((found = await page.evaluate(() => navigator.clipboard.readText())) !== text) {
+    if (Date.now() > end) throw new Error(`the clipboard has ${JSON.stringify(found)} and not ${JSON.stringify(text)}`);
+    await page.waitForTimeout(30);
+  }
+}
+
 async function shoot(page, name) {
   if (shots) await page.screenshot({ path: path.join(shots, `${name}.png`) });
 }
@@ -85,20 +95,73 @@ const tests = {
 
   async clipboard(open) {
     const page = await open({ permissions: ["clipboard-read", "clipboard-write"] });
+    // As another program does it, in another window
+    const change = (text) => page.evaluate(async (content) => {
+      await navigator.clipboard.writeText(content);
+      dispatchEvent(new Event("blur"));
+    }, text);
     await sees(page, "Welcome");
-    await page.keyboard.type('"+yy');
-    await page.waitForFunction(async () => (await navigator.clipboard.readText()) === "# Welcome to puyvim\n");
-    await page.evaluate(() => navigator.clipboard.writeText("外からのtext\n"));
-    await page.keyboard.type('"+P');
+    await change("before");
+    await page.keyboard.type("yy");
+    await holds(page, "# Welcome to puyvim\n");
+    await change("外からのtext\n");
+    await page.keyboard.type("P");
     await sees(page, "外からのtext");
+    await page.keyboard.type('j"+yy');
+    await holds(page, "# Welcome to puyvim\n");
+    await change("again\n");
+    await page.keyboard.type('"+P');
+    await sees(page, "again");
+    await page.keyboard.type(":set clipboard=\ryy");
+    await page.waitForTimeout(400);
+    await holds(page, "again\n");
+  },
+
+  async clipboard_buttons(open) {
+    const page = await open({ permissions: ["clipboard-read", "clipboard-write"] });
+    await sees(page, "Welcome");
+    await page.evaluate(() => navigator.clipboard.writeText("before"));
+    await page.locator("#show-keys").click();
+    await page.locator("#copy").click();
+    await holds(page, "# Welcome to puyvim\n");
+    await page.keyboard.type("wve");
+    await sees(page, "-- VISUAL --");
+    await page.locator("#copy").click();
+    await holds(page, "Welcome");
+    await page.keyboard.press("Escape");
+    await page.keyboard.type("O");
+    await page.locator("#paste").click();
+    await sees(page, "Welcome\n# Welcome");
+    await page.keyboard.type("!");
+    await sees(page, "Welcome!");
   },
 
   async clipboard_refused(open) {
     const page = await open({ permissions: [] });
     await sees(page, "Welcome");
-    await page.evaluate(() => { navigator.clipboard.readText = () => Promise.reject(new Error("no")); });
-    await page.keyboard.type('yy"+pOstill works');
+    await page.evaluate(() => {
+      window.reads = 0;
+      window.written = [];
+      navigator.clipboard.readText = () => { window.reads++; return Promise.reject(new Error("no")); };
+      // As a browser that takes a text only while a key is pressed
+      navigator.clipboard.writeText = (text) => {
+        if (window.event?.type !== "keydown") return Promise.reject(new Error("no"));
+        window.written.push(text);
+        return Promise.resolve();
+      };
+    });
+    await page.keyboard.type("yy");
+    await page.waitForTimeout(400);
+    check((await page.evaluate(() => window.written.length)) === 0, "written without a key");
+    await page.keyboard.type("j");
+    check((await page.evaluate(() => window.written[0])) === "# Welcome to puyvim\n", "not written with the next key");
+    await page.keyboard.type("p");
+    check((await page.evaluate(() => window.reads)) === 0, "reads its own text");
+    await page.evaluate(() => dispatchEvent(new Event("blur")));
+    await page.keyboard.type("ppOstill works");
     await sees(page, "still works");
+    check((await page.evaluate(() => window.reads)) === 1, "asks again and again");
+    check((await screen(page)).split("# Welcome to puyvim").length === 5, "p does not put the last text");
   },
 
   async sticky_ctrl(open) {
@@ -198,7 +261,7 @@ const tests = {
 (async () => {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const browser = await chromium.launch();
-  const results = await Promise.all(Object.entries(tests).map(async ([name, test]) => {
+  const run = async ([name, test]) => {
     const contexts = [];
     const problems = [];
     const open = async (options = {}) => {
@@ -221,7 +284,11 @@ const tests = {
     } finally {
       for (const context of contexts) await context.close();
     }
-  }));
+  };
+  // All pages share the clipboard, and others copy to it, too
+  const entries = Object.entries(tests);
+  const results = await Promise.all(entries.filter(([name]) => !name.startsWith("clipboard")).map(run));
+  for (const entry of entries.filter(([name]) => name.startsWith("clipboard"))) results.push(await run(entry));
   await browser.close();
   server.close();
   process.exitCode = results.every(Boolean) ? 0 : 1;

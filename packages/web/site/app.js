@@ -91,24 +91,83 @@ addEventListener("beforeunload", (event) => {
 
 // ---- The clipboard ----
 
+// What is in the clipboard, as far as the page knows. Browsers ask the user before they tell it, so it is only read again when
+// another window may have changed it
+let known = null;
+let isRefused = false;
+// What the browser did not take: some allow it only while a key or a button is pressed
+let unwritten = null;
+
+function forget() {
+  known = null;
+  isRefused = false;
+  unwritten = null;
+}
+addEventListener("blur", forget);
+document.addEventListener("visibilitychange", forget);
+for (const name of ["copy", "cut"]) document.addEventListener(name, forget);
+
+async function readClipboard() {
+  if (known !== null) return known;
+  if (isRefused) return "";
+  try {
+    known = await navigator.clipboard.readText();
+    return known;
+  } catch {
+    isRefused = true;
+    toast("The browser does not show puyvim the clipboard. Use Paste in the key bar");
+    return "";
+  }
+}
+
+async function writeClipboard(text) {
+  known = text;
+  unwritten = null;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // Unless there is a newer one
+    if (known === text) unwritten = text;
+  }
+}
+
+for (const name of ["keydown", "pointerup"]) {
+  addEventListener(name, () => {
+    if (unwritten === null) return;
+    const text = unwritten;
+    unwritten = null;
+    navigator.clipboard?.writeText(text).catch(() => toast("The browser does not let puyvim write to the clipboard"));
+  }, { capture: true });
+}
+
 term.parser.registerOscHandler(52, (data) => {
   const content = data.slice(data.indexOf(";") + 1);
   if (content === "?") {
-    const reading = navigator.clipboard?.readText?.() ?? Promise.reject();
-    reading
-      .catch(() => { toast("The browser does not let puyvim read the clipboard"); return ""; })
-      .then((text) => run.call("clipboard", text))
-      .catch(ignore);
+    readClipboard().then((text) => run.call("clipboard", text)).catch(ignore);
   } else {
-    const text = new TextDecoder().decode(Uint8Array.from(atob(content), (c) => c.charCodeAt(0)));
-    const writing = navigator.clipboard?.writeText?.(text) ?? Promise.reject();
-    writing.then(
-      () => toast("Copied to the clipboard"),
-      () => toast("The browser does not let puyvim write to the clipboard"),
-    );
+    writeClipboard(new TextDecoder().decode(Uint8Array.from(atob(content), (c) => c.charCodeAt(0))));
   }
   return true;
 });
+
+// Safari wants the call at once, before the text is there
+async function copy() {
+  const text = run.call("copy");
+  text.catch(ignore);
+  try {
+    if (typeof ClipboardItem === "function") {
+      const blob = text.then((content) => new Blob([content], { type: "text/plain" }));
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+    } else {
+      await navigator.clipboard.writeText(await text);
+    }
+    known = await text;
+    unwritten = null;
+    toast("Copied");
+  } catch {
+    toast("The browser does not let puyvim write to the clipboard");
+  }
+}
 
 // ---- The buttons ----
 
@@ -157,9 +216,10 @@ $("paste").addEventListener("click", async () => {
   try {
     term.paste(await navigator.clipboard.readText());
   } catch {
-    toast("The browser does not let puyvim read the clipboard");
+    toast("The browser does not show puyvim the clipboard");
   }
 });
+$("copy").addEventListener("click", copy);
 
 $("keyboard").addEventListener("click", () => (touch.isOn ? touch.toggle() : term.focus()));
 $("show-keys").addEventListener("click", () => {

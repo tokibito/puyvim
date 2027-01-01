@@ -83,7 +83,7 @@ type
 
 const
   // The section, the name there and the option
-  Table: array[0..57] of string = (
+  Table: array[0..58] of string = (
     'editor.tab_width=tabstop',
     'editor.indent_width=shiftwidth',
     'editor.soft_tab_width=softtabstop',
@@ -103,6 +103,7 @@ const
     'editor.match_pairs=matchpairs',
     'editor.history=history',
     'editor.confirm=confirm',
+    'editor.clipboard=clipboard',
     'display.syntax=syntax',
     'display.background=background',
     'display.cursor_line=cursorline',

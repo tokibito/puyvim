@@ -300,6 +300,14 @@ begin
   Input.Frontend := Frontend;
   Options := TOptions.Create;
   Registers := TRegisters.Create;
+  Input.HasWork := function: Boolean
+  begin
+    Result := Registers.HasPending;
+  end;
+  Input.OnPause := procedure
+  begin
+    Registers.Flush;
+  end;
   FWidths := TCharWidths.Create;
   Documents := TList<TDocument>.Create;
   Tabs := TList<TTabPage>.Create;

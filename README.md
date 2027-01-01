@@ -57,6 +57,7 @@ Keys and Ex commands are those of Vim. What works is listed in [REQUIREMENTS.md]
   end are kept. `:e ++enc=cp932` reads the file again in another encoding.
 - **After a crash**, puyvim offers to recover the text when you open the file again.
 - **Clipboard:** `"+` and `"*` need `wl-copy`, `xclip` or `xsel` on Linux. Without them they are common registers.
+  With `clipboard = "unnamedplus"` in `[editor]`, or `:set clipboard=unnamedplus`, `y`, `d`, `c`, `x` and `p` use it without `"+`.
 
 ## Settings
 
@@ -100,7 +101,7 @@ max_entries = 100
 
 | Section | Items (each is the option of Vim with the similar name) |
 | --- | --- |
-| `editor` | `tab_width`, `indent_width`, `soft_tab_width`, `expand_tab`, `auto_indent`, `smart_indent`, `backspace`, `text_width`, `shift_round`, `smart_tab`, `join_spaces`, `start_of_line`, `tilde_operator`, `number_formats`, `format_options`, `which_wrap`, `match_pairs`, `history`, `confirm` |
+| `editor` | `tab_width`, `indent_width`, `soft_tab_width`, `expand_tab`, `auto_indent`, `smart_indent`, `backspace`, `text_width`, `shift_round`, `smart_tab`, `join_spaces`, `start_of_line`, `tilde_operator`, `number_formats`, `format_options`, `which_wrap`, `match_pairs`, `history`, `confirm`, `clipboard` |
 | `display` | `syntax`, `colorscheme`, `background`, `cursor_line`, `ambiguous_width`, `line_numbers`, `relative_line_numbers`, `number_width`, `wrap`, `show_invisibles`, `scroll_margin`, `side_scroll_margin`, `side_scroll`, `ruler`, `show_command`, `show_mode`, `status_line`, `tab_line`, `command_height`, `max_syntax_column`, `report`, `split_below`, `split_right` |
 | `search` | `ignore_case`, `smart_case`, `incremental`, `highlight`, `wrap`, `replace_all` |
 | `file` | `encoding`, `detect_encodings`, `line_endings`, `backup`, `persistent_undo`, `swap`, `swap_dir`, `auto_reload`, `hidden` |

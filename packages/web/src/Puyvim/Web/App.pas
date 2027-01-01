@@ -12,6 +12,7 @@ uses
   Puy.Browser,
   Puy.Runtime,
   Puy.Tasks,
+  Puyvim.Core.Engine.Areas,
   Puyvim.Core.Engine.Editor,
   Puyvim.Core.Engine.Host,
   Puyvim.Web.Page,
@@ -37,6 +38,15 @@ begin
         Frontend.Send(Text);
       end
     );
+    Page.OnCopy := function: string
+    begin
+      // What is selected, or the line of the cursor
+      var Session := Editor.Session;
+      var Area := AreaOfLines(Session.Window.Cursor.Line, Session.Window.Cursor.Line);
+      if Session.Visual.IsActive then
+        Area := AreaOfVisual(Session);
+      Result := TextOf(Session, Area).AsText;
+    end;
     Editor.LoadSettings('');
     Editor.Session.ScreenWidth := Max(10, Page.Size.Columns);
     Editor.Session.ScreenHeight := Max(4, Page.Size.Rows);
@@ -51,6 +61,7 @@ begin
     );
     Editor.Finish;
   finally
+    Page.OnCopy := nil;
     Frontend.Editor := nil;
     Editor.Free;
   end;

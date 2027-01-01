@@ -20,7 +20,9 @@ type
     FAnswer: string;
   public
     Size: TConsoleSize;
-    // Lets the page call `resize` and `clipboard`
+    // What the button Copy takes
+    OnCopy: TFunc<string>;
+    // Lets the page call `resize`, `clipboard` and `copy`
     constructor Create;
   end;
 
@@ -91,6 +93,16 @@ begin
       FAnswer := (Args[0] as TJSONString).Value;
       FHasAnswered := True;
       Result := nil;
+    end
+  );
+  TBrowser.Expose(
+    'copy',
+    function(const Args: TJSONArray): TJSONValue
+    begin
+      var Text := '';
+      if Assigned(OnCopy) then
+        Text := OnCopy();
+      Result := TJSONString.Create(Text);
     end
   );
 end;
