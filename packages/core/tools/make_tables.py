@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Writes the tables that Puyvim.Core.Chars needs, from the Unicode and codec data of Python.
+"""Writes the tables that Puyvim.Core.Chars needs, from the Unicode and codec data of Python and one file of unicode.org.
 
 Run it in packages/core, then `puy fmt`.
 """
 import unicodedata as u
+import urllib.request
 
 
 def ranges(test):
@@ -35,6 +36,20 @@ def ambiguous(code):
     return u.east_asian_width(chr(code)) == "A" and not combining(code) and category not in ("Co", "Cn", "Cf") and code >= 0xA1
 
 
+def read_emoji_styles():
+    url = f"https://www.unicode.org/Public/{u.unidata_version}/ucd/emoji/emoji-variation-sequences.txt"
+    with urllib.request.urlopen(url) as answer:
+        lines = answer.read().decode("utf-8").splitlines()
+    return {int(line.split()[0], 16) for line in lines if " FE0F " in line.split("#")[0]}
+
+
+emoji_styles = read_emoji_styles()
+
+
+def emoji_style(code):
+    return code in emoji_styles and not wide(code)
+
+
 def constant(name, values):
     flat = [f"${v:X}" for pair in values for v in pair]
     lines = [", ".join(flat[i:i + 12]) for i in range(0, len(flat), 12)]
@@ -48,6 +63,7 @@ with open("src/Puyvim/Core/Chars/WidthTables.pas", "w") as f:
     f.write(constant("CombiningRanges", ranges(combining)))
     f.write(constant("WideRanges", ranges(wide)))
     f.write(constant("AmbiguousRanges", ranges(ambiguous)))
+    f.write(constant("EmojiStyleRanges", ranges(emoji_style)))
     f.write("\nimplementation\n\nend.\n")
 
 

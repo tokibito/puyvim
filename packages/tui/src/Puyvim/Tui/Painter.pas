@@ -151,6 +151,10 @@ begin
           Text.Append(Style);
           FStyle := Style;
         end;
+        // Some terminals draw these in one cell, and would leave in the other what was there before
+        if IsEmojiStyle(Frame.Cells[Index].Text, 0) and (X + 1 < Frame.Width) and
+            (Frame.Cells[Index + 1].Text = '') then
+          Text.Append(Format('  '#27'[%d;%dH', [Y + 1, X + 1]));
         Text.Append(Frame.Cells[Index].Text);
         // The terminal can be of another opinion about how wide a character is
         if (Length(Frame.Cells[Index].Text) = 1) and (Ord(Frame.Cells[Index].Text[1]) < 127) then

@@ -25,6 +25,23 @@ begin
 end;
 
 [Test]
+procedure WidensCharactersInEmojiStyle;
+begin
+  var Widths := TCharWidths.Create;
+  var Face := #$2639#$FE0F;
+  Assert(Widths.TextWidth(#$2639) = 1);
+  Assert(Widths.TextWidth(Face + 'x') = 3);
+  Assert(Widths.CellOf(Face + 'x', 2, 8) = 2);
+  Assert(Widths.ColOfCell(Face + 'x', 1, 8) = 0);
+  Assert(Widths.ColOfCell(Face + 'x', 2, 8) = 2);
+  // A keycap, one outside of the BMP, one that is wide anyway, and a letter that has no picture
+  Assert(Widths.TextWidth('1'#$FE0F#$20E3) = 2);
+  Assert(Widths.TextWidth('🌡'#$FE0F) = 2);
+  Assert(Widths.TextWidth('⌚'#$FE0F) = 2);
+  Assert(Widths.TextWidth('a'#$FE0F) = 1);
+end;
+
+[Test]
 procedure StepsOverWholeCharacters;
 begin
   var S := 'a😀e'#$0301'z';

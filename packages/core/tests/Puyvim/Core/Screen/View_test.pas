@@ -42,6 +42,26 @@ begin
 end;
 
 [Test]
+procedure GivesTwoCellsToEmojiStyle;
+begin
+  var Face := #$2639#$FE0F;
+  var Bench := NewBench(60, 5, Face + 'x'#10);
+  try
+    Bench.Feed('l');
+    var Frame := Bench.Editor.View.Compose;
+    Assert(Frame.Cells[0].Text = Face);
+    Assert(Frame.Cells[1].Text = '');
+    Assert(Frame.Cells[2].Text = 'x');
+    Assert(Frame.CursorX = 2);
+    Frame.Put(5, 1, Face + 'x', TRole.Plain, Bench.Editor.Session.Widths, 60);
+    Assert(Frame.Cells[60 + 5].Text = Face);
+    Assert(Frame.Cells[60 + 7].Text = 'x');
+  finally
+    Bench.Free;
+  end;
+end;
+
+[Test]
 procedure WrapsAndScrollsLongLines;
 begin
   var Bench := NewBench(20, 6, StringOfChar('a', 19) + '漢bc'#10'next'#10);
