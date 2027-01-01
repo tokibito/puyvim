@@ -16,17 +16,21 @@ On Linux and macOS (x86_64 or arm64), this puts `puyvim` and its short name `pim
 curl -fsSL https://raw.githubusercontent.com/tokibito/puyvim/main/install.sh | sh
 ```
 
-On Windows (x64 or Arm64), in PowerShell, they go to `%LOCALAPPDATA%\Programs\puyvim`:
+On Windows (x64 or Arm64), in PowerShell, they go to `%USERPROFILE%\.local\bin`:
 
 ```
 irm https://raw.githubusercontent.com/tokibito/puyvim/main/install.ps1 | iex
 ```
 
-- [install.sh](install.sh) and [install.ps1](install.ps1) check the hash of the download and change no settings. When the folder is not
-  in `PATH`, they tell you so. Run them again to update.
+- [install.sh](install.sh) and [install.ps1](install.ps1) check the hash of the download. When the folder is not in `PATH`, they ask
+  whether to add it, on Linux and macOS in the profile of your shell, such as `~/.bashrc` or `~/.zshrc`. Run them again to update.
 - When there is another program named `pim`, they leave it alone and tell you. `puyvim` does the same.
-- `PUYVIM_VERSION` (such as `0.1.0`) and `PUYVIM_INSTALL_DIR` choose another version or folder, and `PUYVIM_SILENT=1` shows only
-  errors: `curl ... | PUYVIM_VERSION=0.1.0 sh`.
+- `PUYVIM_VERSION` (such as `0.1.0`) and `PUYVIM_INSTALL_DIR` choose another version or folder:
+  `curl ... | PUYVIM_VERSION=0.1.0 sh`.
+- For scripts and CI, `PUYVIM_SILENT=1` asks nothing, shows only errors, and adds the folder to `PATH`. With `PUYVIM_ADD_TO_PATH=0` it
+  leaves `PATH` alone.
+- Earlier versions of the script for Windows used `%LOCALAPPDATA%\Programs\puyvim`. If you have that folder, delete it after the update, as
+  the old program in it may run instead of the new one.
 
 ## Usage
 

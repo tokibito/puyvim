@@ -83,3 +83,12 @@ rawモードは `TConsole.WithRawMode` を呼んでいる間だけ続く。`:!` 
 
 `~/.local/bin` と `%LOCALAPPDATA%\Programs\puyvim` に置く。管理者の権限が要らない。`PATH` は変えず、入っていなければ知らせる。
 `pim` は、同じ場所にも `PATH` の中にも別の `pim` がないときだけ作る。
+
+## D-15 インストールの仕組みをpuyvisorなどとそろえる
+
+D-14のうち、Windowsの置き場所と `PATH` の扱いを変える。puyvisor、puybox、puyrigと同じ使い方にするため。
+
+- Windowsでも `%USERPROFILE%\.local\bin` に置く。1回 `PATH` に足せば、ほかの道具にも効く
+- `PATH` になければ、足すかを尋ねる。`PUYVIM_SILENT=1` は何も尋ねず、エラーだけを出し、`PATH` に足す。`PUYVIM_ADD_TO_PATH` は、尋ねる
+  代わりに `1` か `0` で答える。どちらもなく、尋ねられない場所(CIなど)では `PATH` を変えない
+- 前の置き場所に残った `puyvim.exe` は消さず、知らせるだけにする。利用者が場所を登録しているかもしれないため
