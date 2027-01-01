@@ -16,6 +16,11 @@ export function watchTouch({ term, send, area, typing, composing }) {
   let isOn = false;
   let seen = Filler;
   let isComposing = false;
+  let takesText = false;
+  term.parser.registerOscHandler(7770, (data) => {
+    takesText = data === "text";
+    return true;
+  });
 
   // The program hears of Japanese only when it is chosen, so until then the page shows it
   function show(text) {
@@ -42,6 +47,8 @@ export function watchTouch({ term, send, area, typing, composing }) {
   term.onRender(place);
 
   function reset() {
+    // The change of the value ends a composition without a `compositionend`
+    isComposing = false;
     typing.value = Filler;
     typing.setSelectionRange(Filler.length, Filler.length);
     seen = Filler;
@@ -66,6 +73,9 @@ export function watchTouch({ term, send, area, typing, composing }) {
     // One by one, as Ctrl counts for one key
     for (const char of added) send(char === "\n" ? "\r" : char);
     seen = now;
+    // The Japanese keyboard of Gboard composes English letters, too, and the next Enter would only end that. A command is complete, so
+    // the change of the text area breaks it off
+    if (isComposing && added !== "" && !takesText) reset();
   }
 
   typing.addEventListener("compositionstart", () => { isComposing = true; });

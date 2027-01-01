@@ -29,7 +29,9 @@ type
   TWebFrontend = class(TFrontend)
   private
     FPage: TPage;
+    FToldInput: string;
   protected
+    procedure Draw; override;
     function ScreenSize: TConsoleSize; override;
   public
     constructor Create(const Host: IHost; const Page: TPage);
@@ -119,6 +121,20 @@ end;
 function TWebFrontend.ScreenSize: TConsoleSize;
 begin
   Result := FPage.Size;
+end;
+
+// The page has to know whether a letter is a command or may become Japanese
+procedure TWebFrontend.Draw;
+begin
+  inherited Draw;
+  var Input := 'commands';
+  if Editor.Session.Mode in [TMode.Insert, TMode.Replace, TMode.CommandLine] then
+    Input := 'text';
+  if Input = FToldInput then
+    Exit;
+  FToldInput := Input;
+  // A number that xterm does not use
+  Send(#27']7770;' + Input + #7);
 end;
 
 procedure TWebFrontend.Run(const Start: TProc);
