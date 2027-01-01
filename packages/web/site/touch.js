@@ -69,6 +69,10 @@ export function watchTouch({ term, send, area, typing, composing }) {
   }
 
   typing.addEventListener("compositionstart", () => { isComposing = true; });
+  // Before the text area has it, or where no `input` comes until the end
+  typing.addEventListener("compositionupdate", (event) => {
+    if (/[^\x20-\x7e]/.test(event.data ?? "")) show(event.data);
+  });
   typing.addEventListener("compositionend", () => {
     isComposing = false;
     follow();

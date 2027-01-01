@@ -12,8 +12,8 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="xterm.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="@BUILD@/xterm.css">
+<link rel="stylesheet" href="@BUILD@/style.css">
 </head>
 <body>
 <div id="app">
@@ -96,10 +96,10 @@
       <li>On a phone, tap to move the cursor and swipe to scroll. <b>Ctrl</b> in the key bar counts for the next key.</li>
       <li>The browser may keep <kbd>Ctrl-W</kbd>, <kbd>Ctrl-N</kbd> and <kbd>Ctrl-T</kbd> for itself. Use the key bar, or the full screen where there is a button for it.</li>
     </ul>
-    <p><a href="https://github.com/tokibito/puyvim" target="_blank" rel="noopener">puyvim on GitHub</a> · <a href="LICENSES.txt" target="_blank">Licenses</a></p>
+    <p><a href="https://github.com/tokibito/puyvim" target="_blank" rel="noopener">puyvim on GitHub</a> · <a href="LICENSES.txt" target="_blank">Licenses</a> · Build @BUILD@</p>
     <button class="main">Close</button>
   </form>
 </dialog>
-<script type="module" src="app.js"></script>
+<script type="module" src="@BUILD@/app.js"></script>
 </body>
 </html>

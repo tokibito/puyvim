@@ -15,7 +15,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/ja
 const server = http.createServer(async (request, response) => {
   const name = new URL(request.url, "http://x").pathname.replace(/^\/puyvim\//, "") || "index.html";
   try {
-    const body = await readFile(path.join(root, path.basename(name)));
+    const body = await readFile(path.join(root, path.normalize(name)));
     response.writeHead(200, { "content-type": types[path.extname(name)] ?? "application/octet-stream" }).end(body);
   } catch {
     response.writeHead(404).end();
@@ -259,6 +259,37 @@ const tests = {
     await page.keyboard.type("d");
     await page.keyboard.press("Enter");
     await sees(page, "A Vim-compatible editor", false);
+  },
+
+  // Some keyboards tell the text area nothing until the end
+  async phone_composes_without_input(open) {
+    const page = await open(devices["Pixel 7"]);
+    await sees(page, "Welcome");
+    await page.locator("#touch").tap({ position: { x: 20, y: 12 } });
+    await page.keyboard.type("O");
+    await sees(page, "-- INSERT --");
+    const tell = (type, data) => page.evaluate(([name, text]) => {
+      const typing = document.getElementById("typing");
+      if (name === "compositionend") typing.value += text;
+      typing.dispatchEvent(new CompositionEvent(name, { data: text }));
+    }, [type, data]);
+    await tell("compositionstart", "");
+    await tell("compositionupdate", "にほん");
+    check((await page.locator("#composing").innerText()) === "にほん", "what is composed is not shown");
+    await tell("compositionend", "日本");
+    await sees(page, "日本");
+    check(await page.locator("#composing").isHidden(), "still shown after it was chosen");
+  },
+
+  // A reload asks only for index.html again, so the rest needs new names
+  async versions_do_not_mix(open) {
+    const page = await open();
+    await sees(page, "Welcome");
+    const names = await page.evaluate(() => performance.getEntriesByType("resource").map((entry) => new URL(entry.name).pathname));
+    check(names.some((name) => name.endsWith("/touch.js")), "no scripts");
+    for (const name of names.filter((each) => /\.(js|mjs|css|wasm|puyc)$/.test(each))) {
+      check(/^\/puyvim\/[0-9a-f]{12}\//.test(name), `${name} has the same name in each version`);
+    }
   },
 
   async small_screens(open) {
