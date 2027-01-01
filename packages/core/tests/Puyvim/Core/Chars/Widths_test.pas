@@ -55,6 +55,31 @@ begin
 end;
 
 [Test]
+procedure KeepsSkinTonesAndFlagsTogether;
+begin
+  var Widths := TCharWidths.Create;
+  // A hand with a skin tone, two flags, and a hand that is narrow without its skin tone
+  var S := 'a👍🏽🇯🇵🇺🇸☝🏽z';
+  var Starts: TArray<Integer> := [0, 1, 5, 9, 13, 16];
+  for var I := 0 to 4 do
+  begin
+    Assert(NextCol(S, Starts[I]) = Starts[I + 1]);
+    Assert(PrevCol(S, Starts[I + 1]) = Starts[I]);
+    for var Col := Starts[I] to Starts[I + 1] - 1 do
+      Assert(CharStart(S, Col) = Starts[I]);
+  end;
+  Assert(Widths.TextWidth(S) = 10);
+  // A skin tone without a person, half a flag, and what is combined with a pair
+  Assert(NextCol('a🏽', 0) = 1);
+  Assert(CharStart('a🏽', 2) = 1);
+  Assert(NextCol('🇯🇵🇺', 4) = 6);
+  Assert(CharStart('🇯🇵🇺', 5) = 4);
+  Assert(CharStart('🏽', 1) = 0);
+  Assert(NextCol('👍🏽'#$200D'x', 0) = 5);
+  Assert(CharStart('👍🏽'#$200D'x', 4) = 0);
+end;
+
+[Test]
 procedure TellsScriptsApart;
 begin
   Assert(CharClass(Ord('あ')) <> CharClass(Ord('ア')));

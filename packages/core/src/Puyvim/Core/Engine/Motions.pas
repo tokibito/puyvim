@@ -313,6 +313,15 @@ begin
   );
 end;
 
+// The keys of `f` give one code point, so a hand is found whatever its skin tone is
+function IsTarget(const Text: string; Col: Integer; const Target: string): Boolean;
+begin
+  var Found := Copy(Text, Col + 1, CharLength(Text, Col));
+  Result := Found = Target;
+  if not Result and Found.StartsWith(Target) then
+    Result := not IsCombining(CodePointAt(Found, Length(Target)));
+end;
+
 function TMotions.FindChar(
   const Input: TMotionInput;
   const Target: string;
@@ -338,7 +347,7 @@ begin
     if (Next = Col) or (Next >= Length(Text)) then
       raise ECommandAborted.Create;
     Col := Next;
-    if Copy(Text, Col + 1, CharLength(Text, Col)) = Target then
+    if IsTarget(Text, Col, Target) then
       Dec(Count);
   end;
   if Till then

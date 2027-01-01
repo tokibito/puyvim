@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the tables that Puyvim.Core.Chars needs, from the Unicode and codec data of Python and one file of unicode.org.
+"""Writes the tables that Puyvim.Core.Chars needs, from the Unicode and codec data of Python and two files of unicode.org.
 
 Run it in packages/core, then `puy fmt`.
 """
@@ -36,14 +36,21 @@ def ambiguous(code):
     return u.east_asian_width(chr(code)) == "A" and not combining(code) and category not in ("Co", "Cn", "Cf") and code >= 0xA1
 
 
-def read_emoji_styles():
-    url = f"https://www.unicode.org/Public/{u.unidata_version}/ucd/emoji/emoji-variation-sequences.txt"
+def read_emoji_file(name, mark):
+    """The code points at the start of the lines that have the mark."""
+    url = f"https://www.unicode.org/Public/{u.unidata_version}/ucd/emoji/{name}"
+    found = set()
     with urllib.request.urlopen(url) as answer:
-        lines = answer.read().decode("utf-8").splitlines()
-    return {int(line.split()[0], 16) for line in lines if " FE0F " in line.split("#")[0]}
+        for line in answer.read().decode("utf-8").splitlines():
+            words = line.split("#")[0].replace(";", " ").split()
+            if mark in words:
+                first, _, last = words[0].partition("..")
+                found.update(range(int(first, 16), int(last or first, 16) + 1))
+    return found
 
 
-emoji_styles = read_emoji_styles()
+emoji_styles = read_emoji_file("emoji-variation-sequences.txt", "FE0F")
+skin_tone_bases = read_emoji_file("emoji-data.txt", "Emoji_Modifier_Base")
 
 
 def emoji_style(code):
@@ -64,6 +71,7 @@ with open("src/Puyvim/Core/Chars/WidthTables.pas", "w") as f:
     f.write(constant("WideRanges", ranges(wide)))
     f.write(constant("AmbiguousRanges", ranges(ambiguous)))
     f.write(constant("EmojiStyleRanges", ranges(emoji_style)))
+    f.write(constant("SkinToneBaseRanges", ranges(lambda code: code in skin_tone_bases)))
     f.write("\nimplementation\n\nend.\n")
 
 

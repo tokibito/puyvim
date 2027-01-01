@@ -31,8 +31,9 @@ const
 function CodePointAt(const S: string; Col: Integer): Integer;
 function CodePointToString(Code: Integer): string;
 function IsCombining(Code: Integer): Boolean;
-// Whether the character at Col is narrow as text, but followed by U+FE0F, which asks for the wide picture
-function IsEmojiStyle(const S: string; Col: Integer): Boolean;
+// Whether the character at Col is wide only through what follows its first code point: U+FE0F, which asks for the picture instead
+// of the text, a skin tone, or the second letter of a flag. Terminals differ in how many cells they give to these
+function IsWideEmoji(const S: string; Col: Integer): Boolean;
 // The code units of the character at Col with those combined with it; 0 at the end
 function CharLength(const S: string; Col: Integer): Integer;
 function NextCol(const S: string; Col: Integer): Integer;
@@ -97,9 +98,33 @@ begin
   Result := (Code >= $300) and InRanges(CombiningRanges, Code);
 end;
 
-function IsEmojiStyle(const S: string; Col: Integer): Boolean;
+function IsFlagLetter(Code: Integer): Boolean;
+begin
+  Result := (Code >= $1F1E6) and (Code <= $1F1FF);
+end;
+
+function IsSkinTone(Code: Integer): Boolean;
+begin
+  Result := (Code >= $1F3FB) and (Code <= $1F3FF);
+end;
+
+// Whether Code at Col and the code point after it are one picture: two letters of a flag, or a person with a skin tone
+function IsPair(const S: string; Col, Code: Integer): Boolean;
+begin
+  var Next := Col + IfThen(Code >= $10000, 2, 1);
+  // All that can come second starts with this half
+  if (Next >= Length(S)) or (Ord(S[Next + 1]) <> $D83C) then
+    Exit(False);
+  var Second := CodePointAt(S, Next);
+  Result := (IsFlagLetter(Code) and IsFlagLetter(Second)) or
+      (IsSkinTone(Second) and InRanges(SkinToneBaseRanges, Code));
+end;
+
+function IsWideEmoji(const S: string; Col: Integer): Boolean;
 begin
   var Code := CodePointAt(S, Col);
+  if IsPair(S, Col, Code) then
+    Exit(True);
   var Next := Col + IfThen(Code >= $10000, 2, 1);
   Result := (Next < Length(S)) and (Ord(S[Next + 1]) = $FE0F) and InRanges(EmojiStyleRanges, Code);
 end;
@@ -110,7 +135,10 @@ begin
     Exit(0);
   if (Col + 1 < Length(S)) and (Ord(S[Col + 1]) < $300) and (Ord(S[Col + 2]) < $300) then
     Exit(1);
-  Result := IfThen(CodePointAt(S, Col) >= $10000, 2, 1);
+  var First := CodePointAt(S, Col);
+  Result := IfThen(First >= $10000, 2, 1);
+  if IsPair(S, Col, First) then
+    Inc(Result, 2);
   while Col + Result < Length(S) do
   begin
     var Code := CodePointAt(S, Col + Result);
@@ -140,7 +168,27 @@ begin
     else if IsCombining(CodePointAt(S, Result)) then
       Dec(Result)
     else
+    begin
+      Code := CodePointAt(S, Result);
+      if IsFlagLetter(Code) then
+      begin
+        // The letters pair up from the first one on
+        var First := Result;
+        while (First >= 2) and IsFlagLetter(CodePointAt(S, First - 2)) do
+          Dec(First, 2);
+        if (Result - First) mod 4 = 2 then
+          Dec(Result, 2);
+      end
+      else if IsSkinTone(Code) then
+      begin
+        var Base := Result - 1;
+        if (Base > 0) and (Ord(S[Base + 1]) >= $DC00) and (Ord(S[Base + 1]) < $E000) then
+          Dec(Base);
+        if IsPair(S, Base, CodePointAt(S, Base)) then
+          Result := Base;
+      end;
       Break;
+    end;
   end;
 end;
 
@@ -243,7 +291,7 @@ begin
   // A combining character at the start of a line has nothing to be drawn on
   if Result = 0 then
     Result := 1
-  else if (Result = 1) and IsEmojiStyle(S, Col) then
+  else if (Result = 1) and IsWideEmoji(S, Col) then
     Result := 2;
 end;
 

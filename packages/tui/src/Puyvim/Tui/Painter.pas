@@ -134,12 +134,14 @@ begin
     begin
       // Where the terminal has its cursor; -1 when that is not sure
       var At := -1;
+      // Cells before this one are written even if they are as before
+      var Spoiled := 0;
       for var X := 0 to Frame.Width - 1 do
       begin
         var Index := Y * Frame.Width + X;
         if Frame.Cells[Index].Text = '' then
           Continue;
-        if FHasLast and IsSame(FLast.Cells[Index], Frame.Cells[Index]) and
+        if FHasLast and (X >= Spoiled) and IsSame(FLast.Cells[Index], Frame.Cells[Index]) and
             ((X + 1 >= Frame.Width) or (Frame.Cells[Index + 1].Text <> '') or
             (FLast.Cells[Index + 1].Text = '')) then
           Continue;
@@ -151,11 +153,22 @@ begin
           Text.Append(Style);
           FStyle := Style;
         end;
-        // Some terminals draw these in one cell, and would leave in the other what was there before
-        if IsEmojiStyle(Frame.Cells[Index].Text, 0) and (X + 1 < Frame.Width) and
+        if IsWideEmoji(Frame.Cells[Index].Text, 0) and (X + 1 < Frame.Width) and
             (Frame.Cells[Index + 1].Text = '') then
+        begin
+          // Some terminals draw it in one cell, and would leave in the other what was there before. Some draw it in up to four,
+          // which must not go on in the next row
           Text.Append(Format('  '#27'[%d;%dH', [Y + 1, X + 1]));
-        Text.Append(Frame.Cells[Index].Text);
+          var IsAtEdge := X + 4 > Frame.Width;
+          if IsAtEdge then
+            Text.Append(#27'[?7l');
+          Text.Append(Frame.Cells[Index].Text);
+          if IsAtEdge then
+            Text.Append(#27'[?7h');
+          Spoiled := X + 4;
+        end
+        else
+          Text.Append(Frame.Cells[Index].Text);
         // The terminal can be of another opinion about how wide a character is
         if (Length(Frame.Cells[Index].Text) = 1) and (Ord(Frame.Cells[Index].Text[1]) < 127) then
           At := X + 1
