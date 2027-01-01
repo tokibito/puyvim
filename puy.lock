@@ -4,29 +4,29 @@ toolchain = "0.4.0"
 
 [[package]]
 name = "@puyvim/compat"
-version = "0.1.0"
+version = "0.1.1"
 source = "path+packages/compat"
 dependencies = ["@puyvim/core"]
 
 [[package]]
 name = "@puyvim/core"
-version = "0.1.0"
+version = "0.1.1"
 source = "path+packages/core"
 
 [[package]]
 name = "@puyvim/host"
-version = "0.1.0"
+version = "0.1.1"
 source = "path+packages/host"
 dependencies = ["@puyvim/core"]
 
 [[package]]
 name = "@puyvim/tui"
-version = "0.1.0"
+version = "0.1.1"
 source = "path+packages/tui"
 dependencies = ["@puyvim/core", "@puyvim/host"]
 
 [[package]]
 name = "@puyvim/web"
-version = "0.1.0"
+version = "0.1.1"
 source = "path+packages/web"
 dependencies = ["@puyvim/core", "@puyvim/tui"]

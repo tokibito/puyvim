@@ -7,7 +7,7 @@ languages, a list of the buffers and a history of the yanks are built in.
 **[Try it in your browser](https://tokibito.github.io/puyvim/)**, also on a phone. The files there are only in the page.
 
 > [!NOTE]
-> This is the first version. It has no folds, diff view, quickfix, tags or spell checking, and does not run Vim script.
+> This is an early version. It has no folds, diff view, quickfix, tags or spell checking, and does not run Vim script.
 > [LATER.md](docs/LATER.md) (in Japanese) has what is to come.
 
 ## Installation
