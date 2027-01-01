@@ -171,7 +171,7 @@ async function copy() {
 
 // ---- The buttons ----
 
-const touch = watchTouch({ term, send, area: $("touch"), typing: $("typing") });
+const touch = watchTouch({ term, send, area: $("touch"), typing: $("typing"), composing: $("composing") });
 const focus = () => (touch.isOn ? touch.focus() : term.focus());
 
 function useTouch() {

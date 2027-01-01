@@ -197,12 +197,29 @@ const tests = {
     await sees(page, "zig");
     await cdp.send("Input.insertText", { text: "Ozig" });
     // Japanese counts when it is chosen
+    // The letter before it was sent at once, and is taken back
+    await compose("n");
+    await sees(page, "zign");
     await compose("に");
+    await sees(page, "zign", false);
     await compose("にほん");
     await page.waitForTimeout(200);
     await sees(page, "にほん", false);
+    const composing = page.locator("#composing");
+    check((await composing.innerText()) === "にほん", "what is composed is not shown");
+    const at = await composing.boundingBox();
+    const cursor = await page.locator(".xterm-cursor").boundingBox();
+    check(Math.abs(at.x - cursor.x) < 2 && Math.abs(at.y - cursor.y) < 3, `composed at ${at.x},${at.y} and not at ${cursor.x},${cursor.y}`);
+    await shoot(page, "phone-composing");
+    await compose("長い文を変換するときも画面の中に収まるように表示する".repeat(3));
+    const long = await composing.boundingBox();
+    check(long.x >= 0 && long.x + long.width <= page.viewportSize().width, "a long one leaves the screen");
+    await compose("");
+    check(await composing.isHidden(), "still shown after it was given up");
+    await compose("にほん");
     await cdp.send("Input.insertText", { text: "日本" });
     await sees(page, "zig日本");
+    check(await composing.isHidden(), "still shown after it was chosen");
     await page.keyboard.press("Backspace");
     await sees(page, "日本", false);
     // As Android does it, without a key

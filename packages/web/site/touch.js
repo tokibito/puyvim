@@ -12,10 +12,34 @@ const Keys = {
   Home: "\x1b[H", End: "\x1b[F", PageUp: "\x1b[5~", PageDown: "\x1b[6~", F4: "\x1bOS",
 };
 
-export function watchTouch({ term, send, area, typing }) {
+export function watchTouch({ term, send, area, typing, composing }) {
   let isOn = false;
   let seen = Filler;
   let isComposing = false;
+
+  // The program hears of Japanese only when it is chosen, so until then the page shows it
+  function show(text) {
+    composing.textContent = text;
+    composing.hidden = text === "";
+    place();
+  }
+
+  function place() {
+    if (composing.hidden) return;
+    const box = term.element.querySelector(".xterm-screen").getBoundingClientRect();
+    const main = composing.parentElement.getBoundingClientRect();
+    const height = box.height / term.rows;
+    composing.style.font = `${term.options.fontSize}px ${term.options.fontFamily}`;
+    composing.style.lineHeight = `${height}px`;
+    // Measured at the left, where it has all the room
+    composing.style.left = "0";
+    const left = box.left - main.left + (term.buffer.active.cursorX * box.width) / term.cols;
+    const top = box.top - main.top + term.buffer.active.cursorY * height;
+    composing.style.left = `${Math.max(0, Math.min(left, main.width - composing.offsetWidth))}px`;
+    composing.style.top = `${Math.max(0, Math.min(top, main.height - composing.offsetHeight))}px`;
+  }
+  // The cursor may still be on its way
+  term.onRender(place);
 
   function reset() {
     typing.value = Filler;
@@ -30,10 +54,15 @@ export function watchTouch({ term, send, area, typing }) {
     let same = 0;
     while (same < old.length && same < next.length && old[same] === next[same]) same++;
     const added = next.slice(same).join("");
-    // Japanese and the like: only what has been chosen counts
-    if (isComposing && /[^\x20-\x7e]/.test(added)) return;
     const gone = old.length - same;
     if (gone > 0) send("\x7f".repeat(gone));
+    // Japanese and the like: only what has been chosen counts
+    if (isComposing && /[^\x20-\x7e]/.test(added)) {
+      seen = next.slice(0, same).join("");
+      show(added);
+      return;
+    }
+    show("");
     // One by one, as Ctrl counts for one key
     for (const char of added) send(char === "\n" ? "\r" : char);
     seen = now;
