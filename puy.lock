@@ -24,3 +24,9 @@ name = "@puyvim/tui"
 version = "0.1.0"
 source = "path+packages/tui"
 dependencies = ["@puyvim/core", "@puyvim/host"]
+
+[[package]]
+name = "@puyvim/web"
+version = "0.1.0"
+source = "path+packages/web"
+dependencies = ["@puyvim/core", "@puyvim/tui"]

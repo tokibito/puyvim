@@ -4,6 +4,8 @@ A Vim-compatible editor for the terminals of Linux, Windows and macOS, written i
 ([Puy](https://github.com/puy-lang/puy)). It feels like Vim with its `defaults.vim`, and needs no configuration. Highlighting for 21
 languages, a list of the buffers and a history of the yanks are built in.
 
+**[Try it in your browser](https://tokibito.github.io/puyvim/)**, also on a phone. The files there are only in the page.
+
 > [!NOTE]
 > This is the first version. It has no folds, diff view, quickfix, tags or spell checking, and does not run Vim script.
 > [LATER.md](docs/LATER.md) (in Japanese) has what is to come.
@@ -120,12 +122,16 @@ puy build && puy test
 python3 tests/terminal.py            # the built program in a real terminal; on Windows it needs `pip install pywinpty`
 tests/install.sh                     # install.sh, with a made-up release
 powershell -File tests/install.ps1   # the same for install.ps1, on Windows
+packages/web/build.sh                # the page for the browser, in dist/site; serve it with `python3 -m http.server -d dist/site`
+node tests/web.cjs                   # the page in Chromium; needs `npm install --no-save playwright`
 ```
 
 - Each pull request is tested on Linux (x86_64 and arm64), Windows and macOS by `.github/workflows/test.yml`, unless it changes only
   documents. There, the behavior is also compared with the real Vim of Ubuntu 26.04.
 - When a release is published on GitHub, `.github/workflows/release.yml` runs the tests and attaches the archives and `SHA256SUMS`. The
   installers fail until that is done.
+- `.github/workflows/pages.yml` puts the page for the browser on GitHub Pages after each change on `main`. In the settings of the
+  repository, *Pages > Build and deployment > Source* has to be *GitHub Actions*.
 
 [CLAUDE.md](CLAUDE.md) describes the packages and the rules. The other documents are in Japanese:
 

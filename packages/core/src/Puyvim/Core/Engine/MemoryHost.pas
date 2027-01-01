@@ -1,6 +1,6 @@
 unit Puyvim.Core.Engine.MemoryHost;
 
-// A host whose files are only in memory, to run the editor without an OS: in tests, for example.
+// A host whose files are only in memory, to run the editor without an OS: in tests and in the browser.
 
 interface
 
@@ -36,22 +36,22 @@ type
     function StampOf(const Path: string): string;
     function IsWritable(const Path: string): Boolean;
     function FolderExists(const Path: string): Boolean;
-    function FullPath(const Path: string): string;
+    function FullPath(const Path: string): string; virtual;
     function CurrentFolder: string;
     procedure ChangeFolder(const Path: string);
-    function HomeFolder: string;
-    function ListFolder(const Path: string): TArray<string>;
+    function HomeFolder: string; virtual;
+    function ListFolder(const Path: string): TArray<string>; virtual;
     procedure DeleteFile(const Path: string);
     procedure WritePrivateFile(const Path, Text: string);
     procedure ChangePrivateFile(const Path: string; const Change: TContentChange);
-    function StateFolder: string;
-    function ConfigFolder: string;
-    function RunFilter(const Shell, Command, Input: string; out Output: string): Integer;
+    function StateFolder: string; virtual;
+    function ConfigFolder: string; virtual;
+    function RunFilter(const Shell, Command, Input: string; out Output: string): Integer; virtual;
     function ProcessId: Integer;
     function IsProcessRunning(Id: Integer): Boolean;
-    function Ticks: Int64;
-    function TimeText: string;
-    function Environment(const Name: string): string;
+    function Ticks: Int64; virtual;
+    function TimeText: string; virtual;
+    function Environment(const Name: string): string; virtual;
   end;
 
 implementation

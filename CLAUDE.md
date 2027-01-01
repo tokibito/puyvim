@@ -15,6 +15,8 @@ puy test                      # the tests of all packages
 puy test --filter Buffer_test # whose names contain the text
 python3 tests/terminal.py     # the built program in a real terminal; run `puy build` before
 tests/install.sh              # install.sh, with a made-up release; tests/install.ps1 is the same for Windows
+packages/web/build.sh         # the page for the browser, in dist/site
+node tests/web.cjs            # that page in Chromium; build it before
 .github/pack.sh               # the archives of a release, in dist/release
 puy doc Puy.Console           # the declarations of a unit of the standard library
 puy help diff                 # what differs from Delphi
@@ -22,7 +24,7 @@ puy help diff                 # what differs from Delphi
 
 ## Layout
 
-A workspace of four packages. The name of a package gives the prefix of its units: `@puyvim/core` has `Puyvim.Core.*` in
+A workspace of five packages. The name of a package gives the prefix of its units: `@puyvim/core` has `Puyvim.Core.*` in
 `packages/core/src/Puyvim/Core/`. The tests are in `tests/` under the same path, named `*_test.pas`.
 
 | Package | Contents | May use |
@@ -30,6 +32,7 @@ A workspace of four packages. The name of a package gives the prefix of its unit
 | `packages/core` | The shared parts, in the folders below | nothing |
 | `packages/host` | The OS: files, clipboard, external commands, time. Implements interfaces that `core` declares | `core` |
 | `packages/tui` | The program `puyvim`: drawing on the terminal, reading keys, the command line | `core`, `host` |
+| `packages/web` | The page for the browser: the same drawing and keys in xterm.js, with files in memory. `site/` is the page itself | `core`, `tui` |
 | `packages/compat` | Only tests: the same keys go to `core` and to the real Vim, and the results are compared | `core` |
 
 The folders of `packages/core/src/Puyvim/Core/`:

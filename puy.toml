@@ -1,5 +1,5 @@
 [workspace]
-members = ["packages/core", "packages/host", "packages/tui", "packages/compat"]
+members = ["packages/core", "packages/host", "packages/tui", "packages/web", "packages/compat"]
 
 [workspace.package]
 version = "0.1.0"
@@ -10,3 +10,4 @@ license = "MIT"
 [workspace.dependencies]
 "@puyvim/core" = { path = "packages/core" }
 "@puyvim/host" = { path = "packages/host" }
+"@puyvim/tui" = { path = "packages/tui" }

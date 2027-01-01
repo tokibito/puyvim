@@ -1,0 +1,176 @@
+/* The colors are those of puyvim-dark */
+:root {
+  color-scheme: dark;
+  --base: #1b1f27;
+  --frame: #14171d;
+  --raised: #252a34;
+  --higher: #343b49;
+  --text: #d8dce4;
+  --quiet: #9aa3b5;
+  --blue: #8fb4f0;
+  font-family: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--frame);
+  color: var(--text);
+}
+
+/* The height comes from app.js, as the keyboard of iOS does not change that of the page */
+#app {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--height, 100dvh);
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 44px;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid #000;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1 { margin: 0; font-size: 15px; font-weight: 600; }
+nav { display: flex; gap: 2px; margin-left: auto; }
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+nav button { width: 40px; height: 36px; font-size: 15px; color: var(--quiet); }
+nav button[aria-pressed="true"] { color: var(--blue); }
+@media (hover: hover) {
+  nav button:hover { background: var(--raised); color: var(--text); }
+}
+sup { font-size: 11px; line-height: 0; }
+
+svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+main { position: relative; flex: 1; min-height: 0; background: var(--base); }
+#terminal { position: absolute; inset: 6px 4px 0 8px; }
+#touch { position: absolute; inset: 0; z-index: 10; touch-action: none; }
+
+/* Inside of the page and not too small, or iOS scrolls and zooms */
+#typing {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  resize: none;
+  caret-color: transparent;
+}
+
+#cover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--base);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#cover p { margin: 0; color: var(--quiet); }
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  z-index: 30;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--higher);
+  box-shadow: 0 4px 16px #0008;
+  font-size: 14px;
+}
+
+#keys {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  flex: none;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* The keyboard covers the edge of the screen */
+.typing #keys { padding-bottom: 6px; }
+
+#keys button { height: 40px; padding: 0; background: var(--raised); font-size: 15px; }
+#keys button:active { background: var(--higher); }
+#keys button[aria-pressed="true"] { background: var(--blue); color: var(--frame); font-weight: 600; }
+
+dialog {
+  width: min(480px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 20px;
+  border: 1px solid var(--higher);
+  border-radius: 16px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+dialog::backdrop { background: #000a; }
+h2 { margin: 0 0 12px; font-size: 18px; outline: none; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+dd { margin: 0; }
+ul { padding-left: 18px; color: var(--quiet); }
+a { color: var(--blue); }
+kbd { padding: 1px 6px; border-radius: 5px; background: var(--higher); color: var(--text); font: 13px ui-monospace, monospace; }
+.main, #reload { padding: 10px 20px; background: var(--blue); color: var(--frame); font-weight: 600; }
+dialog .main { width: 100%; }
+
+@media (max-height: 380px) {
+  header { height: 34px; }
+  nav button { height: 30px; }
+  #keys { grid-template-columns: repeat(14, 1fr); max-width: none; gap: 3px; }
+  #keys button { height: 34px; font-size: 13px; }
+}

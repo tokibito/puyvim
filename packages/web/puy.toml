@@ -1,0 +1,11 @@
+[package]
+name = "@puyvim/web"
+version.workspace = true
+edition.workspace = true
+toolchain.workspace = true
+license.workspace = true
+resources = ["resources/samples/*"]
+
+[dependencies]
+"@puyvim/core" = { workspace = true }
+"@puyvim/tui" = { workspace = true }

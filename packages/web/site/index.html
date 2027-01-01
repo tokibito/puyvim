@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>puyvim</title>
+<meta name="description" content="puyvim, a Vim-compatible editor, in your browser">
+<meta name="theme-color" content="#14171d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <img src="icon.svg" alt="" width="22" height="22">
+    <h1>puyvim</h1>
+    <nav>
+      <button id="smaller" title="Smaller text" aria-label="Smaller text">A<sup>−</sup></button>
+      <button id="larger" title="Larger text" aria-label="Larger text">A<sup>+</sup></button>
+      <button id="show-keys" title="Key bar" aria-label="Key bar" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+      </button>
+      <button id="full-screen" title="Full screen, with Ctrl-W for puyvim" aria-label="Full screen" hidden>
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+      <button id="show-help" title="Help" aria-label="Help">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.7M12 16.8h.01"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div id="terminal"></div>
+    <!-- With touch, the keyboard of the phone types here, and not into the element of xterm.js -->
+    <textarea id="typing" aria-label="Keys for puyvim" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" hidden></textarea>
+    <div id="touch" hidden></div>
+    <div id="cover" role="status">
+      <img src="icon.svg" alt="" width="72" height="72">
+      <p id="cover-text">Starting puyvim…</p>
+      <button id="reload" hidden>Start again</button>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <footer id="keys" hidden>
+    <button data-send="&#27;">Esc</button>
+    <button data-send=":">:</button>
+    <button data-send="/">/</button>
+    <button data-send="$">$</button>
+    <button data-key="A" data-repeat aria-label="Up">↑</button>
+    <button data-send="&#23;" aria-label="Ctrl-W, for windows">^W</button>
+    <button id="keyboard" aria-label="Keyboard">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="11" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 11.5h8M9.5 18.5 12 21l2.5-2.5"/></svg>
+    </button>
+    <button id="ctrl" aria-pressed="false">Ctrl</button>
+    <button data-send="&#9;">Tab</button>
+    <button data-send="&quot;">"</button>
+    <button data-key="D" data-repeat aria-label="Left">←</button>
+    <button data-key="B" data-repeat aria-label="Down">↓</button>
+    <button data-key="C" data-repeat aria-label="Right">→</button>
+    <button id="paste">Paste</button>
+  </footer>
+</div>
+<dialog id="help" aria-labelledby="help-title">
+  <form method="dialog">
+    <h2 id="help-title" tabindex="-1" autofocus>puyvim in the browser</h2>
+    <dl>
+      <dt><kbd>i</kbd></dt><dd>Type text</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Back to normal mode</dd>
+      <dt><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></dt><dd>Move</dd>
+      <dt><kbd>dd</kbd> <kbd>p</kbd> <kbd>u</kbd></dt><dd>Delete a line, put it, undo</dd>
+      <dt><kbd>/</kbd> <kbd>n</kbd></dt><dd>Search, next match</dd>
+      <dt><kbd>:w</kbd> <kbd>:q</kbd></dt><dd>Save, leave</dd>
+      <dt><kbd>:e hello.pas</kbd></dt><dd>Open another file</dd>
+      <dt><kbd>"+yy</kbd> <kbd>"+p</kbd></dt><dd>Copy to the clipboard, put from it</dd>
+    </dl>
+    <ul>
+      <li>Files are only in this page. They are gone when you close or reload it.</li>
+      <li>On a phone, tap to move the cursor and swipe to scroll. <b>Ctrl</b> in the key bar counts for the next key.</li>
+      <li>The browser may keep <kbd>Ctrl-W</kbd>, <kbd>Ctrl-N</kbd> and <kbd>Ctrl-T</kbd> for itself. Use the key bar, or the full screen where there is a button for it.</li>
+    </ul>
+    <p><a href="https://github.com/tokibito/puyvim" target="_blank" rel="noopener">puyvim on GitHub</a> · <a href="LICENSES.txt" target="_blank">Licenses</a></p>
+    <button class="main">Close</button>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
