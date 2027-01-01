@@ -2222,3 +2222,15 @@ mark . 1
 |^Iz
 cursor 1,0 mode n
 mark . 1
+=== ex/retab after wide and combined characters: :set et|%retab<CR>
+|😀      x
+|é       x
+|あ              x
+cursor 1,0 mode n
+mark . 1
+=== ex/retab after wide and combined characters: :%retab 4<CR>
+|😀^I^Ix
+|é^I^Ix
+|あ^I^I^I^Ix
+cursor 1,0 mode n
+mark . 1

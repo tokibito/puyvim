@@ -124,7 +124,7 @@ begin
     var Piece := Copy(Text, Col + 1, Next - Col);
     if Piece < ' ' then
       Piece := ' ';
-    var Count := Max(1, Widths.CodePointWidth(CodePointAt(Piece, 0)));
+    var Count := Widths.CharWidth(Piece, 0, 0, 1);
     if X + Count > Limit then
       Exit;
     Cells[Y * Width + X].Text := Piece;
@@ -645,7 +645,7 @@ begin
     while (Col < Length(Shown)) and (Row < FFrame.Height) do
     begin
       var Next := NextCol(Shown, Col);
-      var Count := Max(1, FSession.Widths.CodePointWidth(CodePointAt(Shown, Col)));
+      var Count := FSession.Widths.CharWidth(Shown, Col, 0, 1);
       if X + Count > FFrame.Width then
       begin
         Inc(Row);

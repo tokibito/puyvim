@@ -32,3 +32,8 @@ skip = ["mark ."]
 text = ["\tfoo", "a\tb", "        x  y", "   \tz"]
 setup = ["set ts=4"]
 keys = [":set et|retab<CR>", ":retab 8<CR>", ":retab!<CR>", ":retab<CR>"]
+[[group]]
+name = "retab after wide and combined characters"
+text = ["😀\tx", "é\tx", "あ\t\tx"]
+setup = ["set noet"]
+keys = [":set et|%retab<CR>", ":%retab 4<CR>"]

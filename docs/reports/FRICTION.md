@@ -179,3 +179,17 @@ end.
 (`Puyvim.Core.Support`)が見つからず、E0700になる。
 
 迂回: パッケージのフォルダに移ってから `puy test` を動かす。
+
+## F-12 不足・中: 書記素クラスタの区切りと、端末での表示幅を求める機能がない
+
+正規表現の `\X` も使えない。Puyでは `Puy.Text`(`NextGrapheme`、`PreviousGrapheme`、`TextWidth` など)の仕様が決まっていて、実装待ち。
+
+```pascal
+program F12;
+uses System.RegularExpressions;
+begin
+  WriteLn(TRegEx.Matches('👍🏽🇯🇵', '\X').Count); // ERegularExpressionError
+end.
+```
+
+迂回: Unicodeのデータから作った表で、自分で区切り、幅を数える(DECISIONS D-16、D-17)。正規表現の `\p{gcb=…}` を組み合わせて区切ることもできる。

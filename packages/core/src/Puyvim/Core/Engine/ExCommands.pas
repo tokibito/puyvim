@@ -701,9 +701,10 @@ begin
       end
       else
       begin
-        New := New + Text[I];
+        var Count := CharLength(Text, I - 1);
+        New := New + Copy(Text, I, Count);
         Inc(Cell, FSession.Widths.CharWidth(Text, I - 1, Cell, OldTab));
-        Inc(I);
+        Inc(I, Count);
       end;
     end;
     if New <> Text then
