@@ -6,7 +6,8 @@ interface
 
 uses
   Puyvim.Core.Engine.Host,
-  System.Generics.Collections;
+  System.Generics.Collections,
+  System.SysUtils;
 
 type
   TMapMode = (None, Normal, Visual, Operator_, Insert, CommandLine);
@@ -41,6 +42,9 @@ type
     procedure Compact;
   public
     Frontend: IFrontend;
+    // To be done when the user makes a pause. HasWork tells whether there is something
+    HasWork: TFunc<Boolean>;
+    OnPause: TProc;
     // How long to wait for the rest of a mapping; -1 for ever
     MapTimeout: Integer;
     // A pasted text that waits behind KeyPaste
@@ -78,8 +82,11 @@ implementation
 
 uses
   Puyvim.Core.Config.Keys,
-  System.Math,
-  System.SysUtils;
+  System.Math;
+
+const
+  // Shorter than between two keys of most people, longer than between those of a held key
+  PauseTime = 50;
 
 constructor TInput.Create;
 begin
@@ -117,7 +124,20 @@ end;
 function TInput.Fetch(TimeoutMs: Integer): Boolean;
 begin
   var Key := #0;
-  Result := (Frontend <> nil) and Frontend.ReadKey(TimeoutMs, Key);
+  Result := False;
+  if Frontend = nil then
+    Exit;
+  var Rest := TimeoutMs;
+  if Assigned(HasWork) and ((Rest < 0) or (Rest > PauseTime)) and HasWork() then
+  begin
+    Result := Frontend.ReadKey(PauseTime, Key);
+    if not Result then
+      OnPause();
+    if Rest > 0 then
+      Dec(Rest, PauseTime);
+  end;
+  if not Result then
+    Result := Frontend.ReadKey(Rest, Key);
   if Result then
   begin
     if Key = KeyPaste then

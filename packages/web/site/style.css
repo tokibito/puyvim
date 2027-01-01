@@ -97,6 +97,19 @@ main { position: relative; flex: 1; min-height: 0; background: var(--base); }
   caret-color: transparent;
 }
 
+/* What the keyboard of the phone has not finished yet, at the cursor */
+#composing {
+  position: absolute;
+  z-index: 15;
+  max-width: 100%;
+  background: var(--higher);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
 #cover {
   position: absolute;
   inset: 0;
@@ -160,6 +173,7 @@ dialog {
 }
 dialog::backdrop { background: #000a; }
 h2 { margin: 0 0 12px; font-size: 18px; outline: none; }
+h3 { margin: 20px 0 8px; font-size: 15px; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
 dd { margin: 0; }
 ul { padding-left: 18px; color: var(--quiet); }

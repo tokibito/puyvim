@@ -316,6 +316,7 @@ begin
   for var Window in FSession.AllWindows do
     Window.Options.CopyFrom(FSession.Options);
   FSession.Widths.AmbiguousDouble := FSession.Options.Text(TOption.Ambiwidth) = 'double';
+  FSession.Registers.UseOption(FSession.Options.Text(TOption.Clipboard));
   FSession.Input.MapTimeout := FSession.Options.Number(TOption.Timeoutlen);
   for var Pair in FSettings.Languages do
   begin
@@ -798,6 +799,7 @@ begin
   FSession.Input.Feed(Keys);
   while not FSession.Input.IsEmpty and not FSession.HasQuit do
     Step;
+  FSession.Registers.Flush;
 end;
 
 function TEditor.Idle: Boolean;
@@ -822,6 +824,7 @@ end;
 
 procedure TEditor.Finish;
 begin
+  FSession.Registers.Flush;
   SavePositions;
   if FHistory <> nil then
     FHistory.Save;

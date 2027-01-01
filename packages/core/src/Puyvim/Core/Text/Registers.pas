@@ -38,6 +38,13 @@ type
     FSmallDelete: TRegisterText;
     // The register that the unnamed one stands for
     FLast: Char;
+    // What the clipboard is still to get; `"*` under True
+    FPending: array[Boolean] of TRegisterText;
+    FHasPending: array[Boolean] of Boolean;
+    FLastPending: Boolean;
+    FUsesPlus: Boolean;
+    FUsesStar: Boolean;
+    procedure ShareUnnamed(const Text: TRegisterText; IsYank: Boolean);
     procedure Store(Name: Char; const Text: TRegisterText; Append: Boolean);
     function Slot(Name: Char): TRegisterText;
   public
@@ -51,7 +58,13 @@ type
     OtherFileName: string;
     constructor Create;
     class function IsValid(Name: Char; ForWriting: Boolean): Boolean; static;
-    // #0 stands for the unnamed one
+    // The value of 'clipboard'
+    procedure UseOption(const Value: string);
+    // The clipboard gets what was written to it. Not done at once, as it may need a program for each text, and `:g` may delete
+    // thousands of times
+    procedure Flush;
+    function HasPending: Boolean;
+    // #0 is no register at all, for which 'clipboard' counts, and `"` the unnamed one by its name
     function Read(Name: Char): TRegisterText;
     procedure Yank(Name: Char; const Text: TRegisterText);
     // Large: whether it goes to "1 even though it is less than a line
@@ -124,11 +137,52 @@ begin
     '0'..'9': Result := FNumbered[Ord(Name) - 48];
     '-': Result := FSmallDelete;
     '+', '*':
-      if (Clipboard = nil) or not Clipboard.TryRead(Name = '*', Result) then
+    begin
+      var Primary := Name = '*';
+      if FHasPending[Primary] then
+        Exit(FPending[Primary]);
+      // Both may be the same one
+      Flush;
+      if (Clipboard = nil) or not Clipboard.TryRead(Primary, Result) then
         Result := Default(TRegisterText);
+    end;
   else
     Result := Default(TRegisterText);
   end;
+end;
+
+procedure TRegisters.UseOption(const Value: string);
+begin
+  var Items := ',' + Value + ',';
+  FUsesPlus := Items.Contains(',unnamedplus,');
+  FUsesStar := Items.Contains(',unnamed,');
+end;
+
+function TRegisters.HasPending: Boolean;
+begin
+  Result := FHasPending[False] or FHasPending[True];
+end;
+
+procedure TRegisters.Flush;
+begin
+  // The newest comes last, as both may be the same one
+  for var Primary in [not FLastPending, FLastPending] do
+    if FHasPending[Primary] then
+    begin
+      FHasPending[Primary] := False;
+      if Clipboard <> nil then
+        Clipboard.Write(Primary, FPending[Primary]);
+      FPending[Primary] := Default(TRegisterText);
+    end;
+end;
+
+// With both items, Vim gives only yanked texts to `"*`
+procedure TRegisters.ShareUnnamed(const Text: TRegisterText; IsYank: Boolean);
+begin
+  if FUsesStar and (IsYank or not FUsesPlus) then
+    Store('*', Text, False);
+  if FUsesPlus then
+    Store('+', Text, False);
 end;
 
 function TRegisters.Read(Name: Char): TRegisterText;
@@ -136,7 +190,18 @@ begin
   Result := Default(TRegisterText);
   var Text := '';
   case Name of
-    #0, '"': Exit(Slot(FLast));
+    #0:
+    begin
+      if FUsesPlus then
+        Result := Slot('+')
+      else if FUsesStar then
+        Result := Slot('*');
+      // Also where there is no clipboard
+      if Result.IsEmpty then
+        Result := Slot(FLast);
+      Exit;
+    end;
+    '"': Exit(Slot(FLast));
     'A'..'Z': Exit(Slot(Name.ToLower));
     '.': Text := LastInserted;
     ':': Text := LastCommand;
@@ -180,7 +245,11 @@ begin
     '-': FSmallDelete := New;
     '+', '*':
       if Clipboard <> nil then
-        Clipboard.Write(Name = '*', New);
+      begin
+        FLastPending := Name = '*';
+        FPending[FLastPending] := New;
+        FHasPending[FLastPending] := True;
+      end;
   end;
 end;
 
@@ -195,6 +264,8 @@ procedure TRegisters.Yank(Name: Char; const Text: TRegisterText);
 begin
   if Name = '_' then
     Exit;
+  if Name = #0 then
+    ShareUnnamed(Text, True);
   if (Name = #0) or (Name = '"') then
     Name := '0';
   Store(Name.ToLower, Text, Name.IsUpper);
@@ -207,7 +278,9 @@ procedure TRegisters.Delete(Name: Char; const Text: TRegisterText; Large: Boolea
 begin
   if Name = '_' then
     Exit;
-  if (Name <> #0) and (Name <> '"') then
+  if Name = #0 then
+    ShareUnnamed(Text, False)
+  else if Name <> '"' then
   begin
     Store(Name.ToLower, Text, Name.IsUpper);
     FLast := Name.ToLower;

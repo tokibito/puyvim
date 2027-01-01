@@ -39,6 +39,7 @@
     <!-- With touch, the keyboard of the phone types here, and not into the element of xterm.js -->
     <textarea id="typing" aria-label="Keys for puyvim" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" hidden></textarea>
     <div id="touch" hidden></div>
+    <div id="composing" aria-hidden="true" hidden></div>
     <div id="cover" role="status">
       <img src="icon.svg" alt="" width="72" height="72">
       <p id="cover-text">Starting puyvim…</p>
@@ -50,19 +51,19 @@
     <button data-send="&#27;">Esc</button>
     <button data-send=":">:</button>
     <button data-send="/">/</button>
-    <button data-send="$">$</button>
+    <button data-send="&quot;">"</button>
     <button data-key="A" data-repeat aria-label="Up">↑</button>
-    <button data-send="&#23;" aria-label="Ctrl-W, for windows">^W</button>
-    <button id="keyboard" aria-label="Keyboard">
-      <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="11" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 11.5h8M9.5 18.5 12 21l2.5-2.5"/></svg>
-    </button>
+    <button id="copy">Copy</button>
+    <button id="paste">Paste</button>
     <button id="ctrl" aria-pressed="false">Ctrl</button>
     <button data-send="&#9;">Tab</button>
-    <button data-send="&quot;">"</button>
+    <button data-send="&#23;" aria-label="Ctrl-W, for windows">^W</button>
     <button data-key="D" data-repeat aria-label="Left">←</button>
     <button data-key="B" data-repeat aria-label="Down">↓</button>
     <button data-key="C" data-repeat aria-label="Right">→</button>
-    <button id="paste">Paste</button>
+    <button id="keyboard" aria-label="Keyboard">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="11" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 11.5h8M9.5 18.5 12 21l2.5-2.5"/></svg>
+    </button>
   </footer>
 </div>
 <dialog id="help" aria-labelledby="help-title">
@@ -76,8 +77,20 @@
       <dt><kbd>/</kbd> <kbd>n</kbd></dt><dd>Search, next match</dd>
       <dt><kbd>:w</kbd> <kbd>:q</kbd></dt><dd>Save, leave</dd>
       <dt><kbd>:e hello.pas</kbd></dt><dd>Open another file</dd>
-      <dt><kbd>"+yy</kbd> <kbd>"+p</kbd></dt><dd>Copy to the clipboard, put from it</dd>
     </dl>
+    <h3>Copy and paste</h3>
+    <dl>
+      <dt><kbd>yy</kbd> <kbd>p</kbd></dt><dd>Copy a line to the clipboard, put what is there</dd>
+      <dt><kbd>v</kbd> … <kbd>y</kbd></dt><dd>Select, then copy</dd>
+      <dt><b>Copy</b></dt><dd>In the key bar: what is selected, or the line of the cursor</dd>
+      <dt><b>Paste</b></dt><dd>In the key bar, in any mode</dd>
+      <dt><kbd>Ctrl-Shift-V</kbd> <kbd>⌘V</kbd></dt><dd>Paste with the keyboard</dd>
+    </dl>
+    <ul>
+      <li>The browser may ask whether puyvim may see the clipboard. If it does not let <kbd>p</kbd> do so, <kbd>p</kbd> puts what puyvim has copied last. Then use <b>Paste</b>.</li>
+      <li><kbd>d</kbd>, <kbd>c</kbd> and <kbd>x</kbd> put what they delete into the clipboard, too. <kbd>:set clipboard=</kbd> keeps all of them apart from it.</li>
+    </ul>
+    <h3>Good to know</h3>
     <ul>
       <li>Files are only in this page. They are gone when you close or reload it.</li>
       <li>On a phone, tap to move the cursor and swipe to scroll. <b>Ctrl</b> in the key bar counts for the next key.</li>

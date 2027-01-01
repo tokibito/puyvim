@@ -12,7 +12,7 @@
 - `"+` と `"*`。`wl-copy`、`xclip`、`xsel`、`pbcopy`、PowerShellのどれも、本物のクリップボードでは試していない
 - 数日にわたって続けて使うこと
 - ブラウザー版の実機: iPhoneのSafari、AndroidのChromeとGboard、日本語のIME。自動テストはChromiumで、画面の大きさ、タッチ、未確定の文字を
-  まねて確かめている。SafariとFirefoxは試していない
+  まねて確かめている。SafariとFirefoxは、クリップボードも含めて試していない
 
 ## 直すとよいこと
 
@@ -23,5 +23,7 @@
   速度とVimとの差も含めて調べる(DECISIONS D-17)
 - `=` と自動インデントの、言語ごとの規則
 - コマンドラインの補完で、候補の一覧を出す(`wildmenu`)
+- Windowsで `clipboard = "unnamedplus"` を使うと、キーが途切れるたびにPowerShellを起動するので、待たされることがある。起動したままにするか、
+  Win32のAPIを直接呼ぶ
 - 実際のVimとの無作為な比較(`packages/compat/tools/fuzz.pas`)で残る差。約2%で、`VIM_DIFFERENCES.md` に書いた動作のほかは、
   矩形の選択に文の移動を組み合わせたときなどの細かいもの

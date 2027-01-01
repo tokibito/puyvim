@@ -45,6 +45,8 @@ const
     tab_width = 2
     indent_width = 2
     expand_tab = true
+    # y, d and p use the clipboard. "" keeps them apart from it
+    clipboard = "unnamedplus"
 
     [display]
     line_numbers = false

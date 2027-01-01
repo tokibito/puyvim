@@ -1803,6 +1803,8 @@ begin
       FSession.Document.MarkUnsaved;
     TOption.Ambiwidth:
       FSession.Widths.AmbiguousDouble := Value = 'double';
+    TOption.Clipboard:
+      FSession.Registers.UseOption(Value);
     TOption.Hlsearch:
       FSession.ShowsMatches := True;
     TOption.Timeoutlen, TOption.Timeout:

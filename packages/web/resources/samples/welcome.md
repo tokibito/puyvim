@@ -11,7 +11,7 @@ A Vim-compatible editor, in your browser.
 - `:e hello.pas` opens another file
 - `:vs` splits the window
 - `F4` or `:ls` lists the buffers
-- `"+yy` copies to the clipboard, `"+p` puts
+- `y` copies to the clipboard, too
 
 ## Good to know
 

@@ -495,6 +495,11 @@ begin
   end;
   if (Allowed <> '') and not (' ' + Allowed + ' ').Contains(' ' + Value + ' ') then
     Exit('E474: Invalid argument');
+  // The others of Vim are about the selection of a GUI
+  if (Option = TOption.Clipboard) and (Value <> '') then
+    for var Item in Value.Split([',']) do
+      if (Item <> '') and (Item <> 'unnamed') and (Item <> 'unnamedplus') then
+        Exit('E474: Invalid argument');
   var Number := 0;
   if (OptionInfo(Option).Kind = TOptionKind.Number) then
   begin
