@@ -261,6 +261,54 @@ const tests = {
     await sees(page, "A Vim-compatible editor", false);
   },
 
+  // The Japanese keyboard of Gboard composes English letters, too, and its first Enter only ends that
+  async phone_enter_after_a_command(open) {
+    const page = await open(devices["Pixel 7"]);
+    await sees(page, "Welcome");
+    await page.locator("#touch").tap({ position: { x: 20, y: 12 } });
+    await page.evaluate(() => {
+      window.composes = false;
+      const typing = document.getElementById("typing");
+      // After the page, which may have broken it off by another value; no `compositionend` tells that
+      typing.addEventListener("input", (event) => { window.composes = event.isComposing && typing.value.endsWith(event.data); });
+      typing.addEventListener("compositionend", () => { window.composes = false; });
+    });
+    const cdp = await page.context().newCDPSession(page);
+    const compose = (text) => cdp.send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length });
+    const enter = async (text) => {
+      if (await page.evaluate(() => window.composes)) await cdp.send("Input.insertText", { text });
+      else await page.keyboard.press("Enter");
+    };
+    await compose("A");
+    await sees(page, "-- INSERT --");
+    await enter("A");
+    await sees(page, "puyvim\n\n\nA Vim");
+    // Where text is typed, the letters go on to become Japanese
+    await compose("k");
+    await compose("か");
+    check((await page.locator("#composing").innerText()) === "か", "the composition was broken off");
+    await cdp.send("Input.insertText", { text: "蚊" });
+    await sees(page, "蚊");
+    await sees(page, "k蚊", false);
+    // The same after an operator, and not where a pattern is typed
+    await page.locator("#keys button", { hasText: "Esc" }).tap();
+    await sees(page, "-- INSERT --", false);
+    await compose("c");
+    await compose("c");
+    await sees(page, "-- INSERT --");
+    await enter("c");
+    await sees(page, "蚊", false);
+    await page.locator("#keys button", { hasText: "Esc" }).tap();
+    await sees(page, "-- INSERT --", false);
+    await page.locator("#keys button", { hasText: "/" }).tap();
+    await page.waitForTimeout(200);
+    await compose("k");
+    await compose("か");
+    check((await page.locator("#composing").innerText()) === "か", "the composition of a pattern was broken off");
+    await cdp.send("Input.insertText", { text: "互換" });
+    await sees(page, "/互換");
+  },
+
   // Some keyboards tell the text area nothing until the end
   async phone_composes_without_input(open) {
     const page = await open(devices["Pixel 7"]);

@@ -23,7 +23,6 @@ type
     FMouseIsOn: Boolean;
     FSawBackground: Boolean;
     procedure StartReading;
-    procedure Draw;
     procedure FollowSize;
   protected
     FHost: IHost;
@@ -35,6 +34,7 @@ type
     function Receive(TimeoutMs: Integer): Boolean;
     // The keys belong to another program from now on
     procedure StopReading;
+    procedure Draw; virtual;
     procedure EnterScreen;
     procedure LeaveScreen;
     // Zeros when it is not known
